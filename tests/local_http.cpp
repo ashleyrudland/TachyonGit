@@ -11,7 +11,8 @@
 #include <unistd.h>
 
 namespace tachyon {
-void upload_pack(const std::string& endpoint, const std::string& body, const Receiver& receive) {
+void upload_pack(const std::string& endpoint, const std::string& request, const Receiver& receive) {
+    auto body = request;
     if (endpoint != "https://github.com/fixture/sample.git/git-upload-pack")
         throw std::runtime_error("bad fixture URL");
     if (auto pin = std::getenv("TEST_PIN_WANT")) {
@@ -20,6 +21,10 @@ void upload_pack(const std::string& endpoint, const std::string& body, const Rec
              !body.contains(std::string("want ") + pin + "\n") ||
              body.find("want ") != body.rfind("want "))))
             throw std::runtime_error("unexpected request for pinned clone");
+        // Simulate a server returning a valid depth-one pack for a different
+        // (moving) tip, after checking what the client actually requested.
+        if (auto other = std::getenv("TEST_SWAP_WANT"); other && body.contains("deepen 1\n"))
+            body.replace(body.find("want ") + 5, 40, other);
     }
     if (auto ready = std::getenv("TEST_PAUSE")) {
         if (auto f = fopen(ready, "wx")) fclose(f);

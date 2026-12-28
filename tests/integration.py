@@ -164,11 +164,13 @@ def check_pinned(base, source):
 
     blob = git(source, "rev-parse", "HEAD:README").decode().strip()
     tag = git(source, "rev-parse", "v1.13.0").decode().strip()
+    tip = git(source, "rev-parse", "HEAD").decode().strip()
     failed = base / "failed-pin"
     invalid = [(bad, opts, URL, {}) for bad in ("", pin[:12], "A"*40, "0"*40, "a"*40, blob, tag)]
     invalid += [(pin, args, URL, {}) for args in [(), ("--no-tags",), ("--depth=1",),
                 (*opts, "--branch=other"), (*opts, "--sparse"), (*opts, "--filter=tree:0")]]
-    invalid += [(pin, opts, URL, {"TEST_BAD_PACKET": "1"}), (pin, opts, URL, {"TACHYON_DISABLE": "1"}),
+    invalid += [(pin, opts, URL, {"TEST_PIN_WANT": pin, "TEST_SWAP_WANT": tip}),
+                (pin, opts, URL, {"TEST_BAD_PACKET": "1"}), (pin, opts, URL, {"TACHYON_DISABLE": "1"}),
                 (pin, opts, URL[:-4], {}), (pin, opts, URL.replace("github.com", "example.invalid"), {})]
     for bad, args, url, extra in invalid:
         result = run(base, CLIENT, "clone", *args, url, failed, code=1,
@@ -178,6 +180,19 @@ def check_pinned(base, source):
     run(base, CLIENT, "clone", *opts, URL, code=1, env={"TACHYON_ACTION_SHA": pin})
     run(base, CLIENT, "clone", *opts, URL, source, code=1, env={"TACHYON_ACTION_SHA": pin})
     assert not (base / "sample").exists() and not git(source, "status", "--porcelain")
+    # A successful checkout command alone must not allow publication. Change
+    # the tree just before verification, then repeat with the change staged.
+    dirty = base / "dirty"
+    dirty.write_text('#!/bin/sh\nif test "$1" = -C && test "$3" = status; then\n'
+                     '  echo changed > "$2/README"\n'
+                     '  if test "$TEST_STAGE" = 1; then /usr/bin/git -C "$2" add README; fi\n'
+                     'fi\nexec "$TEST_GUARD" "$@"\n')
+    dirty.chmod(0o755)
+    for stage in ("0", "1"):
+        res = run(base, CLIENT, "clone", *opts, URL, failed, code=1,
+                  env=dict(TACHYON_ACTION_SHA=pin, TACHYON_GIT=str(dirty), TEST_STAGE=stage,
+                           TEST_GUARD=os.environ["TACHYON_GIT"], TACHYON_LANES="1"))
+        assert b"pinned checkout did not match its tree" in res.stderr and not failed.exists()
     print("Pinned direct, sharded, Git plumbing and no-checkout paths and fail-closed cases passed.")
 
 
