@@ -16,6 +16,10 @@ RELEASE = "https://github.com/ashleyrudland/TachyonGit/releases/download/v0.1.0-
 ASSET = "TachyonGit-Linux-x86_64.tar.gz"
 DIGEST = "c7775c4e870aa35c50cd74f6438b3af1291eb379320b2880076666e57ead3ad7"
 PREFIX = ["-c", "protocol.version=2", "fetch", "--no-tags", "--prune", "--no-recurse-submodules"]
+TRANSPORT_ENV = {
+    "GIT_ALLOW_PROTOCOL", "GIT_PROTOCOL_FROM_USER", "GIT_PROXY_COMMAND",
+    "HTTPS_PROXY", "ALL_PROXY", "CURL_CA_BUNDLE", "SSL_CERT_FILE", "SSL_CERT_DIR",
+}
 
 
 def target(args):
@@ -54,7 +58,7 @@ def get_client(tmp, env):
 
 def fetch(args):
     pin = target(args)
-    if not pin or "GIT_ALLOW_PROTOCOL" in os.environ:
+    if not pin or any(key.upper() in TRANSPORT_ENV or key.startswith("GIT_SSL_") for key in os.environ):
         return False
     # Let Git enforce explicit protocol, proxy and TLS policies. Never copy
     # the checkout token or an inherited credential helper into the client.

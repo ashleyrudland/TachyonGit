@@ -31,23 +31,27 @@ def resolve(repo):
         line = subprocess.check_output(
             [GIT, "ls-remote", "--exit-code", f"https://github.com/{repo}.git", "HEAD"],
             env=dict(os.environ, GIT_TERMINAL_PROMPT="0"), stderr=subprocess.PIPE, timeout=45)
-        sha, ref = line.decode("ascii").split()
-        if ref == "HEAD" and re.fullmatch("[0-9a-f]{40}", sha):
-            return sha
+        # ls-remote matches suffixes too, including refs/remotes/*/HEAD.
+        for entry in line.splitlines():
+            match = re.fullmatch(rb"([0-9a-f]{40})\tHEAD", entry)
+            if match:
+                return match[1].decode("ascii")
     except (OSError, subprocess.SubprocessError, ValueError):
         pass
     # Fail only this project's jobs, before either action gets an empty ref.
     return ""
 
 
-def matrix(suite, samples):
+def matrix(suite, samples, project=""):
     from large import REPOS
-    repos = SMOKE if suite == "smoke" else REPOS
+    corpus = SMOKE if suite == "smoke" else REPOS
+    check(not project or project in corpus, "project is outside the selected suite")
+    repos = (project,) if project else corpus
     with ThreadPoolExecutor(max_workers=4) as pool:
         targets = list(pool.map(resolve, repos))
     return {"include": [
         dict(repo=repo, sha=targets[i], sample=n, key=repo.replace("/", "-"),
-             first=CLIENTS[(i + n - 1) % 2])
+             first=CLIENTS[(corpus.index(repo) + n - 1) % 2])
         for n in range(1, samples + 1) for i, repo in enumerate(repos)
     ]}
 
@@ -158,11 +162,12 @@ def main():
     plan = commands.add_parser("plan")
     plan.add_argument("suite", choices=("all", "smoke"))
     plan.add_argument("samples", type=int, choices=(1, 2, 3))
+    plan.add_argument("--project", default="")
     for c in ("start", "finish"):
         commands.add_parser(c).add_argument("client", choices=CLIENTS)
     args = parser.parse_args()
     if args.command == "plan":
-        print("matrix=" + json.dumps(matrix(args.suite, args.samples), separators=(",", ":")))
+        print("matrix=" + json.dumps(matrix(args.suite, args.samples, args.project), separators=(",", ":")))
     else:
         trial(args.command, args.client)
 

@@ -7,6 +7,10 @@ on:
         type: choice
         options: [smoke, all]
         default: smoke
+      project:
+        description: Optional owner/name to rerun one project from the suite
+        type: string
+        required: false
       samples:
         description: Paired trials per project
         type: choice
@@ -31,7 +35,8 @@ jobs:
         env:
           SUITE: ${{ inputs.suite }}
           SAMPLES: ${{ inputs.samples }}
-        run: python3 benchmarks/actions_trial.py plan "$SUITE" "$SAMPLES" >> "$GITHUB_OUTPUT"
+          PROJECT: ${{ inputs.project }}
+        run: python3 benchmarks/actions_trial.py plan "$SUITE" "$SAMPLES" --project "$PROJECT" >> "$GITHUB_OUTPUT"
 
   compare:
     name: ${{ matrix.repo }} · sample ${{ matrix.sample }} · ${{ matrix.first }} first

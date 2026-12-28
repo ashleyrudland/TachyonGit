@@ -24,6 +24,17 @@ class ActionsTrial(unittest.TestCase):
             smoke = trial.matrix("smoke", 2)["include"]
             self.assertEqual([r["repo"] for r in smoke], list(trial.SMOKE) * 2)
             self.assertEqual([r["first"] for r in smoke], ["stock", "tgit", "tgit", "stock"])
+            retry = trial.matrix("all", 3, "llvm/llvm-project")["include"]
+            self.assertEqual(retry, [r for r in jobs if r["repo"] == "llvm/llvm-project"])
+            with self.assertRaises(ValueError):
+                trial.matrix("all", 1, "not/in-suite")
+
+    def test_remote_head_suffix(self):
+        sibling = b"b" * 40 + b"\trefs/remotes/example/HEAD\n"
+        with patch.object(subprocess, "check_output", return_value=sibling + b"a" * 40 + b"\tHEAD\n"):
+            self.assertEqual(trial.resolve("llvm/llvm-project"), "a" * 40)
+        with patch.object(subprocess, "check_output", return_value=sibling):
+            self.assertEqual(trial.resolve("llvm/llvm-project"), "")
 
     def setUp(self):
         tmp = TemporaryDirectory()

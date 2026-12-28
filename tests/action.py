@@ -76,8 +76,9 @@ class Adapter(unittest.TestCase):
 
     def test_transport_policies_use_git(self):
         with patch.object(adapter, "get_client") as download:
-            with patch.dict(os.environ, GIT_ALLOW_PROTOCOL="file"):
-                self.assertFalse(adapter.fetch(self.args))
+            for key in ("GIT_ALLOW_PROTOCOL", "https_proxy", "ALL_PROXY", "GIT_SSL_CAINFO", "SSL_CERT_DIR"):
+                with patch.dict(os.environ, {key: "configured"}):
+                    self.assertFalse(adapter.fetch(self.args))
             for key in ("protocol.allow", "protocol.https.allow", "http.https://github.com/.proxy"):
                 git("config", key, "never")
                 self.assertFalse(adapter.fetch(self.args))
