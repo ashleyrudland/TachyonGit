@@ -219,8 +219,8 @@ int finish(const char* git, int fd, const char* client = nullptr) {
         }
         if (!success(pid)) {
             // If the boundary is intact, a later manual unshallow still counts.
-            if (!lstat(".git/shallow", &st) && still_owner(fd))
-                (void)ftruncate(fd, state.url_line.size());
+            if (!lstat(".git/shallow", &st) && still_owner(fd) && ftruncate(fd, state.url_line.size()))
+                std::perror("tachyon: cannot reset history marker");
             return 1;
         }
     }
