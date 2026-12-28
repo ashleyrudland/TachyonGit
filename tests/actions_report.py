@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Offline regression tests for Actions timing validation and per-job billing."""
+import json
+import math
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+SCRIPT = Path(__file__).resolve().parents[1] / "benchmarks" / "actions_report.py"
+sys.path.insert(0, str(SCRIPT.parent))
+import actions_report as report
+
+
+def pair(name="org/one", sample=1, stock=30, tgit=10, mode="native"):
+    common = dict(head="1"*40, tree="2"*40, index="3"*64, clean=True, files=123, shallow=True)
+    return dict(repo=name, sample=sample, sha=common["head"], runner="ubuntu-24.04",
+                order=["stock", "tgit"] if sample % 2 else ["tgit", "stock"],
+                stock=dict(common, seconds=stock), tgit=dict(common, seconds=tgit, mode=mode))
+
+
+class ActionsReport(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+
+    def put(self, name, data):
+        dest = self.root / name / "pair-report.json"
+        dest.parent.mkdir()
+        dest.write_text(json.dumps(data))
+
+    def test_round_per_job_and_incremental_spend(self):
+        self.assertEqual([report.bill(t) for t in (0, 0.01, 59.999, 60, 60.000001, 120)], [2, 3, 3, 3, 4, 4])
+        self.put("first", pair(stock=60.001, tgit=1))
+        self.put("second", pair(sample=2, stock=1, tgit=1))
+        result = report.summarize(self.root)
+        cost = result["private_scenario"]
+        self.assertEqual(cost["stock"]["job_minutes"], 7)
+        self.assertEqual(cost["stock"]["incremental_minutes"], 3)
+        self.assertEqual(cost["tgit"]["job_minutes"], 6)
+        self.assertEqual(cost["minutes_saved"], 1)
+        self.assertEqual(cost["usd_saved"], 0.006)
+        self.assertEqual(cost["usd_saved_per_1000_jobs"], 3)
+        self.assertEqual(cost["public_runner_charge_usd"], 0)
+        self.assertIn("$0.006 per standard", report.markdown(result))
+        self.assertAlmostEqual(cost["stock"]["modeled_job_seconds"], 301.001)
+
+    def test_observed_statistics_and_rounding_can_disagree(self):
+        self.put("a", pair(stock=59, tgit=1))
+        self.put("b", pair(sample=2, stock=60, tgit=61, mode="fallback"))
+        self.put("c", pair(name="org/two", stock=11, tgit=11))
+        data = report.summarize(self.root)
+        obs = data["observed"]
+        self.assertEqual([obs[k] for k in ("faster", "slower", "tied")], [1, 1, 1])
+        self.assertEqual((obs["native"], obs["fallback"], obs["stock_first"]), (2, 1, 2))
+        self.assertEqual(obs["seconds_saved"], 57)
+        self.assertEqual(obs["median_speedup"], 1)
+        self.assertAlmostEqual(obs["geometric_mean_speedup"], math.pow(59*60/61, 1/3))
+        self.assertAlmostEqual(obs["aggregate_speedup"], 130/73)
+        self.assertEqual(data["private_scenario"]["minutes_saved"], -1)
+        md = report.markdown(data)
+        self.assertIn("$0.006 higher", md)
+        self.assertIn("sample 2 (fallback)", md)
+
+    def test_equivalence_and_malformed_inputs(self):
+        for field, value in (("head", "b"*40), ("tree", "b"*40), ("index", "b"*64),
+                             ("clean", False), ("shallow", False), ("files", 124), ("files", True),
+                             ("fsck", False), ("fsck", 1), ("fsck", "failed"), ("mode", "unknown"),
+                             ("seconds", 0), ("seconds", -1), ("seconds", True),
+                             ("seconds", float("inf")), ("seconds", float("nan"))):
+            with self.subTest(field=field, value=value):
+                data = pair()
+                data["tgit"][field] = value
+                with self.assertRaises(ValueError):
+                    report.verify(data)
+        for key, value in (("runner", "macos-15"), ("sha", "f"*40), ("order", ["tgit", "tgit"])):
+            data = pair()
+            data[key] = value
+            with self.assertRaises(ValueError):
+                report.verify(data)
+        data = pair()
+        data["stock"]["fsck"], data["tgit"]["fsck"] = True, "ok"
+        self.assertEqual(report.verify(data)["fsck_checks"], 2)
+
+    def test_missing_failed_duplicate_and_secret_artifacts(self):
+        secret = "/private/scratch/credential-marker"
+        self.put("duplicate-A", pair())
+        self.put("duplicate-B", pair())
+        self.put("ok", dict(pair(sample=2), trace=secret))
+        self.put("failed", dict(pair(name="org/two"), error=secret))
+        self.put("bad", dict(pair(), repo=secret))
+        self.put("irrelevant", pair(name="unknown/private"))
+        (self.root / "pair-malformed.json").write_text("{" + secret)
+        data = report.summarize(self.root, ["org/one", "org/two"], 2)
+        self.assertEqual(data["expected_pairs"], 4)
+        self.assertEqual(data["valid_pairs"], 1)
+        self.assertEqual(data["exclusions"]["duplicate sample ID"], 2)
+        self.assertIsNone(data["projects"]["org/two"])
+        for output in (report.markdown(data), json.dumps(data)):
+            self.assertNotIn(secret, output)
+            self.assertNotIn("unknown/private", output)
+        with self.assertRaises(ValueError):
+            report.summarize(self.root, run_url="https://github.com/org/repo/actions/runs/123?token=secret")
+
+    def test_cli_partial_and_empty_report(self):
+        expected = self.root / "repos.txt"
+        expected.write_text("org/one\norg/two\n")
+        output, summary = self.root / "summary.md", self.root / "summary.json"
+        url = "https://github.com/org/project/actions/runs/123"
+        cmd = [sys.executable, "-B", SCRIPT, "--input", self.root, "--expected-repos", expected,
+               "--samples", "2", "--run-url", url, "--output", output, "--json", summary]
+        subprocess.run(cmd, check=True)
+        self.assertIsNone(json.loads(summary.read_text())["observed"])
+        self.assertIn("0 of 4", output.read_text())
+        self.put("only", pair())
+        subprocess.run(cmd, check=True)
+        text = output.read_text()
+        self.assertIn("1 of 4", text)
+        self.assertIn(url, text)
+        self.assertIn("same number of rounded minutes", text)
+        self.assertNotIn(str(self.root), text)
+
+
+if __name__ == "__main__":
+    unittest.main()

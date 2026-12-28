@@ -1,0 +1,2943 @@
+{
+  "machine": {
+    "arch": "arm64",
+    "cpus": 12,
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "hw.memsize": "34359738368",
+    "hw.perflevel0.physicalcpu": 8,
+    "hw.perflevel1.physicalcpu": 4,
+    "macOS": "27.0.1",
+    "machdep.cpu.brand_string": "Apple M2 Pro",
+    "release": "27.0.0",
+    "system": "Darwin"
+  },
+  "runs": [
+    {
+      "clean": true,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 332186050,
+      "repo": "git",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 102.123921834,
+      "started": "2026-12-28T20:25:42.328174+00:00",
+      "state": {
+        "boundaries": [],
+        "branch": "refs/heads/master",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "origin": "https://github.com/git/git.git",
+        "ref_count": 1033,
+        "refs_sha256": "369b3ca69541c0884f3927a5a760319856813cc094787215d03cdfbda15feb78",
+        "refspec": "+refs/heads/*:refs/remotes/origin/*",
+        "shallow": false,
+        "tracked": 4882,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": ""
+    },
+    {
+      "clean": true,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "https://github.com/microsoft/vscode.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 101398270,
+      "repo": "vscode",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 40.94264466600001,
+      "started": "2026-12-28T20:27:24.454243+00:00",
+      "state": {
+        "boundaries": [
+          "360f08fd407320cb295905e4e16ee7ca06da9b2f"
+        ],
+        "branch": "refs/heads/main",
+        "head": "360f08fd407320cb295905e4e16ee7ca06da9b2f",
+        "index_sha256": "1bf2f3cd59dcf509a0bf9af7d4db270af81b823314755f610a19ed026452dcfa",
+        "origin": "https://github.com/microsoft/vscode.git",
+        "ref_count": 3,
+        "refs_sha256": "ca1eb20bd82ebb19237840bfef85a7c78b88d45167ff1b36fdf5c4ba5c45b096",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "tracked": 21772,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": ""
+    },
+    {
+      "clean": false,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "https://github.com/torvalds/linux.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "error": "dirty checkout",
+      "label": "stock",
+      "pack_bytes": 306505526,
+      "repo": "linux",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 119.48838179199998,
+      "started": "2026-12-28T20:28:05.398150+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "branch": "refs/heads/master",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "index_sha256": "979a993eda976d22da6497b23f5cc6fa67cf8aa720c484399a329a9e01bc7097",
+        "origin": "https://github.com/torvalds/linux.git",
+        "ref_count": 3,
+        "refs_sha256": "196a38f8befd6ee87ad7e771129f79ccf71682b2b67ac1ce00adf9a182ba9524",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "tracked": 98444,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": " M include/uapi/linux/netfilter/xt_CONNMARK.h\u0000 M include/uapi/linux/netfilter/xt_DSCP.h\u0000 M include/uapi/linux/netfilter/xt_MARK.h\u0000 M include/uapi/linux/netfilter/xt_RATEEST.h\u0000 M include/uapi/linux/netfilter/xt_TCPMSS.h\u0000 M include/uapi/linux/netfilter_ipv4/ipt_ECN.h\u0000 M include/uapi/linux/netfilter_ip",
+      "stderr": "warning: the following paths have collided (e.g. case-sensitive paths\non a case-insensitive filesystem) and only one from the same\ncolliding group is in the working tree:\n\n  'include/uapi/linux/netfilter/xt_CONNMARK.h'\n  'include/uapi/linux/netfilter/xt_connmark.h'\n  'include/uapi/linux/netfilter/xt_DSCP.h'\n  'include/uapi/linux/netfilter/xt_dscp.h'\n  'include/uapi/linux/netfilter/xt_MARK.h'\n  'include/uapi/linux/netfilter/xt_mark.h'\n  'include/uapi/linux/netfilter/xt_RATEEST.h'\n  'include/uapi/linux/netfilter/xt_rateest.h'\n  'include/uapi/linux/netfilter/xt_TCPMSS.h'\n  'include/uapi/linux/netfilter/xt_tcpmss.h'\n  'include/uapi/linux/netfilter_ipv4/ipt_ECN.h'\n  'include/uapi/linux/netfilter_ipv4/ipt_ecn.h'\n  'include/uapi/linux/netfilter_ipv4/ipt_TTL.h'\n  'include/uapi/linux/netfilter_ipv4/ipt_ttl.h'\n  'include/uapi/linux/netfilter_ipv6/ip6t_HL.h'\n  'include/uapi/linux/netfilter_ipv6/ip6t_hl.h'\n  'net/netfilter/xt_DSCP.c'\n  'net/netfilter/xt_dscp.c'\n  'net/netfilter/xt_HL.c'\n  'net/netfilter/xt_hl.c'\n  'net/netfilter/xt_RATEEST.c'\n  'net/netfilter/xt_rateest.c'\n  'net/netfilter/xt_TCPMSS.c'\n  'net/netfilter/xt_tcpmss.c'\n  'tools/memory-model/litmus-tests/Z6.0+pooncelock+poonceLock+pombonce.litmus'\n  'tools/memory-model/litmus-tests/Z6.0+pooncelock+pooncelock+pombonce.litmus'\n"
+    },
+    {
+      "clean": true,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 2483820,
+      "repo": "git-tree",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 3.391987458,
+      "started": "2026-12-28T20:30:52.992974+00:00",
+      "state": {
+        "boundaries": [
+          "b8df996a24bc06948c56486b388fbc1434fcb18b"
+        ],
+        "branch": "refs/heads/master",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "materialized": 532,
+        "origin": "https://github.com/git/git.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "6cee93ae4026d8faeab99d4994e0b96ae5039152381def49fb3bb30f93009735",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "skip_worktree_sha256": "b60da2200987e1f79b8e0cdd36cf85c43f720cb2db94e898ef09b3738f6f173d",
+        "sparse_checkout": "true",
+        "tracked": 4882,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 3,
+          "remote-curl": 3
+        },
+        "promisor_fetch_sizes": [
+          1,
+          531
+        ]
+      }
+    },
+    {
+      "clean": true,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/microsoft/vscode.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 1303591,
+      "repo": "vscode-tree",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 2.467131584,
+      "started": "2026-12-28T20:30:16.628230+00:00",
+      "state": {
+        "boundaries": [
+          "360f08fd407320cb295905e4e16ee7ca06da9b2f"
+        ],
+        "branch": "refs/heads/main",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "360f08fd407320cb295905e4e16ee7ca06da9b2f",
+        "index_sha256": "1bf2f3cd59dcf509a0bf9af7d4db270af81b823314755f610a19ed026452dcfa",
+        "materialized": 30,
+        "origin": "https://github.com/microsoft/vscode.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "ca1eb20bd82ebb19237840bfef85a7c78b88d45167ff1b36fdf5c4ba5c45b096",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "skip_worktree_sha256": "1c1693bac03b905bd10439864d2718b9c094e636aab256642f5155b7769008e5",
+        "sparse_checkout": "true",
+        "tracked": 21772,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 3,
+          "remote-curl": 3
+        },
+        "promisor_fetch_sizes": [
+          1,
+          30
+        ]
+      }
+    },
+    {
+      "clean": true,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/torvalds/linux.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 3512317,
+      "repo": "linux-tree",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 25.081943334,
+      "started": "2026-12-28T20:30:56.385888+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "branch": "refs/heads/master",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "index_sha256": "979a993eda976d22da6497b23f5cc6fa67cf8aa720c484399a329a9e01bc7097",
+        "materialized": 18,
+        "origin": "https://github.com/torvalds/linux.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "196a38f8befd6ee87ad7e771129f79ccf71682b2b67ac1ce00adf9a182ba9524",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "skip_worktree_sha256": "d7c2db404290a164a042c7dee63ee51077864c2d28b64524ed0b086a8b9f9d47",
+        "sparse_checkout": "true",
+        "tracked": 98444,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 3,
+          "remote-curl": 3
+        },
+        "promisor_fetch_sizes": [
+          1,
+          18
+        ]
+      }
+    },
+    {
+      "clean": true,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "https://github.com/rust-lang/rust.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 52391891,
+      "repo": "rust",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 23.358325292000004,
+      "started": "2026-12-28T20:31:21.468715+00:00",
+      "state": {
+        "boundaries": [
+          "543beefebe9b92570125380e9bdbdd8b0cf55ad1"
+        ],
+        "branch": "refs/heads/main",
+        "head": "543beefebe9b92570125380e9bdbdd8b0cf55ad1",
+        "index_sha256": "1b5ed85b5024061582a87685f12773034aa612beb819f025e47464f117585d2d",
+        "origin": "https://github.com/rust-lang/rust.git",
+        "ref_count": 3,
+        "refs_sha256": "006ce35c389a1df65942a766a221652ba40fb721e6be337af1908a09823bd37e",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "tracked": 65761,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 1,
+          "remote-curl": 1
+        },
+        "promisor_fetch_sizes": []
+      }
+    },
+    {
+      "clean": null,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "--no-checkout",
+        "https://github.com/torvalds/linux.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 306730967,
+      "repo": "linux-no-checkout",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 95.44309399999999,
+      "started": "2026-12-28T20:31:53.914788+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "branch": "refs/heads/master",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "head_paths": 98444,
+        "index_present": false,
+        "index_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "origin": "https://github.com/torvalds/linux.git",
+        "ref_count": 3,
+        "refs_sha256": "196a38f8befd6ee87ad7e771129f79ccf71682b2b67ac1ce00adf9a182ba9524",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "tracked": 0,
+        "upstream": "refs/remotes/origin/master",
+        "worktree_empty": true
+      },
+      "status_excerpt": "",
+      "stderr": ""
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/microsoft/vscode.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 1307055,
+      "repo": "vscode-tree",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 1.984544333,
+      "started": "2026-12-28T20:34:37.474045+00:00",
+      "state": {
+        "boundaries": [
+          "360f08fd407320cb295905e4e16ee7ca06da9b2f"
+        ],
+        "branch": "refs/heads/main",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "360f08fd407320cb295905e4e16ee7ca06da9b2f",
+        "index_sha256": "1bf2f3cd59dcf509a0bf9af7d4db270af81b823314755f610a19ed026452dcfa",
+        "materialized": 30,
+        "origin": "https://github.com/microsoft/vscode.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "ca1eb20bd82ebb19237840bfef85a7c78b88d45167ff1b36fdf5c4ba5c45b096",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "skip_worktree_sha256": "1c1693bac03b905bd10439864d2718b9c094e636aab256642f5155b7769008e5",
+        "sparse_checkout": "true",
+        "tracked": 21772,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.378s received 414 refs\ntachyon: 1.069s received primary pack\ntachyon: 1.078s native index 973666 bytes\ntachyon: 1.078s fetching 4 batches over 4 lanes\ntachyon: 1.307s native index 31506 bytes\ntachyon: 1.307s indexed batch 4\ntachyon: 1.329s native index 260095 bytes\ntachyon: 1.329s indexed batch 3\ntachyon: 1.428s native index 14846 bytes\ntachyon: 1.428s indexed batch 1\ntachyon: 1.453s native index 26942 bytes\ntachyon: 1.453s indexed batch 2\ntachyon: 1.455s verified advertised tips\ntachyon: clone complete\n",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 0,
+          "remote-curl": 0
+        },
+        "promisor_fetch_sizes": []
+      }
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/torvalds/linux.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 3512452,
+      "repo": "linux-tree",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 1.8303744590000002,
+      "started": "2026-12-28T20:34:39.803315+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "branch": "refs/heads/master",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "index_sha256": "979a993eda976d22da6497b23f5cc6fa67cf8aa720c484399a329a9e01bc7097",
+        "materialized": 18,
+        "origin": "https://github.com/torvalds/linux.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "196a38f8befd6ee87ad7e771129f79ccf71682b2b67ac1ce00adf9a182ba9524",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "skip_worktree_sha256": "d7c2db404290a164a042c7dee63ee51077864c2d28b64524ed0b086a8b9f9d47",
+        "sparse_checkout": "true",
+        "tracked": 98444,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.270s received 960 refs\ntachyon: 1.154s received primary pack\ntachyon: 1.161s native index 3177995 bytes\ntachyon: 1.162s fetching 4 batches over 4 lanes\ntachyon: 1.356s native index 1606 bytes\ntachyon: 1.356s indexed batch 3\ntachyon: 1.402s native index 3926 bytes\ntachyon: 1.403s indexed batch 2\ntachyon: 1.460s native index 80273 bytes\ntachyon: 1.460s indexed batch 1\ntachyon: 1.686s native index 248652 bytes\ntachyon: 1.686s indexed batch 4\ntachyon: 1.688s verified advertised tips\ntachyon: clone complete\n",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 0,
+          "remote-curl": 0
+        },
+        "promisor_fetch_sizes": []
+      }
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 2483884,
+      "repo": "git-tree",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 1.9358885839999997,
+      "started": "2026-12-28T20:34:42.165286+00:00",
+      "state": {
+        "boundaries": [
+          "b8df996a24bc06948c56486b388fbc1434fcb18b"
+        ],
+        "branch": "refs/heads/master",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "materialized": 532,
+        "origin": "https://github.com/git/git.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "6cee93ae4026d8faeab99d4994e0b96ae5039152381def49fb3bb30f93009735",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "skip_worktree_sha256": "b60da2200987e1f79b8e0cdd36cf85c43f720cb2db94e898ef09b3738f6f173d",
+        "sparse_checkout": "true",
+        "tracked": 4882,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.311s received 1024 refs\ntachyon: 0.559s received primary pack\ntachyon: 0.561s native index 150341 bytes\ntachyon: 0.562s fetching 4 batches over 4 lanes\ntachyon: 1.037s native index 625642 bytes\ntachyon: 1.037s indexed batch 2\ntachyon: 1.078s native index 588353 bytes\ntachyon: 1.078s indexed batch 3\ntachyon: 1.205s native index 497887 bytes\ntachyon: 1.205s indexed batch 1\ntachyon: 1.748s native index 621661 bytes\ntachyon: 1.748s indexed batch 4\ntachyon: 1.749s verified advertised tips\ntachyon: clone complete\n",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 0,
+          "remote-curl": 0
+        },
+        "promisor_fetch_sizes": []
+      }
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 266620766,
+      "repo": "git",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 61.352690458000005,
+      "started": "2026-12-28T20:34:44.418378+00:00",
+      "state": {
+        "boundaries": [],
+        "branch": "refs/heads/master",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "origin": "https://github.com/git/git.git",
+        "ref_count": 1033,
+        "refs_sha256": "369b3ca69541c0884f3927a5a760319856813cc094787215d03cdfbda15feb78",
+        "refspec": "+refs/heads/*:refs/remotes/origin/*",
+        "shallow": false,
+        "tracked": 4882,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.365s received 1031 refs\ntachyon: 0.365s fetching 4 batches over 4 lanes\ntachyon: 7.925s native index 61977031 bytes\ntachyon: 7.925s indexed batch 1\ntachyon: 24.822s native index 34607056 bytes\ntachyon: 24.823s indexed batch 2\ntachyon: 39.153s native index 68901162 bytes\ntachyon: 39.155s indexed batch 3\ntachyon: 57.714s native index 101135517 bytes\ntachyon: 57.715s indexed batch 4\ntachyon: 57.775s verified advertised tips\ntachyon: 0.002s using Git checkout for repository semantics\ntachyon: clone complete\n"
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "https://github.com/microsoft/vscode.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 102838842,
+      "repo": "vscode",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 25.097156499999997,
+      "started": "2026-12-28T20:35:49.794261+00:00",
+      "state": {
+        "boundaries": [
+          "360f08fd407320cb295905e4e16ee7ca06da9b2f"
+        ],
+        "branch": "refs/heads/main",
+        "head": "360f08fd407320cb295905e4e16ee7ca06da9b2f",
+        "index_sha256": "1bf2f3cd59dcf509a0bf9af7d4db270af81b823314755f610a19ed026452dcfa",
+        "origin": "https://github.com/microsoft/vscode.git",
+        "ref_count": 3,
+        "refs_sha256": "ca1eb20bd82ebb19237840bfef85a7c78b88d45167ff1b36fdf5c4ba5c45b096",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "tracked": 21772,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.272s received 414 refs\ntachyon: 0.921s received primary pack\ntachyon: 0.938s native index 973691 bytes\ntachyon: 0.961s fetching 4 batches over 4 lanes\ntachyon: 5.492s native index 22663368 bytes\ntachyon: 5.493s indexed batch 3\ntachyon: 16.656s native index 28841626 bytes\ntachyon: 16.657s indexed batch 2\ntachyon: 17.480s native index 18366689 bytes\ntachyon: 17.481s indexed batch 1\ntachyon: 23.505s native index 31993468 bytes\ntachyon: 23.506s indexed batch 4\ntachyon: 23.510s verified advertised tips\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: clone complete\n"
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "https://github.com/rust-lang/rust.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 54520776,
+      "repo": "rust",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 19.32595316599999,
+      "started": "2026-12-28T20:36:19.017577+00:00",
+      "state": {
+        "boundaries": [
+          "543beefebe9b92570125380e9bdbdd8b0cf55ad1"
+        ],
+        "branch": "refs/heads/main",
+        "head": "543beefebe9b92570125380e9bdbdd8b0cf55ad1",
+        "index_sha256": "1b5ed85b5024061582a87685f12773034aa612beb819f025e47464f117585d2d",
+        "origin": "https://github.com/rust-lang/rust.git",
+        "ref_count": 3,
+        "refs_sha256": "006ce35c389a1df65942a766a221652ba40fb721e6be337af1908a09823bd37e",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "tracked": 65761,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.431s received 169 refs\ntachyon: 1.391s received primary pack\ntachyon: 1.399s native index 2233890 bytes\ntachyon: 1.436s fetching 9 batches over 4 lanes\ntachyon: 5.870s native index 5759692 bytes\ntachyon: 5.870s indexed batch 4\ntachyon: 6.485s native index 5576684 bytes\ntachyon: 6.485s indexed batch 3\ntachyon: 7.393s native index 5621043 bytes\ntachyon: 7.394s indexed batch 1\ntachyon: 8.537s native index 6012603 bytes\ntachyon: 8.537s indexed batch 5\ntachyon: 9.093s native index 5676172 bytes\ntachyon: 9.094s indexed batch 2\ntachyon: 14.402s native index 5450060 bytes\ntachyon: 14.403s indexed batch 7\ntachyon: 14.850s native index 5743135 bytes\ntachyon: 14.850s indexed batch 6\ntachyon: 15.102s native index 6241082 bytes\ntachyon: 15.102s indexed batch 8\ntachyon: 15.895s native index 6206415 bytes\ntachyon: 15.896s indexed batch 9\ntachyon: 15.905s verified advertised tips\ntachyon: 0.002s using Git checkout for repository semantics\ntachyon: clone complete\n"
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": null,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "--no-checkout",
+        "https://github.com/torvalds/linux.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 318679577,
+      "repo": "linux-no-checkout",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 56.272781499999994,
+      "started": "2026-12-28T20:36:43.734566+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "branch": "refs/heads/master",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "head_paths": 98444,
+        "index_present": false,
+        "index_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "origin": "https://github.com/torvalds/linux.git",
+        "ref_count": 3,
+        "refs_sha256": "196a38f8befd6ee87ad7e771129f79ccf71682b2b67ac1ce00adf9a182ba9524",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "tracked": 0,
+        "upstream": "refs/remotes/origin/master",
+        "worktree_empty": true
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.257s received 960 refs\ntachyon: 1.146s received primary pack\ntachyon: 1.158s native index 3177995 bytes\ntachyon: 1.225s fetching 13 batches over 4 lanes\ntachyon: 5.479s native index 24223615 bytes\ntachyon: 5.480s indexed batch 3\ntachyon: 11.363s native index 26575223 bytes\ntachyon: 11.364s indexed batch 5\ntachyon: 21.520s native index 23074068 bytes\ntachyon: 21.520s indexed batch 1\ntachyon: 22.175s native index 23922262 bytes\ntachyon: 22.175s indexed batch 2\ntachyon: 23.005s native index 23361991 bytes\ntachyon: 23.006s indexed batch 6\ntachyon: 23.730s native index 23853288 bytes\ntachyon: 23.731s indexed batch 4\ntachyon: 38.772s native index 24383322 bytes\ntachyon: 38.773s indexed batch 7\ntachyon: 42.117s native index 24980328 bytes\ntachyon: 42.118s indexed batch 8\ntachyon: 42.223s native index 23070791 bytes\ntachyon: 42.224s indexed batch 9\ntachyon: 43.237s native index 24745298 bytes\ntachyon: 43.237s indexed batch 10\ntachyon: 52.466s native index 25305890 bytes\ntachyon: 52.468s indexed batch 11\ntachyon: 55.572s native index 24192477 bytes\ntachyon: 55.573s indexed batch 13\ntachyon: 56.048s native index 23813029 bytes\ntachyon: 56.049s indexed batch 12\ntachyon: 56.067s verified advertised tips\ntachyon: clone complete\n"
+    },
+    {
+      "clean": true,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/torvalds/linux.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 3512318,
+      "repo": "linux-tree",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 25.417511,
+      "started": "2026-12-28T20:40:23.335720+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "branch": "refs/heads/master",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "index_sha256": "979a993eda976d22da6497b23f5cc6fa67cf8aa720c484399a329a9e01bc7097",
+        "materialized": 18,
+        "origin": "https://github.com/torvalds/linux.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "196a38f8befd6ee87ad7e771129f79ccf71682b2b67ac1ce00adf9a182ba9524",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "skip_worktree_sha256": "d7c2db404290a164a042c7dee63ee51077864c2d28b64524ed0b086a8b9f9d47",
+        "sparse_checkout": "true",
+        "tracked": 98444,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 3,
+          "remote-curl": 3
+        },
+        "promisor_fetch_sizes": [
+          1,
+          18
+        ]
+      }
+    },
+    {
+      "clean": true,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/torvalds/linux.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 3512388,
+      "repo": "linux-tree",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 2.647841458000002,
+      "started": "2026-12-28T20:40:49.212995+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "branch": "refs/heads/master",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "index_sha256": "979a993eda976d22da6497b23f5cc6fa67cf8aa720c484399a329a9e01bc7097",
+        "materialized": 18,
+        "origin": "https://github.com/torvalds/linux.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "196a38f8befd6ee87ad7e771129f79ccf71682b2b67ac1ce00adf9a182ba9524",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "skip_worktree_sha256": "d7c2db404290a164a042c7dee63ee51077864c2d28b64524ed0b086a8b9f9d47",
+        "sparse_checkout": "true",
+        "tracked": 98444,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 3,
+          "remote-curl": 3
+        },
+        "promisor_fetch_sizes": [
+          1,
+          18
+        ]
+      }
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/torvalds/linux.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 3512452,
+      "repo": "linux-tree",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 1.9310079589999987,
+      "started": "2026-12-28T20:40:52.317838+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "branch": "refs/heads/master",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "index_sha256": "979a993eda976d22da6497b23f5cc6fa67cf8aa720c484399a329a9e01bc7097",
+        "materialized": 18,
+        "origin": "https://github.com/torvalds/linux.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "196a38f8befd6ee87ad7e771129f79ccf71682b2b67ac1ce00adf9a182ba9524",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "skip_worktree_sha256": "d7c2db404290a164a042c7dee63ee51077864c2d28b64524ed0b086a8b9f9d47",
+        "sparse_checkout": "true",
+        "tracked": 98444,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.289s received 960 refs\ntachyon: 1.179s received primary pack\ntachyon: 1.190s native index 3177995 bytes\ntachyon: 1.191s fetching 4 batches over 4 lanes\ntachyon: 1.422s native index 1606 bytes\ntachyon: 1.422s indexed batch 3\ntachyon: 1.549s native index 3926 bytes\ntachyon: 1.549s indexed batch 2\ntachyon: 1.675s native index 80273 bytes\ntachyon: 1.676s indexed batch 1\ntachyon: 1.786s native index 248652 bytes\ntachyon: 1.786s indexed batch 4\ntachyon: 1.789s verified advertised tips\ntachyon: clone complete\n",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 0,
+          "remote-curl": 0
+        },
+        "promisor_fetch_sizes": []
+      }
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/torvalds/linux.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 3511732,
+      "repo": "linux-tree",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 1.9980989589999965,
+      "started": "2026-12-28T20:40:54.782620+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "branch": "refs/heads/master",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "index_sha256": "979a993eda976d22da6497b23f5cc6fa67cf8aa720c484399a329a9e01bc7097",
+        "materialized": 18,
+        "origin": "https://github.com/torvalds/linux.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "196a38f8befd6ee87ad7e771129f79ccf71682b2b67ac1ce00adf9a182ba9524",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "skip_worktree_sha256": "d7c2db404290a164a042c7dee63ee51077864c2d28b64524ed0b086a8b9f9d47",
+        "sparse_checkout": "true",
+        "tracked": 98444,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.271s received 960 refs\ntachyon: 1.320s received primary pack\ntachyon: 1.327s native index 3177275 bytes\ntachyon: 1.327s fetching 4 batches over 4 lanes\ntachyon: 1.553s native index 3926 bytes\ntachyon: 1.553s indexed batch 2\ntachyon: 1.621s native index 1606 bytes\ntachyon: 1.621s indexed batch 3\ntachyon: 1.853s native index 80273 bytes\ntachyon: 1.854s indexed batch 1\ntachyon: 1.859s native index 248652 bytes\ntachyon: 1.859s indexed batch 4\ntachyon: 1.860s verified advertised tips\ntachyon: clone complete\n",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 0,
+          "remote-curl": 0
+        },
+        "promisor_fetch_sizes": []
+      }
+    },
+    {
+      "clean": true,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/microsoft/vscode.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 1303620,
+      "repo": "vscode-tree",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 2.273219042000001,
+      "started": "2026-12-28T20:40:57.325122+00:00",
+      "state": {
+        "boundaries": [
+          "360f08fd407320cb295905e4e16ee7ca06da9b2f"
+        ],
+        "branch": "refs/heads/main",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "360f08fd407320cb295905e4e16ee7ca06da9b2f",
+        "index_sha256": "1bf2f3cd59dcf509a0bf9af7d4db270af81b823314755f610a19ed026452dcfa",
+        "materialized": 30,
+        "origin": "https://github.com/microsoft/vscode.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "ca1eb20bd82ebb19237840bfef85a7c78b88d45167ff1b36fdf5c4ba5c45b096",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "skip_worktree_sha256": "1c1693bac03b905bd10439864d2718b9c094e636aab256642f5155b7769008e5",
+        "sparse_checkout": "true",
+        "tracked": 21772,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 3,
+          "remote-curl": 3
+        },
+        "promisor_fetch_sizes": [
+          1,
+          30
+        ]
+      }
+    },
+    {
+      "clean": true,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/microsoft/vscode.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 1303620,
+      "repo": "vscode-tree",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 2.3197474589999985,
+      "started": "2026-12-28T20:40:59.914800+00:00",
+      "state": {
+        "boundaries": [
+          "360f08fd407320cb295905e4e16ee7ca06da9b2f"
+        ],
+        "branch": "refs/heads/main",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "360f08fd407320cb295905e4e16ee7ca06da9b2f",
+        "index_sha256": "1bf2f3cd59dcf509a0bf9af7d4db270af81b823314755f610a19ed026452dcfa",
+        "materialized": 30,
+        "origin": "https://github.com/microsoft/vscode.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "ca1eb20bd82ebb19237840bfef85a7c78b88d45167ff1b36fdf5c4ba5c45b096",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "skip_worktree_sha256": "1c1693bac03b905bd10439864d2718b9c094e636aab256642f5155b7769008e5",
+        "sparse_checkout": "true",
+        "tracked": 21772,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 3,
+          "remote-curl": 3
+        },
+        "promisor_fetch_sizes": [
+          1,
+          30
+        ]
+      }
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/microsoft/vscode.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 1307051,
+      "repo": "vscode-tree",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 1.2544318750000016,
+      "started": "2026-12-28T20:41:02.529005+00:00",
+      "state": {
+        "boundaries": [
+          "360f08fd407320cb295905e4e16ee7ca06da9b2f"
+        ],
+        "branch": "refs/heads/main",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "360f08fd407320cb295905e4e16ee7ca06da9b2f",
+        "index_sha256": "1bf2f3cd59dcf509a0bf9af7d4db270af81b823314755f610a19ed026452dcfa",
+        "materialized": 30,
+        "origin": "https://github.com/microsoft/vscode.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "ca1eb20bd82ebb19237840bfef85a7c78b88d45167ff1b36fdf5c4ba5c45b096",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "skip_worktree_sha256": "1c1693bac03b905bd10439864d2718b9c094e636aab256642f5155b7769008e5",
+        "sparse_checkout": "true",
+        "tracked": 21772,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.202s received 414 refs\ntachyon: 0.673s received primary pack\ntachyon: 0.684s native index 973662 bytes\ntachyon: 0.685s fetching 4 batches over 4 lanes\ntachyon: 0.949s native index 26942 bytes\ntachyon: 0.949s indexed batch 2\ntachyon: 1.080s native index 14846 bytes\ntachyon: 1.080s indexed batch 1\ntachyon: 1.093s native index 260095 bytes\ntachyon: 1.093s indexed batch 3\ntachyon: 1.114s native index 31506 bytes\ntachyon: 1.114s indexed batch 4\ntachyon: 1.116s verified advertised tips\ntachyon: clone complete\n",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 0,
+          "remote-curl": 0
+        },
+        "promisor_fetch_sizes": []
+      }
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/microsoft/vscode.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 1307051,
+      "repo": "vscode-tree",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 1.330892042000002,
+      "started": "2026-12-28T20:41:04.120943+00:00",
+      "state": {
+        "boundaries": [
+          "360f08fd407320cb295905e4e16ee7ca06da9b2f"
+        ],
+        "branch": "refs/heads/main",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "360f08fd407320cb295905e4e16ee7ca06da9b2f",
+        "index_sha256": "1bf2f3cd59dcf509a0bf9af7d4db270af81b823314755f610a19ed026452dcfa",
+        "materialized": 30,
+        "origin": "https://github.com/microsoft/vscode.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "ca1eb20bd82ebb19237840bfef85a7c78b88d45167ff1b36fdf5c4ba5c45b096",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "skip_worktree_sha256": "1c1693bac03b905bd10439864d2718b9c094e636aab256642f5155b7769008e5",
+        "sparse_checkout": "true",
+        "tracked": 21772,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.220s received 414 refs\ntachyon: 0.626s received primary pack\ntachyon: 0.640s native index 973662 bytes\ntachyon: 0.640s fetching 4 batches over 4 lanes\ntachyon: 0.896s native index 26942 bytes\ntachyon: 0.897s indexed batch 2\ntachyon: 1.064s native index 31506 bytes\ntachyon: 1.064s indexed batch 4\ntachyon: 1.119s native index 260095 bytes\ntachyon: 1.119s indexed batch 3\ntachyon: 1.185s native index 14846 bytes\ntachyon: 1.185s indexed batch 1\ntachyon: 1.188s verified advertised tips\ntachyon: clone complete\n",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 0,
+          "remote-curl": 0
+        },
+        "promisor_fetch_sizes": []
+      }
+    },
+    {
+      "clean": true,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 2483820,
+      "repo": "git-tree",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 3.1110502500000052,
+      "started": "2026-12-28T20:41:05.788886+00:00",
+      "state": {
+        "boundaries": [
+          "b8df996a24bc06948c56486b388fbc1434fcb18b"
+        ],
+        "branch": "refs/heads/master",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "materialized": 532,
+        "origin": "https://github.com/git/git.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "6cee93ae4026d8faeab99d4994e0b96ae5039152381def49fb3bb30f93009735",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "skip_worktree_sha256": "b60da2200987e1f79b8e0cdd36cf85c43f720cb2db94e898ef09b3738f6f173d",
+        "sparse_checkout": "true",
+        "tracked": 4882,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 3,
+          "remote-curl": 3
+        },
+        "promisor_fetch_sizes": [
+          1,
+          531
+        ]
+      }
+    },
+    {
+      "clean": true,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 2483820,
+      "repo": "git-tree",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 2.9279778749999963,
+      "started": "2026-12-28T20:41:09.197050+00:00",
+      "state": {
+        "boundaries": [
+          "b8df996a24bc06948c56486b388fbc1434fcb18b"
+        ],
+        "branch": "refs/heads/master",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "materialized": 532,
+        "origin": "https://github.com/git/git.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "6cee93ae4026d8faeab99d4994e0b96ae5039152381def49fb3bb30f93009735",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "skip_worktree_sha256": "b60da2200987e1f79b8e0cdd36cf85c43f720cb2db94e898ef09b3738f6f173d",
+        "sparse_checkout": "true",
+        "tracked": 4882,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 3,
+          "remote-curl": 3
+        },
+        "promisor_fetch_sizes": [
+          1,
+          531
+        ]
+      }
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 2483884,
+      "repo": "git-tree",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 1.7131998750000008,
+      "started": "2026-12-28T20:41:12.465466+00:00",
+      "state": {
+        "boundaries": [
+          "b8df996a24bc06948c56486b388fbc1434fcb18b"
+        ],
+        "branch": "refs/heads/master",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "materialized": 532,
+        "origin": "https://github.com/git/git.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "6cee93ae4026d8faeab99d4994e0b96ae5039152381def49fb3bb30f93009735",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "skip_worktree_sha256": "b60da2200987e1f79b8e0cdd36cf85c43f720cb2db94e898ef09b3738f6f173d",
+        "sparse_checkout": "true",
+        "tracked": 4882,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.286s received 1024 refs\ntachyon: 0.518s received primary pack\ntachyon: 0.523s native index 150341 bytes\ntachyon: 0.525s fetching 4 batches over 4 lanes\ntachyon: 0.964s native index 588353 bytes\ntachyon: 0.964s indexed batch 3\ntachyon: 1.169s native index 497887 bytes\ntachyon: 1.169s indexed batch 1\ntachyon: 1.180s native index 621661 bytes\ntachyon: 1.180s indexed batch 4\ntachyon: 1.485s native index 625642 bytes\ntachyon: 1.485s indexed batch 2\ntachyon: 1.486s verified advertised tips\ntachyon: clone complete\n",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 0,
+          "remote-curl": 0
+        },
+        "promisor_fetch_sizes": []
+      }
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 2483884,
+      "repo": "git-tree",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 1.6724822500000016,
+      "started": "2026-12-28T20:41:14.565614+00:00",
+      "state": {
+        "boundaries": [
+          "b8df996a24bc06948c56486b388fbc1434fcb18b"
+        ],
+        "branch": "refs/heads/master",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "materialized": 532,
+        "origin": "https://github.com/git/git.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "6cee93ae4026d8faeab99d4994e0b96ae5039152381def49fb3bb30f93009735",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "skip_worktree_sha256": "b60da2200987e1f79b8e0cdd36cf85c43f720cb2db94e898ef09b3738f6f173d",
+        "sparse_checkout": "true",
+        "tracked": 4882,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.253s received 1024 refs\ntachyon: 0.491s received primary pack\ntachyon: 0.494s native index 150341 bytes\ntachyon: 0.494s fetching 4 batches over 4 lanes\ntachyon: 0.902s native index 625642 bytes\ntachyon: 0.902s indexed batch 2\ntachyon: 1.176s native index 588353 bytes\ntachyon: 1.178s indexed batch 3\ntachyon: 1.393s native index 497887 bytes\ntachyon: 1.394s indexed batch 1\ntachyon: 1.476s native index 621661 bytes\ntachyon: 1.476s indexed batch 4\ntachyon: 1.477s verified advertised tips\ntachyon: clone complete\n",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 0,
+          "remote-curl": 0
+        },
+        "promisor_fetch_sizes": []
+      }
+    },
+    {
+      "clean": true,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 331921161,
+      "repo": "git",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 118.49347583299999,
+      "started": "2026-12-28T20:41:16.562533+00:00",
+      "state": {
+        "boundaries": [],
+        "branch": "refs/heads/master",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "origin": "https://github.com/git/git.git",
+        "ref_count": 1033,
+        "refs_sha256": "369b3ca69541c0884f3927a5a760319856813cc094787215d03cdfbda15feb78",
+        "refspec": "+refs/heads/*:refs/remotes/origin/*",
+        "shallow": false,
+        "tracked": 4882,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": ""
+    },
+    {
+      "clean": true,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 333782443,
+      "repo": "git",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 97.68919679199999,
+      "started": "2026-12-28T20:43:19.436019+00:00",
+      "state": {
+        "boundaries": [],
+        "branch": "refs/heads/master",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "origin": "https://github.com/git/git.git",
+        "ref_count": 1033,
+        "refs_sha256": "369b3ca69541c0884f3927a5a760319856813cc094787215d03cdfbda15feb78",
+        "refspec": "+refs/heads/*:refs/remotes/origin/*",
+        "shallow": false,
+        "tracked": 4882,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": ""
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 267688799,
+      "repo": "git",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 56.80063808399996,
+      "started": "2026-12-28T20:45:01.406299+00:00",
+      "state": {
+        "boundaries": [],
+        "branch": "refs/heads/master",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "origin": "https://github.com/git/git.git",
+        "ref_count": 1033,
+        "refs_sha256": "369b3ca69541c0884f3927a5a760319856813cc094787215d03cdfbda15feb78",
+        "refspec": "+refs/heads/*:refs/remotes/origin/*",
+        "shallow": false,
+        "tracked": 4882,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.749s received 1031 refs\ntachyon: 0.749s fetching 4 batches over 4 lanes\ntachyon: 13.171s native index 34607056 bytes\ntachyon: 13.171s indexed batch 2\ntachyon: 31.431s native index 61995823 bytes\ntachyon: 31.431s indexed batch 1\ntachyon: 39.414s native index 68957592 bytes\ntachyon: 39.414s indexed batch 3\ntachyon: 50.740s native index 102128328 bytes\ntachyon: 50.742s indexed batch 4\ntachyon: 50.807s verified advertised tips\ntachyon: 0.011s using Git checkout for repository semantics\ntachyon: clone complete\n"
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 266620766,
+      "repo": "git",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 46.307229292000045,
+      "started": "2026-12-28T20:46:09.061002+00:00",
+      "state": {
+        "boundaries": [],
+        "branch": "refs/heads/master",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "origin": "https://github.com/git/git.git",
+        "ref_count": 1033,
+        "refs_sha256": "369b3ca69541c0884f3927a5a760319856813cc094787215d03cdfbda15feb78",
+        "refspec": "+refs/heads/*:refs/remotes/origin/*",
+        "shallow": false,
+        "tracked": 4882,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.335s received 1031 refs\ntachyon: 0.336s fetching 4 batches over 4 lanes\ntachyon: 24.689s native index 101135517 bytes\ntachyon: 24.689s indexed batch 4\ntachyon: 27.733s native index 34607056 bytes\ntachyon: 27.734s indexed batch 2\ntachyon: 34.573s native index 61977031 bytes\ntachyon: 34.576s indexed batch 1\ntachyon: 42.167s native index 68901162 bytes\ntachyon: 42.167s indexed batch 3\ntachyon: 42.226s verified advertised tips\ntachyon: 0.003s using Git checkout for repository semantics\ntachyon: clone complete\n"
+    },
+    {
+      "clean": true,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "https://github.com/microsoft/vscode.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 101398270,
+      "repo": "vscode",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 34.452349916,
+      "started": "2026-12-28T20:46:59.410963+00:00",
+      "state": {
+        "boundaries": [
+          "360f08fd407320cb295905e4e16ee7ca06da9b2f"
+        ],
+        "branch": "refs/heads/main",
+        "head": "360f08fd407320cb295905e4e16ee7ca06da9b2f",
+        "index_sha256": "1bf2f3cd59dcf509a0bf9af7d4db270af81b823314755f610a19ed026452dcfa",
+        "origin": "https://github.com/microsoft/vscode.git",
+        "ref_count": 3,
+        "refs_sha256": "ca1eb20bd82ebb19237840bfef85a7c78b88d45167ff1b36fdf5c4ba5c45b096",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "tracked": 21772,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": ""
+    },
+    {
+      "clean": true,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "https://github.com/microsoft/vscode.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 101398270,
+      "repo": "vscode",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 30.976031375000048,
+      "started": "2026-12-28T20:47:37.013782+00:00",
+      "state": {
+        "boundaries": [
+          "360f08fd407320cb295905e4e16ee7ca06da9b2f"
+        ],
+        "branch": "refs/heads/main",
+        "head": "360f08fd407320cb295905e4e16ee7ca06da9b2f",
+        "index_sha256": "1bf2f3cd59dcf509a0bf9af7d4db270af81b823314755f610a19ed026452dcfa",
+        "origin": "https://github.com/microsoft/vscode.git",
+        "ref_count": 3,
+        "refs_sha256": "ca1eb20bd82ebb19237840bfef85a7c78b88d45167ff1b36fdf5c4ba5c45b096",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "tracked": 21772,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": ""
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "https://github.com/microsoft/vscode.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 102827824,
+      "repo": "vscode",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 21.936882834000016,
+      "started": "2026-12-28T20:48:11.179186+00:00",
+      "state": {
+        "boundaries": [
+          "360f08fd407320cb295905e4e16ee7ca06da9b2f"
+        ],
+        "branch": "refs/heads/main",
+        "head": "360f08fd407320cb295905e4e16ee7ca06da9b2f",
+        "index_sha256": "1bf2f3cd59dcf509a0bf9af7d4db270af81b823314755f610a19ed026452dcfa",
+        "origin": "https://github.com/microsoft/vscode.git",
+        "ref_count": 3,
+        "refs_sha256": "ca1eb20bd82ebb19237840bfef85a7c78b88d45167ff1b36fdf5c4ba5c45b096",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "tracked": 21772,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.240s received 414 refs\ntachyon: 0.812s received primary pack\ntachyon: 0.827s native index 973691 bytes\ntachyon: 0.850s fetching 4 batches over 4 lanes\ntachyon: 6.492s native index 28830608 bytes\ntachyon: 6.493s indexed batch 2\ntachyon: 14.068s native index 18366689 bytes\ntachyon: 14.068s indexed batch 1\ntachyon: 18.762s native index 22663368 bytes\ntachyon: 18.762s indexed batch 3\ntachyon: 20.135s native index 31993468 bytes\ntachyon: 20.135s indexed batch 4\ntachyon: 20.140s verified advertised tips\ntachyon: 0.002s using Git checkout for repository semantics\ntachyon: clone complete\n"
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "https://github.com/microsoft/vscode.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 102848184,
+      "repo": "vscode",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 23.999839624999993,
+      "started": "2026-12-28T20:48:35.658279+00:00",
+      "state": {
+        "boundaries": [
+          "360f08fd407320cb295905e4e16ee7ca06da9b2f"
+        ],
+        "branch": "refs/heads/main",
+        "head": "360f08fd407320cb295905e4e16ee7ca06da9b2f",
+        "index_sha256": "1bf2f3cd59dcf509a0bf9af7d4db270af81b823314755f610a19ed026452dcfa",
+        "origin": "https://github.com/microsoft/vscode.git",
+        "ref_count": 3,
+        "refs_sha256": "ca1eb20bd82ebb19237840bfef85a7c78b88d45167ff1b36fdf5c4ba5c45b096",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "tracked": 21772,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.239s received 414 refs\ntachyon: 0.639s received primary pack\ntachyon: 0.647s native index 973662 bytes\ntachyon: 0.665s fetching 4 batches over 4 lanes\ntachyon: 7.667s native index 28841626 bytes\ntachyon: 7.668s indexed batch 2\ntachyon: 16.033s native index 18366689 bytes\ntachyon: 16.034s indexed batch 1\ntachyon: 19.661s native index 22672739 bytes\ntachyon: 19.661s indexed batch 3\ntachyon: 22.314s native index 31993468 bytes\ntachyon: 22.314s indexed batch 4\ntachyon: 22.320s verified advertised tips\ntachyon: 0.002s using Git checkout for repository semantics\ntachyon: clone complete\n"
+    },
+    {
+      "clean": true,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "https://github.com/rust-lang/rust.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 52391891,
+      "repo": "rust",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 22.82707608299995,
+      "started": "2026-12-28T20:49:03.320685+00:00",
+      "state": {
+        "boundaries": [
+          "543beefebe9b92570125380e9bdbdd8b0cf55ad1"
+        ],
+        "branch": "refs/heads/main",
+        "head": "543beefebe9b92570125380e9bdbdd8b0cf55ad1",
+        "index_sha256": "1b5ed85b5024061582a87685f12773034aa612beb819f025e47464f117585d2d",
+        "origin": "https://github.com/rust-lang/rust.git",
+        "ref_count": 3,
+        "refs_sha256": "006ce35c389a1df65942a766a221652ba40fb721e6be337af1908a09823bd37e",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "tracked": 65761,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": ""
+    },
+    {
+      "clean": true,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "https://github.com/rust-lang/rust.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 52391891,
+      "repo": "rust",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 17.588376625000024,
+      "started": "2026-12-28T20:49:31.266304+00:00",
+      "state": {
+        "boundaries": [
+          "543beefebe9b92570125380e9bdbdd8b0cf55ad1"
+        ],
+        "branch": "refs/heads/main",
+        "head": "543beefebe9b92570125380e9bdbdd8b0cf55ad1",
+        "index_sha256": "1b5ed85b5024061582a87685f12773034aa612beb819f025e47464f117585d2d",
+        "origin": "https://github.com/rust-lang/rust.git",
+        "ref_count": 3,
+        "refs_sha256": "006ce35c389a1df65942a766a221652ba40fb721e6be337af1908a09823bd37e",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "tracked": 65761,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": ""
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "https://github.com/rust-lang/rust.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 54520865,
+      "repo": "rust",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 16.639140915999974,
+      "started": "2026-12-28T20:49:54.283874+00:00",
+      "state": {
+        "boundaries": [
+          "543beefebe9b92570125380e9bdbdd8b0cf55ad1"
+        ],
+        "branch": "refs/heads/main",
+        "head": "543beefebe9b92570125380e9bdbdd8b0cf55ad1",
+        "index_sha256": "1b5ed85b5024061582a87685f12773034aa612beb819f025e47464f117585d2d",
+        "origin": "https://github.com/rust-lang/rust.git",
+        "ref_count": 3,
+        "refs_sha256": "006ce35c389a1df65942a766a221652ba40fb721e6be337af1908a09823bd37e",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "tracked": 65761,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.438s received 169 refs\ntachyon: 1.118s received primary pack\ntachyon: 1.125s native index 2233890 bytes\ntachyon: 1.170s fetching 9 batches over 4 lanes\ntachyon: 3.922s native index 5676172 bytes\ntachyon: 3.922s indexed batch 2\ntachyon: 6.454s native index 5621043 bytes\ntachyon: 6.454s indexed batch 1\ntachyon: 6.591s native index 6012603 bytes\ntachyon: 6.592s indexed batch 5\ntachyon: 7.346s native index 5759692 bytes\ntachyon: 7.347s indexed batch 4\ntachyon: 7.483s native index 5576684 bytes\ntachyon: 7.484s indexed batch 3\ntachyon: 8.301s native index 5450054 bytes\ntachyon: 8.302s indexed batch 7\ntachyon: 11.143s native index 5743135 bytes\ntachyon: 11.144s indexed batch 6\ntachyon: 11.683s native index 6206510 bytes\ntachyon: 11.684s indexed batch 9\ntachyon: 12.105s native index 6241082 bytes\ntachyon: 12.105s indexed batch 8\ntachyon: 12.117s verified advertised tips\ntachyon: 0.003s using Git checkout for repository semantics\ntachyon: clone complete\n"
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "https://github.com/rust-lang/rust.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 54520762,
+      "repo": "rust",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 13.735159791000001,
+      "started": "2026-12-28T20:50:17.188020+00:00",
+      "state": {
+        "boundaries": [
+          "543beefebe9b92570125380e9bdbdd8b0cf55ad1"
+        ],
+        "branch": "refs/heads/main",
+        "head": "543beefebe9b92570125380e9bdbdd8b0cf55ad1",
+        "index_sha256": "1b5ed85b5024061582a87685f12773034aa612beb819f025e47464f117585d2d",
+        "origin": "https://github.com/rust-lang/rust.git",
+        "ref_count": 3,
+        "refs_sha256": "006ce35c389a1df65942a766a221652ba40fb721e6be337af1908a09823bd37e",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "tracked": 65761,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.205s received 169 refs\ntachyon: 0.941s received primary pack\ntachyon: 0.949s native index 2233893 bytes\ntachyon: 0.988s fetching 9 batches over 4 lanes\ntachyon: 3.231s native index 5576684 bytes\ntachyon: 3.232s indexed batch 3\ntachyon: 3.590s native index 5759691 bytes\ntachyon: 3.591s indexed batch 4\ntachyon: 5.242s native index 6012602 bytes\ntachyon: 5.243s indexed batch 5\ntachyon: 5.536s native index 5743135 bytes\ntachyon: 5.537s indexed batch 6\ntachyon: 6.150s native index 5676068 bytes\ntachyon: 6.150s indexed batch 2\ntachyon: 7.387s native index 5621043 bytes\ntachyon: 7.388s indexed batch 1\ntachyon: 7.506s native index 5450054 bytes\ntachyon: 7.507s indexed batch 7\ntachyon: 8.424s native index 6241082 bytes\ntachyon: 8.424s indexed batch 8\ntachyon: 10.019s native index 6206510 bytes\ntachyon: 10.020s indexed batch 9\ntachyon: 10.030s verified advertised tips\ntachyon: 0.002s using Git checkout for repository semantics\ntachyon: clone complete\n"
+    },
+    {
+      "clean": null,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "--no-checkout",
+        "https://github.com/torvalds/linux.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 307073583,
+      "repo": "linux-no-checkout",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 97.98680720900006,
+      "started": "2026-12-28T20:50:37.090902+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "branch": "refs/heads/master",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "head_paths": 98444,
+        "index_present": false,
+        "index_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "origin": "https://github.com/torvalds/linux.git",
+        "ref_count": 3,
+        "refs_sha256": "196a38f8befd6ee87ad7e771129f79ccf71682b2b67ac1ce00adf9a182ba9524",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "tracked": 0,
+        "upstream": "refs/remotes/origin/master",
+        "worktree_empty": true
+      },
+      "status_excerpt": "",
+      "stderr": ""
+    },
+    {
+      "clean": null,
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "--no-checkout",
+        "https://github.com/torvalds/linux.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "label": "stock",
+      "pack_bytes": 307073583,
+      "repo": "linux-no-checkout",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 102.94640637500004,
+      "started": "2026-12-28T20:52:15.342922+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "branch": "refs/heads/master",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "head_paths": 98444,
+        "index_present": false,
+        "index_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "origin": "https://github.com/torvalds/linux.git",
+        "ref_count": 3,
+        "refs_sha256": "196a38f8befd6ee87ad7e771129f79ccf71682b2b67ac1ce00adf9a182ba9524",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "tracked": 0,
+        "upstream": "refs/remotes/origin/master",
+        "worktree_empty": true
+      },
+      "status_excerpt": "",
+      "stderr": ""
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": null,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "--no-checkout",
+        "https://github.com/torvalds/linux.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 318766429,
+      "repo": "linux-no-checkout",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 66.82076287500001,
+      "started": "2026-12-28T20:53:58.516088+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "branch": "refs/heads/master",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "head_paths": 98444,
+        "index_present": false,
+        "index_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "origin": "https://github.com/torvalds/linux.git",
+        "ref_count": 3,
+        "refs_sha256": "196a38f8befd6ee87ad7e771129f79ccf71682b2b67ac1ce00adf9a182ba9524",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "tracked": 0,
+        "upstream": "refs/remotes/origin/master",
+        "worktree_empty": true
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.307s received 960 refs\ntachyon: 1.567s received primary pack\ntachyon: 1.581s native index 3177531 bytes\ntachyon: 1.643s fetching 13 batches over 4 lanes\ntachyon: 7.310s native index 24249811 bytes\ntachyon: 7.311s indexed batch 3\ntachyon: 17.217s native index 23123628 bytes\ntachyon: 17.217s indexed batch 1\ntachyon: 22.645s native index 23900993 bytes\ntachyon: 22.646s indexed batch 4\ntachyon: 26.967s native index 26567010 bytes\ntachyon: 26.967s indexed batch 5\ntachyon: 27.231s native index 23972887 bytes\ntachyon: 27.231s indexed batch 2\ntachyon: 34.643s native index 24365967 bytes\ntachyon: 34.644s indexed batch 7\ntachyon: 45.196s native index 24951677 bytes\ntachyon: 45.197s indexed batch 8\ntachyon: 45.495s native index 23039819 bytes\ntachyon: 45.496s indexed batch 9\ntachyon: 51.695s native index 24729181 bytes\ntachyon: 51.697s indexed batch 10\ntachyon: 52.639s native index 23411271 bytes\ntachyon: 52.641s indexed batch 6\ntachyon: 63.355s native index 25319673 bytes\ntachyon: 63.356s indexed batch 11\ntachyon: 66.289s native index 24179110 bytes\ntachyon: 66.290s indexed batch 13\ntachyon: 66.615s native index 23777871 bytes\ntachyon: 66.616s indexed batch 12\ntachyon: 66.637s verified advertised tips\ntachyon: clone complete\n"
+    },
+    {
+      "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+      "clean": null,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "--no-checkout",
+        "https://github.com/torvalds/linux.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "e3c007162891606d37b83d4c42d6794581542f3f8b155b6de44c525134bfff4b",
+      "label": "four-lanes",
+      "lanes": "4",
+      "pack_bytes": 318705812,
+      "repo": "linux-no-checkout",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 49.79176533300006,
+      "started": "2026-12-28T20:55:05.532509+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "branch": "refs/heads/master",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "head_paths": 98444,
+        "index_present": false,
+        "index_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "origin": "https://github.com/torvalds/linux.git",
+        "ref_count": 3,
+        "refs_sha256": "196a38f8befd6ee87ad7e771129f79ccf71682b2b67ac1ce00adf9a182ba9524",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "tracked": 0,
+        "upstream": "refs/remotes/origin/master",
+        "worktree_empty": true
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.270s received 960 refs\ntachyon: 1.629s received primary pack\ntachyon: 1.648s native index 3177920 bytes\ntachyon: 1.725s fetching 13 batches over 4 lanes\ntachyon: 6.670s native index 24249811 bytes\ntachyon: 6.672s indexed batch 3\ntachyon: 10.527s native index 23908605 bytes\ntachyon: 10.528s indexed batch 2\ntachyon: 13.818s native index 26575223 bytes\ntachyon: 13.818s indexed batch 5\ntachyon: 19.977s native index 23121519 bytes\ntachyon: 19.977s indexed batch 1\ntachyon: 21.444s native index 23900993 bytes\ntachyon: 21.445s indexed batch 4\ntachyon: 23.060s native index 23361991 bytes\ntachyon: 23.061s indexed batch 6\ntachyon: 24.872s native index 24377490 bytes\ntachyon: 24.872s indexed batch 7\ntachyon: 34.547s native index 23051368 bytes\ntachyon: 34.548s indexed batch 9\ntachyon: 37.473s native index 24950985 bytes\ntachyon: 37.474s indexed batch 8\ntachyon: 38.520s native index 24737191 bytes\ntachyon: 38.520s indexed batch 10\ntachyon: 42.176s native index 25321278 bytes\ntachyon: 42.177s indexed batch 11\ntachyon: 46.680s native index 23778462 bytes\ntachyon: 46.681s indexed batch 12\ntachyon: 49.579s native index 24192976 bytes\ntachyon: 49.579s indexed batch 13\ntachyon: 49.600s verified advertised tips\ntachyon: clone complete\n"
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/microsoft/vscode.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 1307080,
+      "repo": "vscode-tree",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 1.447705541,
+      "started": "2026-12-28T20:55:55.619505+00:00",
+      "state": {
+        "boundaries": [
+          "360f08fd407320cb295905e4e16ee7ca06da9b2f"
+        ],
+        "branch": "refs/heads/main",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "360f08fd407320cb295905e4e16ee7ca06da9b2f",
+        "index_sha256": "1bf2f3cd59dcf509a0bf9af7d4db270af81b823314755f610a19ed026452dcfa",
+        "materialized": 30,
+        "origin": "https://github.com/microsoft/vscode.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "ca1eb20bd82ebb19237840bfef85a7c78b88d45167ff1b36fdf5c4ba5c45b096",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "skip_worktree_sha256": "1c1693bac03b905bd10439864d2718b9c094e636aab256642f5155b7769008e5",
+        "sparse_checkout": "true",
+        "tracked": 21772,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.250s received 414 refs\ntachyon: 0.715s received primary pack\ntachyon: 0.738s native index 973691 bytes\ntachyon: 0.739s fetching 4 batches over 4 lanes\ntachyon: 0.990s native index 26942 bytes\ntachyon: 0.991s indexed batch 2\ntachyon: 1.002s native index 14846 bytes\ntachyon: 1.002s indexed batch 1\ntachyon: 1.007s native index 31506 bytes\ntachyon: 1.007s indexed batch 4\ntachyon: 1.033s native index 260095 bytes\ntachyon: 1.033s indexed batch 3\ntachyon: 1.036s verified advertised tips\ntachyon: clone complete\n",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 0,
+          "remote-curl": 0
+        },
+        "promisor_fetch_sizes": []
+      }
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/torvalds/linux.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 3512452,
+      "repo": "linux-tree",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 1.717571625,
+      "started": "2026-12-28T20:55:57.341864+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "branch": "refs/heads/master",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "index_sha256": "979a993eda976d22da6497b23f5cc6fa67cf8aa720c484399a329a9e01bc7097",
+        "materialized": 18,
+        "origin": "https://github.com/torvalds/linux.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "196a38f8befd6ee87ad7e771129f79ccf71682b2b67ac1ce00adf9a182ba9524",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "skip_worktree_sha256": "d7c2db404290a164a042c7dee63ee51077864c2d28b64524ed0b086a8b9f9d47",
+        "sparse_checkout": "true",
+        "tracked": 98444,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.301s received 960 refs\ntachyon: 1.168s received primary pack\ntachyon: 1.191s native index 3177995 bytes\ntachyon: 1.192s fetching 4 batches over 4 lanes\ntachyon: 1.378s native index 1606 bytes\ntachyon: 1.379s indexed batch 3\ntachyon: 1.414s native index 3926 bytes\ntachyon: 1.414s indexed batch 2\ntachyon: 1.464s native index 80273 bytes\ntachyon: 1.464s indexed batch 1\ntachyon: 1.572s native index 248652 bytes\ntachyon: 1.572s indexed batch 4\ntachyon: 1.575s verified advertised tips\ntachyon: clone complete\n",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 0,
+          "remote-curl": 0
+        },
+        "promisor_fetch_sizes": []
+      }
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 2483884,
+      "repo": "git-tree",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 1.951049625,
+      "started": "2026-12-28T20:55:59.524165+00:00",
+      "state": {
+        "boundaries": [
+          "b8df996a24bc06948c56486b388fbc1434fcb18b"
+        ],
+        "branch": "refs/heads/master",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "materialized": 532,
+        "origin": "https://github.com/git/git.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "6cee93ae4026d8faeab99d4994e0b96ae5039152381def49fb3bb30f93009735",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "skip_worktree_sha256": "b60da2200987e1f79b8e0cdd36cf85c43f720cb2db94e898ef09b3738f6f173d",
+        "sparse_checkout": "true",
+        "tracked": 4882,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.288s received 1024 refs\ntachyon: 0.588s received primary pack\ntachyon: 0.593s native index 150341 bytes\ntachyon: 0.594s fetching 4 batches over 4 lanes\ntachyon: 1.293s native index 625642 bytes\ntachyon: 1.293s indexed batch 2\ntachyon: 1.356s native index 588353 bytes\ntachyon: 1.356s indexed batch 3\ntachyon: 1.656s native index 621661 bytes\ntachyon: 1.657s indexed batch 4\ntachyon: 1.777s native index 497887 bytes\ntachyon: 1.778s indexed batch 1\ntachyon: 1.779s verified advertised tips\ntachyon: clone complete\n",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 0,
+          "remote-curl": 0
+        },
+        "promisor_fetch_sizes": []
+      }
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 266620766,
+      "repo": "git",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 48.360887583,
+      "started": "2026-12-28T20:56:01.727853+00:00",
+      "state": {
+        "boundaries": [],
+        "branch": "refs/heads/master",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "origin": "https://github.com/git/git.git",
+        "ref_count": 1033,
+        "refs_sha256": "369b3ca69541c0884f3927a5a760319856813cc094787215d03cdfbda15feb78",
+        "refspec": "+refs/heads/*:refs/remotes/origin/*",
+        "shallow": false,
+        "tracked": 4882,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.247s received 1031 refs\ntachyon: 0.248s fetching 4 batches over 4 lanes\ntachyon: 9.405s native index 34607056 bytes\ntachyon: 9.405s indexed batch 2\ntachyon: 10.474s native index 61977031 bytes\ntachyon: 10.478s indexed batch 1\ntachyon: 39.404s native index 68901162 bytes\ntachyon: 39.405s indexed batch 3\ntachyon: 45.061s native index 101135517 bytes\ntachyon: 45.061s indexed batch 4\ntachyon: 45.116s verified advertised tips\ntachyon: 0.002s using Git checkout for repository semantics\ntachyon: clone complete\n"
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "https://github.com/microsoft/vscode.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 102837692,
+      "repo": "vscode",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 23.21223270899999,
+      "started": "2026-12-28T20:56:53.684324+00:00",
+      "state": {
+        "boundaries": [
+          "360f08fd407320cb295905e4e16ee7ca06da9b2f"
+        ],
+        "branch": "refs/heads/main",
+        "head": "360f08fd407320cb295905e4e16ee7ca06da9b2f",
+        "index_sha256": "1bf2f3cd59dcf509a0bf9af7d4db270af81b823314755f610a19ed026452dcfa",
+        "origin": "https://github.com/microsoft/vscode.git",
+        "ref_count": 3,
+        "refs_sha256": "ca1eb20bd82ebb19237840bfef85a7c78b88d45167ff1b36fdf5c4ba5c45b096",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "tracked": 21772,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.268s received 414 refs\ntachyon: 0.812s received primary pack\ntachyon: 0.839s native index 973666 bytes\ntachyon: 0.864s fetching 4 batches over 4 lanes\ntachyon: 8.430s native index 31988356 bytes\ntachyon: 8.430s indexed batch 4\ntachyon: 9.692s native index 22671335 bytes\ntachyon: 9.693s indexed batch 3\ntachyon: 17.560s native index 18372402 bytes\ntachyon: 17.560s indexed batch 1\ntachyon: 21.804s native index 28831933 bytes\ntachyon: 21.804s indexed batch 2\ntachyon: 21.808s verified advertised tips\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: clone complete\n"
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "https://github.com/rust-lang/rust.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 54520785,
+      "repo": "rust",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 17.898910958000002,
+      "started": "2026-12-28T20:57:20.894985+00:00",
+      "state": {
+        "boundaries": [
+          "543beefebe9b92570125380e9bdbdd8b0cf55ad1"
+        ],
+        "branch": "refs/heads/main",
+        "head": "543beefebe9b92570125380e9bdbdd8b0cf55ad1",
+        "index_sha256": "1b5ed85b5024061582a87685f12773034aa612beb819f025e47464f117585d2d",
+        "origin": "https://github.com/rust-lang/rust.git",
+        "ref_count": 3,
+        "refs_sha256": "006ce35c389a1df65942a766a221652ba40fb721e6be337af1908a09823bd37e",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "tracked": 65761,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.462s received 169 refs\ntachyon: 3.996s received primary pack\ntachyon: 4.018s native index 2233890 bytes\ntachyon: 4.074s fetching 9 batches over 4 lanes\ntachyon: 7.125s native index 5759692 bytes\ntachyon: 7.126s indexed batch 4\ntachyon: 7.548s native index 5576684 bytes\ntachyon: 7.548s indexed batch 3\ntachyon: 8.214s native index 5676172 bytes\ntachyon: 8.214s indexed batch 2\ntachyon: 10.535s native index 6012603 bytes\ntachyon: 10.536s indexed batch 5\ntachyon: 11.070s native index 5743135 bytes\ntachyon: 11.073s indexed batch 6\ntachyon: 11.234s native index 5621043 bytes\ntachyon: 11.235s indexed batch 1\ntachyon: 12.522s native index 5449974 bytes\ntachyon: 12.523s indexed batch 7\ntachyon: 14.755s native index 6206510 bytes\ntachyon: 14.756s indexed batch 9\ntachyon: 14.758s native index 6241082 bytes\ntachyon: 14.759s indexed batch 8\ntachyon: 14.771s verified advertised tips\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: clone complete\n"
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": null,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "--no-checkout",
+        "https://github.com/torvalds/linux.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 319028601,
+      "repo": "linux-no-checkout",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 179.00030954099998,
+      "started": "2026-12-28T20:57:43.827587+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "branch": "refs/heads/master",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "head_paths": 98444,
+        "index_present": false,
+        "index_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "origin": "https://github.com/torvalds/linux.git",
+        "ref_count": 3,
+        "refs_sha256": "196a38f8befd6ee87ad7e771129f79ccf71682b2b67ac1ce00adf9a182ba9524",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "tracked": 0,
+        "upstream": "refs/remotes/origin/master",
+        "worktree_empty": true
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 70.432s received 960 refs\ntachyon: 71.893s received primary pack\ntachyon: 71.907s native index 3177531 bytes\ntachyon: 71.954s fetching 13 batches over 4 lanes\ntachyon: 80.009s native index 23973383 bytes\ntachyon: 80.010s indexed batch 2\ntachyon: 90.993s native index 23901146 bytes\ntachyon: 90.994s indexed batch 4\ntachyon: 94.223s native index 24249811 bytes\ntachyon: 94.223s indexed batch 3\ntachyon: 94.829s native index 23126625 bytes\ntachyon: 94.829s indexed batch 1\ntachyon: 100.654s native index 26622395 bytes\ntachyon: 100.654s indexed batch 5\ntachyon: 106.250s native index 23389138 bytes\ntachyon: 106.250s indexed batch 6\ntachyon: 114.022s native index 24412330 bytes\ntachyon: 114.023s indexed batch 7\ntachyon: 117.010s native index 25035665 bytes\ntachyon: 117.010s indexed batch 8\ntachyon: 119.653s native index 24737761 bytes\ntachyon: 119.654s indexed batch 10\ntachyon: 121.514s native index 23051368 bytes\ntachyon: 121.515s indexed batch 9\ntachyon: 129.789s native index 23812628 bytes\ntachyon: 129.790s indexed batch 12\ntachyon: 175.244s native index 24214579 bytes\ntachyon: 175.245s indexed batch 13\ntachyon: 178.810s native index 25324241 bytes\ntachyon: 178.810s indexed batch 11\ntachyon: 178.823s verified advertised tips\ntachyon: clone complete\n"
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/torvalds/linux.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 3512236,
+      "repo": "linux-tree",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 2.037712833,
+      "started": "2026-12-28T21:00:43.101929+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "branch": "refs/heads/master",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "index_sha256": "979a993eda976d22da6497b23f5cc6fa67cf8aa720c484399a329a9e01bc7097",
+        "materialized": 18,
+        "origin": "https://github.com/torvalds/linux.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "196a38f8befd6ee87ad7e771129f79ccf71682b2b67ac1ce00adf9a182ba9524",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "skip_worktree_sha256": "d7c2db404290a164a042c7dee63ee51077864c2d28b64524ed0b086a8b9f9d47",
+        "sparse_checkout": "true",
+        "tracked": 98444,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.367s received 960 refs\ntachyon: 1.291s received primary pack\ntachyon: 1.310s native index 3177779 bytes\ntachyon: 1.311s fetching 4 batches over 4 lanes\ntachyon: 1.656s native index 1606 bytes\ntachyon: 1.656s indexed batch 3\ntachyon: 1.669s native index 3926 bytes\ntachyon: 1.669s indexed batch 2\ntachyon: 1.735s native index 80273 bytes\ntachyon: 1.735s indexed batch 1\ntachyon: 1.892s native index 248652 bytes\ntachyon: 1.893s indexed batch 4\ntachyon: 1.896s verified advertised tips\ntachyon: clone complete\n",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 0,
+          "remote-curl": 0
+        },
+        "promisor_fetch_sizes": []
+      }
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/torvalds/linux.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 3511874,
+      "repo": "linux-tree",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 4.326170125,
+      "started": "2026-12-28T21:00:45.601605+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "branch": "refs/heads/master",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "index_sha256": "979a993eda976d22da6497b23f5cc6fa67cf8aa720c484399a329a9e01bc7097",
+        "materialized": 18,
+        "origin": "https://github.com/torvalds/linux.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "196a38f8befd6ee87ad7e771129f79ccf71682b2b67ac1ce00adf9a182ba9524",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "skip_worktree_sha256": "d7c2db404290a164a042c7dee63ee51077864c2d28b64524ed0b086a8b9f9d47",
+        "sparse_checkout": "true",
+        "tracked": 98444,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.443s received 960 refs\ntachyon: 3.347s received primary pack\ntachyon: 3.355s native index 3177417 bytes\ntachyon: 3.356s fetching 4 batches over 4 lanes\ntachyon: 3.813s native index 248652 bytes\ntachyon: 3.813s indexed batch 4\ntachyon: 3.975s native index 3926 bytes\ntachyon: 3.975s indexed batch 2\ntachyon: 4.125s native index 1606 bytes\ntachyon: 4.125s indexed batch 3\ntachyon: 4.205s native index 80273 bytes\ntachyon: 4.205s indexed batch 1\ntachyon: 4.208s verified advertised tips\ntachyon: clone complete\n",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 0,
+          "remote-curl": 0
+        },
+        "promisor_fetch_sizes": []
+      }
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 2483884,
+      "repo": "git-tree",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 1.6543177500000006,
+      "started": "2026-12-28T21:00:50.385586+00:00",
+      "state": {
+        "boundaries": [
+          "b8df996a24bc06948c56486b388fbc1434fcb18b"
+        ],
+        "branch": "refs/heads/master",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "materialized": 532,
+        "origin": "https://github.com/git/git.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "6cee93ae4026d8faeab99d4994e0b96ae5039152381def49fb3bb30f93009735",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "skip_worktree_sha256": "b60da2200987e1f79b8e0cdd36cf85c43f720cb2db94e898ef09b3738f6f173d",
+        "sparse_checkout": "true",
+        "tracked": 4882,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.278s received 1024 refs\ntachyon: 0.508s received primary pack\ntachyon: 0.517s native index 150341 bytes\ntachyon: 0.518s fetching 4 batches over 4 lanes\ntachyon: 0.916s native index 588353 bytes\ntachyon: 0.916s indexed batch 3\ntachyon: 1.444s native index 497887 bytes\ntachyon: 1.444s indexed batch 1\ntachyon: 1.448s native index 625642 bytes\ntachyon: 1.448s indexed batch 2\ntachyon: 1.485s native index 621661 bytes\ntachyon: 1.486s indexed batch 4\ntachyon: 1.487s verified advertised tips\ntachyon: clone complete\n",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 0,
+          "remote-curl": 0
+        },
+        "promisor_fetch_sizes": []
+      }
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 2483884,
+      "repo": "git-tree",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 1.3266625829999992,
+      "started": "2026-12-28T21:00:52.287115+00:00",
+      "state": {
+        "boundaries": [
+          "b8df996a24bc06948c56486b388fbc1434fcb18b"
+        ],
+        "branch": "refs/heads/master",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "materialized": 532,
+        "origin": "https://github.com/git/git.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "6cee93ae4026d8faeab99d4994e0b96ae5039152381def49fb3bb30f93009735",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "skip_worktree_sha256": "b60da2200987e1f79b8e0cdd36cf85c43f720cb2db94e898ef09b3738f6f173d",
+        "sparse_checkout": "true",
+        "tracked": 4882,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.281s received 1024 refs\ntachyon: 0.516s received primary pack\ntachyon: 0.524s native index 150341 bytes\ntachyon: 0.525s fetching 4 batches over 4 lanes\ntachyon: 1.068s native index 588353 bytes\ntachyon: 1.068s indexed batch 3\ntachyon: 1.089s native index 497887 bytes\ntachyon: 1.089s indexed batch 1\ntachyon: 1.124s native index 625642 bytes\ntachyon: 1.124s indexed batch 2\ntachyon: 1.160s native index 621661 bytes\ntachyon: 1.160s indexed batch 4\ntachyon: 1.161s verified advertised tips\ntachyon: clone complete\n",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 0,
+          "remote-curl": 0
+        },
+        "promisor_fetch_sizes": []
+      }
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/microsoft/vscode.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 1307080,
+      "repo": "vscode-tree",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 1.381476459,
+      "started": "2026-12-28T21:00:53.863715+00:00",
+      "state": {
+        "boundaries": [
+          "360f08fd407320cb295905e4e16ee7ca06da9b2f"
+        ],
+        "branch": "refs/heads/main",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "360f08fd407320cb295905e4e16ee7ca06da9b2f",
+        "index_sha256": "1bf2f3cd59dcf509a0bf9af7d4db270af81b823314755f610a19ed026452dcfa",
+        "materialized": 30,
+        "origin": "https://github.com/microsoft/vscode.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "ca1eb20bd82ebb19237840bfef85a7c78b88d45167ff1b36fdf5c4ba5c45b096",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "skip_worktree_sha256": "1c1693bac03b905bd10439864d2718b9c094e636aab256642f5155b7769008e5",
+        "sparse_checkout": "true",
+        "tracked": 21772,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.205s received 414 refs\ntachyon: 0.730s received primary pack\ntachyon: 0.751s native index 973691 bytes\ntachyon: 0.752s fetching 4 batches over 4 lanes\ntachyon: 0.959s native index 260095 bytes\ntachyon: 0.959s indexed batch 3\ntachyon: 1.009s native index 26942 bytes\ntachyon: 1.010s indexed batch 2\ntachyon: 1.227s native index 14846 bytes\ntachyon: 1.227s indexed batch 1\ntachyon: 1.230s native index 31506 bytes\ntachyon: 1.230s indexed batch 4\ntachyon: 1.234s verified advertised tips\ntachyon: clone complete\n",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 0,
+          "remote-curl": 0
+        },
+        "promisor_fetch_sizes": []
+      }
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--sparse",
+        "--depth=1",
+        "--filter=tree:0",
+        "https://github.com/microsoft/vscode.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 1307080,
+      "repo": "vscode-tree",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 1.536674249999999,
+      "started": "2026-12-28T21:00:55.529953+00:00",
+      "state": {
+        "boundaries": [
+          "360f08fd407320cb295905e4e16ee7ca06da9b2f"
+        ],
+        "branch": "refs/heads/main",
+        "cone": "true",
+        "filter": "tree:0",
+        "head": "360f08fd407320cb295905e4e16ee7ca06da9b2f",
+        "index_sha256": "1bf2f3cd59dcf509a0bf9af7d4db270af81b823314755f610a19ed026452dcfa",
+        "materialized": 30,
+        "origin": "https://github.com/microsoft/vscode.git",
+        "patterns": "/*\n!/*/\n",
+        "promisor": "true",
+        "ref_count": 3,
+        "refs_sha256": "ca1eb20bd82ebb19237840bfef85a7c78b88d45167ff1b36fdf5c4ba5c45b096",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "skip_worktree_sha256": "1c1693bac03b905bd10439864d2718b9c094e636aab256642f5155b7769008e5",
+        "sparse_checkout": "true",
+        "tracked": 21772,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.242s received 414 refs\ntachyon: 0.932s received primary pack\ntachyon: 0.942s native index 973691 bytes\ntachyon: 0.943s fetching 4 batches over 4 lanes\ntachyon: 1.239s native index 14846 bytes\ntachyon: 1.239s indexed batch 1\ntachyon: 1.272s native index 260095 bytes\ntachyon: 1.272s indexed batch 3\ntachyon: 1.295s native index 26942 bytes\ntachyon: 1.295s indexed batch 2\ntachyon: 1.422s native index 31506 bytes\ntachyon: 1.422s indexed batch 4\ntachyon: 1.423s verified advertised tips\ntachyon: clone complete\n",
+      "trace2": {
+        "git_commands": {
+          "index-pack": 0,
+          "remote-curl": 0
+        },
+        "promisor_fetch_sizes": []
+      }
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 266639558,
+      "repo": "git",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 67.717166084,
+      "started": "2026-12-28T21:00:57.341004+00:00",
+      "state": {
+        "boundaries": [],
+        "branch": "refs/heads/master",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "origin": "https://github.com/git/git.git",
+        "ref_count": 1033,
+        "refs_sha256": "369b3ca69541c0884f3927a5a760319856813cc094787215d03cdfbda15feb78",
+        "refspec": "+refs/heads/*:refs/remotes/origin/*",
+        "shallow": false,
+        "tracked": 4882,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.314s received 1031 refs\ntachyon: 0.314s fetching 4 batches over 4 lanes\ntachyon: 23.648s native index 34607056 bytes\ntachyon: 23.649s indexed batch 2\ntachyon: 37.097s native index 61995823 bytes\ntachyon: 37.098s indexed batch 1\ntachyon: 43.717s native index 68901162 bytes\ntachyon: 43.874s indexed batch 3\ntachyon: 64.192s native index 101135517 bytes\ntachyon: 64.192s indexed batch 4\ntachyon: 64.249s verified advertised tips\ntachyon: 0.002s using Git checkout for repository semantics\ntachyon: clone complete\n"
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 266620766,
+      "repo": "git",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 45.87652762500001,
+      "started": "2026-12-28T21:02:08.698155+00:00",
+      "state": {
+        "boundaries": [],
+        "branch": "refs/heads/master",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "origin": "https://github.com/git/git.git",
+        "ref_count": 1033,
+        "refs_sha256": "369b3ca69541c0884f3927a5a760319856813cc094787215d03cdfbda15feb78",
+        "refspec": "+refs/heads/*:refs/remotes/origin/*",
+        "shallow": false,
+        "tracked": 4882,
+        "upstream": "refs/remotes/origin/master"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.316s received 1031 refs\ntachyon: 0.316s fetching 4 batches over 4 lanes\ntachyon: 8.561s native index 61977031 bytes\ntachyon: 8.562s indexed batch 1\ntachyon: 10.280s native index 34607056 bytes\ntachyon: 10.280s indexed batch 2\ntachyon: 31.775s native index 68901162 bytes\ntachyon: 31.775s indexed batch 3\ntachyon: 42.544s native index 101135517 bytes\ntachyon: 42.544s indexed batch 4\ntachyon: 42.598s verified advertised tips\ntachyon: 0.002s using Git checkout for repository semantics\ntachyon: clone complete\n"
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "https://github.com/rust-lang/rust.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 54520880,
+      "repo": "rust",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 13.678998167000003,
+      "started": "2026-12-28T21:02:58.237033+00:00",
+      "state": {
+        "boundaries": [
+          "543beefebe9b92570125380e9bdbdd8b0cf55ad1"
+        ],
+        "branch": "refs/heads/main",
+        "head": "543beefebe9b92570125380e9bdbdd8b0cf55ad1",
+        "index_sha256": "1b5ed85b5024061582a87685f12773034aa612beb819f025e47464f117585d2d",
+        "origin": "https://github.com/rust-lang/rust.git",
+        "ref_count": 3,
+        "refs_sha256": "006ce35c389a1df65942a766a221652ba40fb721e6be337af1908a09823bd37e",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "tracked": 65761,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.261s received 169 refs\ntachyon: 1.232s received primary pack\ntachyon: 1.252s native index 2233893 bytes\ntachyon: 1.302s fetching 9 batches over 4 lanes\ntachyon: 3.199s native index 5621043 bytes\ntachyon: 3.200s indexed batch 1\ntachyon: 3.835s native index 5676184 bytes\ntachyon: 3.835s indexed batch 2\ntachyon: 5.473s native index 5576684 bytes\ntachyon: 5.473s indexed batch 3\ntachyon: 5.804s native index 6012602 bytes\ntachyon: 5.805s indexed batch 5\ntachyon: 6.980s native index 5743136 bytes\ntachyon: 6.980s indexed batch 6\ntachyon: 7.912s native index 5759692 bytes\ntachyon: 7.912s indexed batch 4\ntachyon: 7.941s native index 6241082 bytes\ntachyon: 7.941s indexed batch 8\ntachyon: 9.298s native index 5450054 bytes\ntachyon: 9.298s indexed batch 7\ntachyon: 10.555s native index 6206510 bytes\ntachyon: 10.556s indexed batch 9\ntachyon: 10.568s verified advertised tips\ntachyon: 0.002s using Git checkout for repository semantics\ntachyon: clone complete\n"
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "https://github.com/rust-lang/rust.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 54520973,
+      "repo": "rust",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 15.539854165999998,
+      "started": "2026-12-28T21:03:17.055075+00:00",
+      "state": {
+        "boundaries": [
+          "543beefebe9b92570125380e9bdbdd8b0cf55ad1"
+        ],
+        "branch": "refs/heads/main",
+        "head": "543beefebe9b92570125380e9bdbdd8b0cf55ad1",
+        "index_sha256": "1b5ed85b5024061582a87685f12773034aa612beb819f025e47464f117585d2d",
+        "origin": "https://github.com/rust-lang/rust.git",
+        "ref_count": 3,
+        "refs_sha256": "006ce35c389a1df65942a766a221652ba40fb721e6be337af1908a09823bd37e",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "tracked": 65761,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.419s received 169 refs\ntachyon: 1.351s received primary pack\ntachyon: 1.368s native index 2233893 bytes\ntachyon: 1.420s fetching 9 batches over 4 lanes\ntachyon: 3.091s native index 5576887 bytes\ntachyon: 3.092s indexed batch 3\ntachyon: 5.214s native index 6012603 bytes\ntachyon: 5.214s indexed batch 5\ntachyon: 6.723s native index 5759691 bytes\ntachyon: 6.724s indexed batch 4\ntachyon: 6.856s native index 5743135 bytes\ntachyon: 6.856s indexed batch 6\ntachyon: 8.402s native index 5676068 bytes\ntachyon: 8.402s indexed batch 2\ntachyon: 8.463s native index 6241089 bytes\ntachyon: 8.464s indexed batch 8\ntachyon: 8.723s native index 5621043 bytes\ntachyon: 8.723s indexed batch 1\ntachyon: 10.807s native index 5450054 bytes\ntachyon: 10.807s indexed batch 7\ntachyon: 12.263s native index 6206510 bytes\ntachyon: 12.264s indexed batch 9\ntachyon: 12.273s verified advertised tips\ntachyon: 0.002s using Git checkout for repository semantics\ntachyon: clone complete\n"
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "https://github.com/microsoft/vscode.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 102828069,
+      "repo": "vscode",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 25.280514375000024,
+      "started": "2026-12-28T21:03:37.707007+00:00",
+      "state": {
+        "boundaries": [
+          "360f08fd407320cb295905e4e16ee7ca06da9b2f"
+        ],
+        "branch": "refs/heads/main",
+        "head": "360f08fd407320cb295905e4e16ee7ca06da9b2f",
+        "index_sha256": "1bf2f3cd59dcf509a0bf9af7d4db270af81b823314755f610a19ed026452dcfa",
+        "origin": "https://github.com/microsoft/vscode.git",
+        "ref_count": 3,
+        "refs_sha256": "ca1eb20bd82ebb19237840bfef85a7c78b88d45167ff1b36fdf5c4ba5c45b096",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "tracked": 21772,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.312s received 414 refs\ntachyon: 0.792s received primary pack\ntachyon: 0.802s native index 973666 bytes\ntachyon: 0.817s fetching 4 batches over 4 lanes\ntachyon: 9.459s native index 28831933 bytes\ntachyon: 9.459s indexed batch 2\ntachyon: 14.393s native index 18353221 bytes\ntachyon: 14.394s indexed batch 1\ntachyon: 19.591s native index 22671335 bytes\ntachyon: 19.591s indexed batch 3\ntachyon: 23.852s native index 31997914 bytes\ntachyon: 23.853s indexed batch 4\ntachyon: 23.856s verified advertised tips\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: clone complete\n"
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": true,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "https://github.com/microsoft/vscode.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 102825709,
+      "repo": "vscode",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 17.727832165999985,
+      "started": "2026-12-28T21:04:07.685256+00:00",
+      "state": {
+        "boundaries": [
+          "360f08fd407320cb295905e4e16ee7ca06da9b2f"
+        ],
+        "branch": "refs/heads/main",
+        "head": "360f08fd407320cb295905e4e16ee7ca06da9b2f",
+        "index_sha256": "1bf2f3cd59dcf509a0bf9af7d4db270af81b823314755f610a19ed026452dcfa",
+        "origin": "https://github.com/microsoft/vscode.git",
+        "ref_count": 3,
+        "refs_sha256": "ca1eb20bd82ebb19237840bfef85a7c78b88d45167ff1b36fdf5c4ba5c45b096",
+        "refspec": "+refs/heads/main:refs/remotes/origin/main",
+        "shallow": true,
+        "tracked": 21772,
+        "upstream": "refs/remotes/origin/main"
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.254s received 414 refs\ntachyon: 0.888s received primary pack\ntachyon: 0.898s native index 973691 bytes\ntachyon: 0.913s fetching 4 batches over 4 lanes\ntachyon: 5.385s native index 18353221 bytes\ntachyon: 5.385s indexed batch 1\ntachyon: 15.823s native index 22663703 bytes\ntachyon: 15.824s indexed batch 3\ntachyon: 16.023s native index 28841626 bytes\ntachyon: 16.024s indexed batch 2\ntachyon: 16.391s native index 31993468 bytes\ntachyon: 16.391s indexed batch 4\ntachyon: 16.395s verified advertised tips\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: clone complete\n"
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": null,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "--no-checkout",
+        "https://github.com/torvalds/linux.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 318750819,
+      "repo": "linux-no-checkout",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 88.62911066600003,
+      "started": "2026-12-28T21:04:28.378974+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "branch": "refs/heads/master",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "head_paths": 98444,
+        "index_present": false,
+        "index_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "origin": "https://github.com/torvalds/linux.git",
+        "ref_count": 3,
+        "refs_sha256": "196a38f8befd6ee87ad7e771129f79ccf71682b2b67ac1ce00adf9a182ba9524",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "tracked": 0,
+        "upstream": "refs/remotes/origin/master",
+        "worktree_empty": true
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.286s received 960 refs\ntachyon: 1.454s received primary pack\ntachyon: 1.478s native index 3177531 bytes\ntachyon: 1.552s fetching 13 batches over 4 lanes\ntachyon: 7.316s native index 24249811 bytes\ntachyon: 7.317s indexed batch 3\ntachyon: 8.477s native index 23835823 bytes\ntachyon: 8.477s indexed batch 4\ntachyon: 13.761s native index 23121519 bytes\ntachyon: 13.762s indexed batch 1\ntachyon: 18.761s native index 23972887 bytes\ntachyon: 18.762s indexed batch 2\ntachyon: 25.625s native index 24412815 bytes\ntachyon: 25.625s indexed batch 7\ntachyon: 30.446s native index 24953574 bytes\ntachyon: 30.447s indexed batch 8\ntachyon: 46.440s native index 26567010 bytes\ntachyon: 46.441s indexed batch 5\ntachyon: 58.103s native index 25305573 bytes\ntachyon: 58.104s indexed batch 11\ntachyon: 68.856s native index 23803661 bytes\ntachyon: 68.857s indexed batch 12\ntachyon: 83.014s native index 24192477 bytes\ntachyon: 83.014s indexed batch 13\ntachyon: 85.588s native index 23389138 bytes\ntachyon: 85.589s indexed batch 6\ntachyon: 87.745s native index 24729181 bytes\ntachyon: 87.745s indexed batch 10\ntachyon: 88.431s native index 23039819 bytes\ntachyon: 88.431s indexed batch 9\ntachyon: 88.446s verified advertised tips\ntachyon: clone complete\n"
+    },
+    {
+      "binary_sha256": "240f0b39d3e1d5dcd966772887736ba8f7a839b54d22841043906967f36b8d1a",
+      "clean": null,
+      "command": [
+        "tachyon",
+        "clone",
+        "--quiet",
+        "--depth=1",
+        "--no-checkout",
+        "https://github.com/torvalds/linux.git",
+        "$DEST"
+      ],
+      "connectivity": "ok",
+      "delegated_clone": false,
+      "helper_sha256": "0a2917eb55bb1968d717bc7a02c3ed2f48705b86c90ba54d19e4b8f184df7106",
+      "label": "release",
+      "pack_bytes": 318814404,
+      "repo": "linux-no-checkout",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 74.86782625000001,
+      "started": "2026-12-28T21:05:57.247622+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "branch": "refs/heads/master",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "head_paths": 98444,
+        "index_present": false,
+        "index_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "origin": "https://github.com/torvalds/linux.git",
+        "ref_count": 3,
+        "refs_sha256": "196a38f8befd6ee87ad7e771129f79ccf71682b2b67ac1ce00adf9a182ba9524",
+        "refspec": "+refs/heads/master:refs/remotes/origin/master",
+        "shallow": true,
+        "tracked": 0,
+        "upstream": "refs/remotes/origin/master",
+        "worktree_empty": true
+      },
+      "status_excerpt": "",
+      "stderr": "tachyon: 0.263s received 960 refs\ntachyon: 1.450s received primary pack\ntachyon: 1.458s native index 3177920 bytes\ntachyon: 1.509s fetching 13 batches over 4 lanes\ntachyon: 6.493s native index 24238338 bytes\ntachyon: 6.493s indexed batch 3\ntachyon: 13.133s native index 23853288 bytes\ntachyon: 13.133s indexed batch 4\ntachyon: 15.695s native index 26556612 bytes\ntachyon: 15.696s indexed batch 5\ntachyon: 16.549s native index 23129526 bytes\ntachyon: 16.550s indexed batch 1\ntachyon: 20.931s native index 23953770 bytes\ntachyon: 20.932s indexed batch 2\ntachyon: 47.986s native index 24979771 bytes\ntachyon: 47.986s indexed batch 8\ntachyon: 53.982s native index 23070791 bytes\ntachyon: 53.982s indexed batch 9\ntachyon: 58.660s native index 23411271 bytes\ntachyon: 58.660s indexed batch 6\ntachyon: 58.989s native index 24383322 bytes\ntachyon: 58.989s indexed batch 7\ntachyon: 61.333s native index 24734452 bytes\ntachyon: 61.334s indexed batch 10\ntachyon: 71.081s native index 23812628 bytes\ntachyon: 71.081s indexed batch 12\ntachyon: 73.664s native index 24193042 bytes\ntachyon: 73.664s indexed batch 13\ntachyon: 74.665s native index 25319673 bytes\ntachyon: 74.665s indexed batch 11\ntachyon: 74.683s verified advertised tips\ntachyon: clone complete\n"
+    }
+  ]
+}

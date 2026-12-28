@@ -1,0 +1,163 @@
+{
+  "checks": "All bytes, mode, distinct inodes, link count, Git stage entries and clean status.",
+  "commands": {
+    "apfs": "TACHYON_TRACE=1 tachyon-io checkout $WORKTREE $HEAD",
+    "ordinary": "TACHYON_NO_APFS=1 TACHYON_TRACE=1 tachyon-io checkout $WORKTREE $HEAD",
+    "stock": "git read-tree --reset -u HEAD"
+  },
+  "first_seconds": {
+    "apfs": 0.250331667,
+    "ordinary": 0.178823375,
+    "stock": 0.246901583
+  },
+  "fixture": {
+    "blob_bytes": 2097152,
+    "files": 192,
+    "head": "92bd58cff0fa334219c9613f66b306e0f95c9290",
+    "logical_bytes": 402653184,
+    "mode": "100644",
+    "oid": "70837b8b27f2ad35392bab91c5c10366c070d677",
+    "seed": 44,
+    "unique_blobs": 1
+  },
+  "helper_sha256": "d24b0ebadedcf03583c571d7cd96815aa7f12d3501ecf41dce091a7b573c3c90",
+  "host": {
+    "arch": "arm64",
+    "cpus": 12,
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "macOS": "27.0.1",
+    "release": "27.0.0",
+    "system": "Darwin"
+  },
+  "median_seconds": {
+    "apfs": 0.020993458,
+    "ordinary": 0.184656208,
+    "stock": 0.267296167
+  },
+  "median_speedup_vs_ordinary": 8.79589289196663,
+  "median_speedup_vs_stock": 12.732355336600572,
+  "method": "Sequential trials in rotating order. No warmup or filesystem cache flush. Wall time includes process startup, worktree materialization and writing the index. Setup, verification and teardown are excluded. All first samples count in the medians.",
+  "runs": [
+    {
+      "apfs_copies": 0,
+      "label": "stock",
+      "seconds": 0.246901583,
+      "started": "2026-12-28T21:23:26.425915+00:00",
+      "trial": 1,
+      "verified": true
+    },
+    {
+      "apfs_copies": 191,
+      "label": "apfs",
+      "seconds": 0.250331667,
+      "started": "2026-12-28T21:23:27.706277+00:00",
+      "trial": 1,
+      "verified": true
+    },
+    {
+      "apfs_copies": 0,
+      "label": "ordinary",
+      "seconds": 0.178823375,
+      "started": "2026-12-28T21:23:29.127406+00:00",
+      "trial": 1,
+      "verified": true
+    },
+    {
+      "apfs_copies": 191,
+      "label": "apfs",
+      "seconds": 0.020993458,
+      "started": "2026-12-28T21:23:30.350682+00:00",
+      "trial": 2,
+      "verified": true
+    },
+    {
+      "apfs_copies": 0,
+      "label": "ordinary",
+      "seconds": 0.279270375,
+      "started": "2026-12-28T21:23:31.552999+00:00",
+      "trial": 2,
+      "verified": true
+    },
+    {
+      "apfs_copies": 0,
+      "label": "stock",
+      "seconds": 0.357762834,
+      "started": "2026-12-28T21:23:32.917723+00:00",
+      "trial": 2,
+      "verified": true
+    },
+    {
+      "apfs_copies": 0,
+      "label": "ordinary",
+      "seconds": 0.222243875,
+      "started": "2026-12-28T21:23:34.341476+00:00",
+      "trial": 3,
+      "verified": true
+    },
+    {
+      "apfs_copies": 0,
+      "label": "stock",
+      "seconds": 0.326212958,
+      "started": "2026-12-28T21:23:35.798533+00:00",
+      "trial": 3,
+      "verified": true
+    },
+    {
+      "apfs_copies": 191,
+      "label": "apfs",
+      "seconds": 0.021975208,
+      "started": "2026-12-28T21:23:36.832259+00:00",
+      "trial": 3,
+      "verified": true
+    },
+    {
+      "apfs_copies": 0,
+      "label": "ordinary",
+      "seconds": 0.184656208,
+      "started": "2026-12-28T21:23:38.138216+00:00",
+      "trial": 4,
+      "verified": true
+    },
+    {
+      "apfs_copies": 191,
+      "label": "apfs",
+      "seconds": 0.0193405,
+      "started": "2026-12-28T21:23:39.396676+00:00",
+      "trial": 4,
+      "verified": true
+    },
+    {
+      "apfs_copies": 0,
+      "label": "stock",
+      "seconds": 0.267296167,
+      "started": "2026-12-28T21:23:40.601611+00:00",
+      "trial": 4,
+      "verified": true
+    },
+    {
+      "apfs_copies": 191,
+      "label": "apfs",
+      "seconds": 0.019442,
+      "started": "2026-12-28T21:23:41.950449+00:00",
+      "trial": 5,
+      "verified": true
+    },
+    {
+      "apfs_copies": 0,
+      "label": "stock",
+      "seconds": 0.264636333,
+      "started": "2026-12-28T21:23:43.142324+00:00",
+      "trial": 5,
+      "verified": true
+    },
+    {
+      "apfs_copies": 0,
+      "label": "ordinary",
+      "seconds": 0.184545333,
+      "started": "2026-12-28T21:23:44.495243+00:00",
+      "trial": 5,
+      "verified": true
+    }
+  ],
+  "scope": "Synthetic local checkout only. Shared packed Git objects, fresh empty worktrees, no network."
+}

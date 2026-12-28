@@ -1,0 +1,6 @@
+#!/bin/sh
+# Optional PATH entry. The standard client remains synchronous.
+set -eu
+bindir=$(CDPATH= cd -P "$(dirname "$0")/.." && pwd)
+export TACHYON_WORKTREE_FIRST="${TACHYON_WORKTREE_FIRST:-parallel}"
+exec "$bindir/tachyon" "$@"

@@ -1,0 +1,222 @@
+{
+  "candidate": {
+    "binary_sha256": "79fe305a784835097d9f2ab9b148290107b18d8629584d0739048c5923ba7828",
+    "helper_sha256": "730344203db80b258e7da8d3d4354935af83ed0bc6ca11774e611e4baa5bed4e"
+  },
+  "clone_args": [
+    "clone",
+    "--quiet",
+    "--depth=1",
+    "--no-checkout",
+    "--filter=tree:0",
+    "https://github.com/torvalds/linux.git",
+    "$DEST"
+  ],
+  "first_file_speedup": 3.226027867938438,
+  "machine": {
+    "arch": "arm64",
+    "cpus": 12,
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "hw.memsize": "34359738368",
+    "macOS": "27.0.1",
+    "machdep.cpu.brand_string": "Apple M2 Pro",
+    "release": "27.0.0",
+    "system": "Darwin"
+  },
+  "medians": {
+    "stock": {
+      "clone_seconds": 1.0684960829999994,
+      "first_file_seconds": 4.378813708000003,
+      "pack_bytes": 3179347,
+      "show_seconds": 3.0656712919999975
+    },
+    "tachyon": {
+      "clone_seconds": 1.3413376250000013,
+      "first_file_seconds": 1.3573390829999994,
+      "pack_bytes": 5068,
+      "show_seconds": 0.01600145799999808
+    }
+  },
+  "method": "Each pair starts with stock Git. Every clone has a fresh destination. Only Tachyon receives TACHYON_PREFETCH=README and TACHYON_TRACE=1. Stock show can fetch on demand. Candidate show uses GIT_NO_LAZY_FETCH=1. Time includes clone and complete README output. Offline verification and cleanup are outside the timer. Pack bytes measure stored .pack files after show.",
+  "runs": [
+    {
+      "clone_log": "",
+      "clone_seconds": 42.892275125,
+      "connectivity": "ok",
+      "first_file_seconds": 44.774273792,
+      "label": "stock",
+      "pack_bytes": 3179347,
+      "pack_count": 3,
+      "sample": 1,
+      "show_log": "",
+      "show_offline": false,
+      "show_seconds": 1.8819986670000048,
+      "started": "2026-12-28T20:38:41.119963+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "filter": "tree:0",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "origin": "https://github.com/torvalds/linux.git",
+        "promisor": true,
+        "readme_bytes": 6034,
+        "readme_sha256": "d9e6892ff2c83807c34f4aeb06bff724068803d0e03470bfb81a8f5cbde5f090",
+        "shallow": true
+      }
+    },
+    {
+      "clone_log": "tachyon: 0.381s received 960 refs\ntachyon: 0.542s received primary pack\ntachyon: 0.544s native index 1718 bytes\ntachyon: 0.939s native index 1310 bytes\ntachyon: 1.248s native index 2040 bytes\ntachyon: 1.249s prefetched file\ntachyon: 1.249s verified advertised tips\ntachyon: clone complete\n",
+      "clone_seconds": 1.7140199580000015,
+      "connectivity": "ok",
+      "first_file_seconds": 1.7301426670000026,
+      "label": "tachyon",
+      "pack_bytes": 5068,
+      "pack_count": 3,
+      "sample": 1,
+      "show_log": "",
+      "show_offline": true,
+      "show_seconds": 0.016122709000001123,
+      "started": "2026-12-28T20:39:26.053884+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "filter": "tree:0",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "origin": "https://github.com/torvalds/linux.git",
+        "promisor": true,
+        "readme_bytes": 6034,
+        "readme_sha256": "d9e6892ff2c83807c34f4aeb06bff724068803d0e03470bfb81a8f5cbde5f090",
+        "shallow": true
+      }
+    },
+    {
+      "clone_log": "",
+      "clone_seconds": 0.9254493330000031,
+      "connectivity": "ok",
+      "first_file_seconds": 4.378813708000003,
+      "label": "stock",
+      "pack_bytes": 3180067,
+      "pack_count": 3,
+      "sample": 2,
+      "show_log": "",
+      "show_offline": false,
+      "show_seconds": 3.4533643749999996,
+      "started": "2026-12-28T20:39:27.882084+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "filter": "tree:0",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "origin": "https://github.com/torvalds/linux.git",
+        "promisor": true,
+        "readme_bytes": 6034,
+        "readme_sha256": "d9e6892ff2c83807c34f4aeb06bff724068803d0e03470bfb81a8f5cbde5f090",
+        "shallow": true
+      }
+    },
+    {
+      "clone_log": "tachyon: 0.512s received 960 refs\ntachyon: 0.647s received primary pack\ntachyon: 0.649s native index 1718 bytes\ntachyon: 1.040s native index 1310 bytes\ntachyon: 1.228s native index 2040 bytes\ntachyon: 1.230s prefetched file\ntachyon: 1.231s verified advertised tips\ntachyon: clone complete\n",
+      "clone_seconds": 1.3413376250000013,
+      "connectivity": "ok",
+      "first_file_seconds": 1.3573390829999994,
+      "label": "tachyon",
+      "pack_bytes": 5068,
+      "pack_count": 3,
+      "sample": 2,
+      "show_log": "",
+      "show_offline": true,
+      "show_seconds": 0.01600145799999808,
+      "started": "2026-12-28T20:39:32.422255+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "filter": "tree:0",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "origin": "https://github.com/torvalds/linux.git",
+        "promisor": true,
+        "readme_bytes": 6034,
+        "readme_sha256": "d9e6892ff2c83807c34f4aeb06bff724068803d0e03470bfb81a8f5cbde5f090",
+        "shallow": true
+      }
+    },
+    {
+      "clone_log": "",
+      "clone_seconds": 1.0684960829999994,
+      "connectivity": "ok",
+      "first_file_seconds": 4.134167374999997,
+      "label": "stock",
+      "pack_bytes": 3179347,
+      "pack_count": 3,
+      "sample": 3,
+      "show_log": "",
+      "show_offline": false,
+      "show_seconds": 3.0656712919999975,
+      "started": "2026-12-28T20:39:33.879264+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "filter": "tree:0",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "origin": "https://github.com/torvalds/linux.git",
+        "promisor": true,
+        "readme_bytes": 6034,
+        "readme_sha256": "d9e6892ff2c83807c34f4aeb06bff724068803d0e03470bfb81a8f5cbde5f090",
+        "shallow": true
+      }
+    },
+    {
+      "clone_log": "tachyon: 0.236s received 960 refs\ntachyon: 0.393s received primary pack\ntachyon: 0.394s native index 1718 bytes\ntachyon: 0.741s native index 1310 bytes\ntachyon: 0.930s native index 2040 bytes\ntachyon: 0.931s prefetched file\ntachyon: 0.931s verified advertised tips\ntachyon: clone complete\n",
+      "clone_seconds": 1.0281968339999992,
+      "connectivity": "ok",
+      "first_file_seconds": 1.0419217090000004,
+      "label": "tachyon",
+      "pack_bytes": 5068,
+      "pack_count": 3,
+      "sample": 3,
+      "show_log": "",
+      "show_offline": true,
+      "show_seconds": 0.013724875000001191,
+      "started": "2026-12-28T20:39:38.171746+00:00",
+      "state": {
+        "boundaries": [
+          "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7"
+        ],
+        "filter": "tree:0",
+        "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+        "origin": "https://github.com/torvalds/linux.git",
+        "promisor": true,
+        "readme_bytes": 6034,
+        "readme_sha256": "d9e6892ff2c83807c34f4aeb06bff724068803d0e03470bfb81a8f5cbde5f090",
+        "shallow": true
+      }
+    }
+  ],
+  "show_command": [
+    "/usr/bin/git",
+    "-C",
+    "$DEST",
+    "show",
+    "HEAD:README"
+  ],
+  "unfiltered_reference": {
+    "command": [
+      "git",
+      "clone",
+      "--quiet",
+      "--depth=1",
+      "--no-checkout",
+      "https://github.com/torvalds/linux.git",
+      "$DEST"
+    ],
+    "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+    "note": "Separate single clone without a filter or a timed show. This transfers the entire shallow snapshot. It is excluded from the same-argument comparison.",
+    "pack_bytes": 306730967,
+    "seconds": 95.44309399999999,
+    "started": "2026-12-28T20:31:53.914788+00:00"
+  }
+}

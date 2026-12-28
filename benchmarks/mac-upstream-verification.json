@@ -1,0 +1,100 @@
+{
+  "clone_suites": [
+    {
+      "suite": "t5600-clone-fail-cleanup.sh",
+      "cases": 14,
+      "matched": true
+    },
+    {
+      "suite": "t5601-clone.sh",
+      "cases": 109,
+      "matched": true
+    },
+    {
+      "suite": "t5602-clone-remote-exec.sh",
+      "cases": 3,
+      "matched": true
+    },
+    {
+      "suite": "t5603-clone-dirname.sh",
+      "cases": 47,
+      "matched": true
+    },
+    {
+      "suite": "t5604-clone-reference.sh",
+      "cases": 34,
+      "matched": true
+    },
+    {
+      "suite": "t5605-clone-local.sh",
+      "cases": 23,
+      "matched": true
+    },
+    {
+      "suite": "t5606-clone-options.sh",
+      "cases": 21,
+      "matched": true
+    },
+    {
+      "suite": "t5607-clone-bundle.sh",
+      "cases": 16,
+      "matched": true
+    },
+    {
+      "suite": "t5609-clone-branch.sh",
+      "cases": 7,
+      "matched": true
+    },
+    {
+      "suite": "t5610-clone-detached.sh",
+      "cases": 13,
+      "matched": true
+    },
+    {
+      "suite": "t5611-clone-config.sh",
+      "cases": 13,
+      "matched": true
+    },
+    {
+      "suite": "t5612-clone-refspec.sh",
+      "cases": 13,
+      "matched": true
+    },
+    {
+      "suite": "t5614-clone-submodules-shallow.sh",
+      "cases": 9,
+      "matched": true
+    },
+    {
+      "suite": "t5616-partial-clone.sh",
+      "cases": 44,
+      "matched": true
+    },
+    {
+      "suite": "t5617-clone-submodules-remote.sh",
+      "cases": 9,
+      "matched": true
+    },
+    {
+      "suite": "t5619-clone-local-ambiguous-transport.sh",
+      "cases": 0,
+      "matched": true
+    },
+    {
+      "suite": "t5621-clone-revision.sh",
+      "cases": 12,
+      "matched": true
+    }
+  ],
+  "all_case_names_statuses_and_tap_plans_match": true,
+  "checks_per_binary": 387,
+  "unit": {
+    "upstream": "v2.54.0",
+    "platform": "macOS arm64",
+    "target": "upstream C library unit tests",
+    "suites": 26,
+    "passed": 234,
+    "skipped": 0,
+    "failed": 0
+  }
+}

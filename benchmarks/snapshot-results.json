@@ -1,0 +1,970 @@
+{
+  "build_note": {
+    "detail": "The candidate records the starting build. During git/git single connection sample 2, the helper was rebuilt to pin the refspec and disable pruning for background history imports. No depth-one clone or checkout code changed. The remaining trials used the updated helper.",
+    "helper_rebuilt_utc": "2026-12-28T21:44:44.243716+00:00",
+    "new_helper_sha256": "5333538bd4d430b5bc23a9aeb6a8e1e2a576a18c9e65b787360aa1d787f7c6cc"
+  },
+  "candidate": {
+    "binary_sha256": "6525d25d41530ccba3544288bbf6879b06ab4da6fba277217a8ce1412cc4bd0b",
+    "helper_sha256": "3a8ccee3599dbc12d9da73b931b5f6686263183f89575d0cd23d8c58aa042f11"
+  },
+  "machine": {
+    "arch": "arm64",
+    "cpus": 12,
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "hw.memsize": "34359738368",
+    "macOS": "27.0.1",
+    "machdep.cpu.brand_string": "Apple M2 Pro",
+    "release": "27.0.0",
+    "system": "Darwin"
+  },
+  "method": "Matched depth-one clones. Rotate the three clients after each trial. Stock Git checks the index, worktree, tip and object database offline.",
+  "runs": [
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "mode": "stock",
+      "pack_bytes": 13767175,
+      "repo": "git/git",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 7.12468475,
+      "started": "2026-12-28T21:43:28.654582+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "b8df996a24bc06948c56486b388fbc1434fcb18b"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "origin": "https://github.com/git/git.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 4882,
+        "tree": "2541f57a4d2bdcbdab39ff0e367fd06a7a0ff8a5",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "mode": "single",
+      "pack_bytes": 13778215,
+      "repo": "git/git",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 6.836726416000001,
+      "started": "2026-12-28T21:43:36.701799+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "b8df996a24bc06948c56486b388fbc1434fcb18b"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "origin": "https://github.com/git/git.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 4882,
+        "tree": "2541f57a4d2bdcbdab39ff0e367fd06a7a0ff8a5",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\ntachyon: phase init 0.132657s elapsed 0.132657s\n{\"event\":\"tachyon_http\",\"command\":\"ls-refs\",\"elapsed_s\":0.458462,\"lookup_s\":0.001893,\"connect_s\":0.057246,\"tls_s\":0.084195,\"first_byte_s\":0.253184,\"first_pack_s\":null,\"total_s\":0.454430,\"request_bytes\":86,\"response_bytes\":66013,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.459s received 1024 refs\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":6.340846,\"lookup_s\":0.000027,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.626143,\"first_pack_s\":1.896383,\"total_s\":5.882176,\"request_bytes\":144,\"response_bytes\":13784470,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 6.341s received primary pack\ntachyon: 6.380s native index 13778215 bytes\ntachyon: 6.381s verified advertised tips\ntachyon: phase fetch-and-index 6.386373s elapsed 6.519030s\ntachyon: phase refs 0.023953s elapsed 6.542983s\ntachyon: phase connectivity 0.011166s elapsed 6.554149s\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: phase checkout 0.273565s elapsed 6.827714s\ntachyon: phase publish 0.005073s elapsed 6.832787s\ntachyon: clone complete\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "mode": "parallel",
+      "pack_bytes": 14110479,
+      "repo": "git/git",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 4.497872125000001,
+      "started": "2026-12-28T21:43:44.887322+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "b8df996a24bc06948c56486b388fbc1434fcb18b"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "origin": "https://github.com/git/git.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 4882,
+        "tree": "2541f57a4d2bdcbdab39ff0e367fd06a7a0ff8a5",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\ntachyon: phase init 0.192753s elapsed 0.192753s\n{\"event\":\"tachyon_http\",\"command\":\"ls-refs\",\"elapsed_s\":0.253538,\"lookup_s\":0.002116,\"connect_s\":0.022067,\"tls_s\":0.052853,\"first_byte_s\":0.208368,\"first_pack_s\":null,\"total_s\":0.250075,\"request_bytes\":86,\"response_bytes\":66013,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.254s received 1024 refs\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":0.459114,\"lookup_s\":0.000014,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.155913,\"first_pack_s\":0.155934,\"total_s\":0.205345,\"request_bytes\":165,\"response_bytes\":150516,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.459s received primary pack\ntachyon: 0.461s native index 150341 bytes\ntachyon: 0.464s fetching 4 batches over 4 lanes\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":1.958116,\"lookup_s\":0.001998,\"connect_s\":0.025196,\"tls_s\":0.053190,\"first_byte_s\":0.903520,\"first_pack_s\":0.903543,\"total_s\":1.493223,\"request_bytes\":59665,\"response_bytes\":3354796,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 1.978s native index 3353239 bytes\ntachyon: 1.978s indexed batch 1\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":2.573343,\"lookup_s\":0.000012,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.762871,\"first_pack_s\":0.762925,\"total_s\":2.108509,\"request_bytes\":59615,\"response_bytes\":3062240,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 2.611s native index 3060788 bytes\ntachyon: 2.611s indexed batch 2\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":2.669744,\"lookup_s\":0.002594,\"connect_s\":0.025494,\"tls_s\":0.056580,\"first_byte_s\":0.767767,\"first_pack_s\":0.932349,\"total_s\":2.205028,\"request_bytes\":59615,\"response_bytes\":3966424,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 2.702s native index 3964667 bytes\ntachyon: 2.702s indexed batch 4\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":3.903033,\"lookup_s\":0.002415,\"connect_s\":0.025260,\"tls_s\":0.054685,\"first_byte_s\":0.792346,\"first_pack_s\":0.792372,\"total_s\":3.438097,\"request_bytes\":59615,\"response_bytes\":3583246,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 3.938s native index 3581444 bytes\ntachyon: 3.938s indexed batch 3\ntachyon: 3.940s verified advertised tips\ntachyon: phase fetch-and-index 3.947836s elapsed 4.140589s\ntachyon: phase refs 0.036933s elapsed 4.177522s\ntachyon: phase connectivity 0.013637s elapsed 4.191159s\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: phase checkout 0.297187s elapsed 4.488346s\ntachyon: phase publish 0.005319s elapsed 4.493665s\ntachyon: clone complete\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/golang/go.git",
+        "$DEST"
+      ],
+      "mode": "stock",
+      "pack_bytes": 40144862,
+      "repo": "golang/go",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 8.453387541999998,
+      "started": "2026-12-28T21:43:50.696750+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "524f70813b8301d4358ffdf76ca9c7d1610add67"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "524f70813b8301d4358ffdf76ca9c7d1610add67",
+        "index_sha256": "419c641967896c7cda3de19b5d6a2df74f7729b4868e7bfeb1d634b496788c9e",
+        "origin": "https://github.com/golang/go.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 16825,
+        "tree": "e05530c6a1031f2a37bed5bd198a035da423b80a",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\nUpdating files:  60% (10251/16825)\rUpdating files:  61% (10264/16825)\rUpdating files:  62% (10432/16825)\rUpdating files:  63% (10600/16825)\rUpdating files:  64% (10768/16825)\rUpdating files:  65% (10937/16825)\rUpdating files:  66% (11105/16825)\rUpdating files:  67% (11273/16825)\rUpdating files:  68% (11441/16825)\rUpdating files:  69% (11610/16825)\rUpdating files:  70% (11778/16825)\rUpdating files:  71% (11946/16825)\rUpdating files:  72% (12114/16825)\rUpdating files:  73% (12283/16825)\rUpdating files:  74% (12451/16825)\rUpdating files:  75% (12619/16825)\rUpdating files:  76% (12787/16825)\rUpdating files:  77% (12956/16825)\rUpdating files:  78% (13124/16825)\rUpdating files:  79% (13292/16825)\rUpdating files:  80% (13460/16825)\rUpdating files:  81% (13629/16825)\rUpdating files:  82% (13797/16825)\rUpdating files:  83% (13965/16825)\rUpdating files:  84% (14133/16825)\rUpdating files:  85% (14302/16825)\rUpdating files:  86% (14470/16825)\rUpdating files:  87% (14638/16825)\rUpdating files:  88% (14806/16825)\rUpdating files:  89% (14975/16825)\rUpdating files:  90% (15143/16825)\rUpdating files:  91% (15311/16825)\rUpdating files:  92% (15479/16825)\rUpdating files:  93% (15648/16825)\rUpdating files:  94% (15816/16825)\rUpdating files:  95% (15984/16825)\rUpdating files:  96% (16152/16825)\rUpdating files:  97% (16321/16825)\rUpdating files:  98% (16489/16825)\rUpdating files:  99% (16657/16825)\rUpdating files: 100% (16825/16825)\rUpdating files: 100% (16825/16825), done.\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/golang/go.git",
+        "$DEST"
+      ],
+      "mode": "single",
+      "pack_bytes": 40135548,
+      "repo": "golang/go",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 15.604044459,
+      "started": "2026-12-28T21:44:01.212190+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "524f70813b8301d4358ffdf76ca9c7d1610add67"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "524f70813b8301d4358ffdf76ca9c7d1610add67",
+        "index_sha256": "419c641967896c7cda3de19b5d6a2df74f7729b4868e7bfeb1d634b496788c9e",
+        "origin": "https://github.com/golang/go.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 16825,
+        "tree": "e05530c6a1031f2a37bed5bd198a035da423b80a",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\ntachyon: phase init 0.136575s elapsed 0.136575s\n{\"event\":\"tachyon_http\",\"command\":\"ls-refs\",\"elapsed_s\":0.223502,\"lookup_s\":0.001967,\"connect_s\":0.027822,\"tls_s\":0.055463,\"first_byte_s\":0.197815,\"first_pack_s\":null,\"total_s\":0.220105,\"request_bytes\":86,\"response_bytes\":33449,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.224s received 506 refs\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":14.390401,\"lookup_s\":0.000046,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.708001,\"first_pack_s\":2.563704,\"total_s\":14.165689,\"request_bytes\":144,\"response_bytes\":40151813,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 14.390s received primary pack\ntachyon: 14.481s native index 40135548 bytes\ntachyon: 14.484s verified advertised tips\ntachyon: phase fetch-and-index 14.489170s elapsed 14.625745s\ntachyon: phase refs 0.024117s elapsed 14.649862s\ntachyon: phase connectivity 0.017153s elapsed 14.667015s\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: phase checkout 0.928598s elapsed 15.595613s\ntachyon: phase publish 0.004785s elapsed 15.600398s\ntachyon: clone complete\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/golang/go.git",
+        "$DEST"
+      ],
+      "mode": "parallel",
+      "pack_bytes": 41881813,
+      "repo": "golang/go",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 8.810424708,
+      "started": "2026-12-28T21:44:19.700427+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "524f70813b8301d4358ffdf76ca9c7d1610add67"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "524f70813b8301d4358ffdf76ca9c7d1610add67",
+        "index_sha256": "419c641967896c7cda3de19b5d6a2df74f7729b4868e7bfeb1d634b496788c9e",
+        "origin": "https://github.com/golang/go.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 16825,
+        "tree": "e05530c6a1031f2a37bed5bd198a035da423b80a",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\ntachyon: phase init 0.131863s elapsed 0.131863s\n{\"event\":\"tachyon_http\",\"command\":\"ls-refs\",\"elapsed_s\":0.283339,\"lookup_s\":0.001818,\"connect_s\":0.064958,\"tls_s\":0.098485,\"first_byte_s\":0.257173,\"first_pack_s\":null,\"total_s\":0.280565,\"request_bytes\":86,\"response_bytes\":33449,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.283s received 506 refs\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":0.711564,\"lookup_s\":0.000065,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.284043,\"first_pack_s\":0.284131,\"total_s\":0.427017,\"request_bytes\":165,\"response_bytes\":552836,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.712s received primary pack\ntachyon: 0.726s native index 552421 bytes\ntachyon: 0.744s fetching 4 batches over 4 lanes\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":3.066644,\"lookup_s\":0.000031,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.728096,\"first_pack_s\":0.959503,\"total_s\":2.320193,\"request_bytes\":205465,\"response_bytes\":10937503,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 3.094s native index 10932541 bytes\ntachyon: 3.095s indexed batch 3\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":4.719216,\"lookup_s\":0.004302,\"connect_s\":0.030676,\"tls_s\":0.061885,\"first_byte_s\":0.864825,\"first_pack_s\":1.565382,\"total_s\":3.970136,\"request_bytes\":205465,\"response_bytes\":9712108,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 4.767s native index 9706196 bytes\ntachyon: 4.767s indexed batch 2\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":6.907886,\"lookup_s\":0.004181,\"connect_s\":0.025068,\"tls_s\":0.057722,\"first_byte_s\":0.809319,\"first_pack_s\":1.084085,\"total_s\":6.158737,\"request_bytes\":205465,\"response_bytes\":10616371,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 6.934s native index 10610674 bytes\ntachyon: 6.935s indexed batch 1\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":7.647967,\"lookup_s\":0.004814,\"connect_s\":0.030686,\"tls_s\":0.061799,\"first_byte_s\":1.224632,\"first_pack_s\":1.768647,\"total_s\":6.898799,\"request_bytes\":205465,\"response_bytes\":10086163,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 7.693s native index 10079981 bytes\ntachyon: 7.694s indexed batch 4\ntachyon: 7.697s verified advertised tips\ntachyon: phase fetch-and-index 7.704001s elapsed 7.835864s\ntachyon: phase refs 0.035536s elapsed 7.871400s\ntachyon: phase connectivity 0.020490s elapsed 7.891890s\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: phase checkout 0.909927s elapsed 8.801817s\ntachyon: phase publish 0.004679s elapsed 8.806496s\ntachyon: clone complete\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/curl/curl.git",
+        "$DEST"
+      ],
+      "mode": "stock",
+      "pack_bytes": 5439725,
+      "repo": "curl/curl",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 1.9659167080000017,
+      "started": "2026-12-28T21:44:31.061788+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "67a14cc752bf6084a694d5a006bf851b34eb8196"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "67a14cc752bf6084a694d5a006bf851b34eb8196",
+        "index_sha256": "5f1b49bf9049b1e3db745c06893e70dc94b5c7fbe45c5ac48efba0f37484c78e",
+        "origin": "https://github.com/curl/curl.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 4900,
+        "tree": "40b46f46169e721874bd3dcd17f6243e3373b2e9",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/curl/curl.git",
+        "$DEST"
+      ],
+      "mode": "single",
+      "pack_bytes": 5428376,
+      "repo": "curl/curl",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 1.9523702500000013,
+      "started": "2026-12-28T21:44:33.594993+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "67a14cc752bf6084a694d5a006bf851b34eb8196"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "67a14cc752bf6084a694d5a006bf851b34eb8196",
+        "index_sha256": "5f1b49bf9049b1e3db745c06893e70dc94b5c7fbe45c5ac48efba0f37484c78e",
+        "origin": "https://github.com/curl/curl.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 4900,
+        "tree": "40b46f46169e721874bd3dcd17f6243e3373b2e9",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\ntachyon: phase init 0.131899s elapsed 0.131899s\n{\"event\":\"tachyon_http\",\"command\":\"ls-refs\",\"elapsed_s\":0.210518,\"lookup_s\":0.001930,\"connect_s\":0.023446,\"tls_s\":0.051175,\"first_byte_s\":0.189604,\"first_pack_s\":null,\"total_s\":0.207660,\"request_bytes\":86,\"response_bytes\":14874,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.211s received 222 refs\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":1.455151,\"lookup_s\":0.000038,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.610077,\"first_pack_s\":0.777662,\"total_s\":1.243988,\"request_bytes\":144,\"response_bytes\":5431446,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 1.455s received primary pack\ntachyon: 1.492s native index 5428376 bytes\ntachyon: 1.493s verified advertised tips\ntachyon: phase fetch-and-index 1.499696s elapsed 1.631595s\ntachyon: phase refs 0.038399s elapsed 1.669994s\ntachyon: phase connectivity 0.014030s elapsed 1.684024s\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: phase checkout 0.259244s elapsed 1.943268s\ntachyon: phase publish 0.005154s elapsed 1.948422s\ntachyon: clone complete\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/curl/curl.git",
+        "$DEST"
+      ],
+      "mode": "parallel",
+      "pack_bytes": 5876822,
+      "repo": "curl/curl",
+      "returncode": 0,
+      "sample": 1,
+      "seconds": 3.310632333000001,
+      "started": "2026-12-28T21:44:36.438718+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "67a14cc752bf6084a694d5a006bf851b34eb8196"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "67a14cc752bf6084a694d5a006bf851b34eb8196",
+        "index_sha256": "5f1b49bf9049b1e3db745c06893e70dc94b5c7fbe45c5ac48efba0f37484c78e",
+        "origin": "https://github.com/curl/curl.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 4900,
+        "tree": "40b46f46169e721874bd3dcd17f6243e3373b2e9",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\ntachyon: phase init 0.138688s elapsed 0.138688s\n{\"event\":\"tachyon_http\",\"command\":\"ls-refs\",\"elapsed_s\":0.312168,\"lookup_s\":0.001797,\"connect_s\":0.077594,\"tls_s\":0.103082,\"first_byte_s\":0.290464,\"first_pack_s\":null,\"total_s\":0.308771,\"request_bytes\":86,\"response_bytes\":14874,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.312s received 222 refs\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":0.502126,\"lookup_s\":0.000073,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.143732,\"first_pack_s\":0.143877,\"total_s\":0.188662,\"request_bytes\":165,\"response_bytes\":131146,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.502s received primary pack\ntachyon: 0.510s native index 130986 bytes\ntachyon: 0.517s fetching 4 batches over 4 lanes\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":1.430047,\"lookup_s\":0.000029,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.487537,\"first_pack_s\":0.487619,\"total_s\":0.911187,\"request_bytes\":61315,\"response_bytes\":1498812,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 1.441s native index 1498015 bytes\ntachyon: 1.441s indexed batch 3\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":1.465249,\"lookup_s\":0.004894,\"connect_s\":0.028640,\"tls_s\":0.057429,\"first_byte_s\":0.604087,\"first_pack_s\":0.604159,\"total_s\":0.946465,\"request_bytes\":61315,\"response_bytes\":1515419,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 1.476s native index 1514697 bytes\ntachyon: 1.477s indexed batch 2\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":2.351164,\"lookup_s\":0.005249,\"connect_s\":0.028878,\"tls_s\":0.063008,\"first_byte_s\":0.493295,\"first_pack_s\":0.497059,\"total_s\":1.832710,\"request_bytes\":61265,\"response_bytes\":1320654,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 2.361s native index 1319967 bytes\ntachyon: 2.362s indexed batch 4\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":2.855126,\"lookup_s\":0.004775,\"connect_s\":0.028617,\"tls_s\":0.061639,\"first_byte_s\":0.678210,\"first_pack_s\":0.726650,\"total_s\":2.336260,\"request_bytes\":61315,\"response_bytes\":1413879,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 2.866s native index 1413157 bytes\ntachyon: 2.866s indexed batch 1\ntachyon: 2.867s verified advertised tips\ntachyon: phase fetch-and-index 2.872187s elapsed 3.010875s\ntachyon: phase refs 0.024940s elapsed 3.035815s\ntachyon: phase connectivity 0.011820s elapsed 3.047635s\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: phase checkout 0.253941s elapsed 3.301576s\ntachyon: phase publish 0.005110s elapsed 3.306686s\ntachyon: clone complete\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "mode": "single",
+      "pack_bytes": 13767175,
+      "repo": "git/git",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 6.924900957999995,
+      "started": "2026-12-28T21:44:40.650459+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "b8df996a24bc06948c56486b388fbc1434fcb18b"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "origin": "https://github.com/git/git.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 4882,
+        "tree": "2541f57a4d2bdcbdab39ff0e367fd06a7a0ff8a5",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\ntachyon: phase init 0.143139s elapsed 0.143139s\n{\"event\":\"tachyon_http\",\"command\":\"ls-refs\",\"elapsed_s\":0.270613,\"lookup_s\":0.001976,\"connect_s\":0.054253,\"tls_s\":0.082322,\"first_byte_s\":0.226723,\"first_pack_s\":null,\"total_s\":0.267086,\"request_bytes\":86,\"response_bytes\":66013,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.271s received 1024 refs\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":6.201457,\"lookup_s\":0.000012,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.875644,\"first_pack_s\":1.959149,\"total_s\":5.930670,\"request_bytes\":144,\"response_bytes\":13773540,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 6.201s received primary pack\ntachyon: 6.238s native index 13767175 bytes\ntachyon: 6.240s verified advertised tips\ntachyon: phase fetch-and-index 6.245184s elapsed 6.388323s\ntachyon: phase refs 0.022917s elapsed 6.411240s\ntachyon: phase connectivity 0.011538s elapsed 6.422778s\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: phase checkout 0.493300s elapsed 6.916078s\ntachyon: phase publish 0.004812s elapsed 6.920890s\ntachyon: clone complete\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "mode": "parallel",
+      "pack_bytes": 14110479,
+      "repo": "git/git",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 4.376721875000001,
+      "started": "2026-12-28T21:44:48.890601+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "b8df996a24bc06948c56486b388fbc1434fcb18b"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "origin": "https://github.com/git/git.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 4882,
+        "tree": "2541f57a4d2bdcbdab39ff0e367fd06a7a0ff8a5",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\ntachyon: phase init 0.132538s elapsed 0.132538s\n{\"event\":\"tachyon_http\",\"command\":\"ls-refs\",\"elapsed_s\":0.270096,\"lookup_s\":0.001870,\"connect_s\":0.040235,\"tls_s\":0.068234,\"first_byte_s\":0.220916,\"first_pack_s\":null,\"total_s\":0.266527,\"request_bytes\":86,\"response_bytes\":66013,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.270s received 1024 refs\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":0.508001,\"lookup_s\":0.000013,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.183188,\"first_pack_s\":0.185233,\"total_s\":0.237752,\"request_bytes\":165,\"response_bytes\":150516,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.508s received primary pack\ntachyon: 0.510s native index 150341 bytes\ntachyon: 0.513s fetching 4 batches over 4 lanes\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":2.292278,\"lookup_s\":0.000013,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.801452,\"first_pack_s\":0.801485,\"total_s\":1.778699,\"request_bytes\":59615,\"response_bytes\":3062335,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 2.309s native index 3060788 bytes\ntachyon: 2.309s indexed batch 2\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":2.520128,\"lookup_s\":0.002702,\"connect_s\":0.037607,\"tls_s\":0.063054,\"first_byte_s\":0.984509,\"first_pack_s\":1.038255,\"total_s\":2.006529,\"request_bytes\":59615,\"response_bytes\":3966319,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 2.542s native index 3964667 bytes\ntachyon: 2.542s indexed batch 4\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":3.807404,\"lookup_s\":0.002779,\"connect_s\":0.029561,\"tls_s\":0.053151,\"first_byte_s\":0.984687,\"first_pack_s\":1.038375,\"total_s\":3.293954,\"request_bytes\":59615,\"response_bytes\":3582896,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 3.823s native index 3581444 bytes\ntachyon: 3.823s indexed batch 3\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":3.869801,\"lookup_s\":0.002715,\"connect_s\":0.029448,\"tls_s\":0.053960,\"first_byte_s\":1.023878,\"first_pack_s\":1.124206,\"total_s\":3.356198,\"request_bytes\":59665,\"response_bytes\":3354786,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 3.884s native index 3353239 bytes\ntachyon: 3.884s indexed batch 1\ntachyon: 3.885s verified advertised tips\ntachyon: phase fetch-and-index 3.890100s elapsed 4.022638s\ntachyon: phase refs 0.022419s elapsed 4.045057s\ntachyon: phase connectivity 0.012542s elapsed 4.057599s\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: phase checkout 0.310655s elapsed 4.368254s\ntachyon: phase publish 0.004641s elapsed 4.372895s\ntachyon: clone complete\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "mode": "stock",
+      "pack_bytes": 13783490,
+      "repo": "git/git",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 9.450089542,
+      "started": "2026-12-28T21:44:54.579324+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "b8df996a24bc06948c56486b388fbc1434fcb18b"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "origin": "https://github.com/git/git.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 4882,
+        "tree": "2541f57a4d2bdcbdab39ff0e367fd06a7a0ff8a5",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/golang/go.git",
+        "$DEST"
+      ],
+      "mode": "single",
+      "pack_bytes": 40144862,
+      "repo": "golang/go",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 18.750372249999998,
+      "started": "2026-12-28T21:45:04.747749+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "524f70813b8301d4358ffdf76ca9c7d1610add67"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "524f70813b8301d4358ffdf76ca9c7d1610add67",
+        "index_sha256": "419c641967896c7cda3de19b5d6a2df74f7729b4868e7bfeb1d634b496788c9e",
+        "origin": "https://github.com/golang/go.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 16825,
+        "tree": "e05530c6a1031f2a37bed5bd198a035da423b80a",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\ntachyon: phase init 0.135461s elapsed 0.135461s\n{\"event\":\"tachyon_http\",\"command\":\"ls-refs\",\"elapsed_s\":2.751061,\"lookup_s\":0.002475,\"connect_s\":0.079811,\"tls_s\":2.582252,\"first_byte_s\":2.725133,\"first_pack_s\":null,\"total_s\":2.748000,\"request_bytes\":86,\"response_bytes\":33449,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 2.751s received 506 refs\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":17.538352,\"lookup_s\":0.000014,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.693125,\"first_pack_s\":4.063818,\"total_s\":14.786717,\"request_bytes\":144,\"response_bytes\":40161372,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 17.538s received primary pack\ntachyon: 17.630s native index 40144862 bytes\ntachyon: 17.633s verified advertised tips\ntachyon: phase fetch-and-index 17.638603s elapsed 17.774064s\ntachyon: phase refs 0.026636s elapsed 17.800700s\ntachyon: phase connectivity 0.017058s elapsed 17.817758s\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: phase checkout 0.922813s elapsed 18.740571s\ntachyon: phase publish 0.005934s elapsed 18.746505s\ntachyon: clone complete\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/golang/go.git",
+        "$DEST"
+      ],
+      "mode": "parallel",
+      "pack_bytes": 41882224,
+      "repo": "golang/go",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 10.423558334000006,
+      "started": "2026-12-28T21:45:26.078818+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "524f70813b8301d4358ffdf76ca9c7d1610add67"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "524f70813b8301d4358ffdf76ca9c7d1610add67",
+        "index_sha256": "419c641967896c7cda3de19b5d6a2df74f7729b4868e7bfeb1d634b496788c9e",
+        "origin": "https://github.com/golang/go.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 16825,
+        "tree": "e05530c6a1031f2a37bed5bd198a035da423b80a",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\ntachyon: phase init 0.195350s elapsed 0.195350s\n{\"event\":\"tachyon_http\",\"command\":\"ls-refs\",\"elapsed_s\":0.439211,\"lookup_s\":0.021720,\"connect_s\":0.043681,\"tls_s\":0.068301,\"first_byte_s\":0.233815,\"first_pack_s\":null,\"total_s\":0.436112,\"request_bytes\":86,\"response_bytes\":33449,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.439s received 506 refs\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":1.075102,\"lookup_s\":0.000015,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.552118,\"first_pack_s\":0.552149,\"total_s\":0.635707,\"request_bytes\":165,\"response_bytes\":552819,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 1.075s received primary pack\ntachyon: 1.081s native index 552424 bytes\ntachyon: 1.091s fetching 4 batches over 4 lanes\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":4.138607,\"lookup_s\":0.000015,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":1.050377,\"first_pack_s\":1.479607,\"total_s\":3.044753,\"request_bytes\":205465,\"response_bytes\":10940279,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 4.164s native index 10936197 bytes\ntachyon: 4.164s indexed batch 3\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":4.747952,\"lookup_s\":0.002208,\"connect_s\":0.026172,\"tls_s\":0.058211,\"first_byte_s\":1.068209,\"first_pack_s\":1.470225,\"total_s\":3.654156,\"request_bytes\":205465,\"response_bytes\":10611532,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 4.773s native index 10607355 bytes\ntachyon: 4.773s indexed batch 1\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":8.674869,\"lookup_s\":0.002311,\"connect_s\":0.024634,\"tls_s\":0.057553,\"first_byte_s\":1.133357,\"first_pack_s\":1.583018,\"total_s\":7.581224,\"request_bytes\":205465,\"response_bytes\":10083356,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 8.699s native index 10080009 bytes\ntachyon: 8.700s indexed batch 4\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":9.101597,\"lookup_s\":0.001953,\"connect_s\":0.024657,\"tls_s\":0.057698,\"first_byte_s\":0.863864,\"first_pack_s\":1.582989,\"total_s\":8.007901,\"request_bytes\":205465,\"response_bytes\":9710981,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 9.130s native index 9706239 bytes\ntachyon: 9.130s indexed batch 2\ntachyon: 9.133s verified advertised tips\ntachyon: phase fetch-and-index 9.138582s elapsed 9.333932s\ntachyon: phase refs 0.023630s elapsed 9.357562s\ntachyon: phase connectivity 0.018172s elapsed 9.375734s\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: phase checkout 1.039557s elapsed 10.415291s\ntachyon: phase publish 0.004538s elapsed 10.419829s\ntachyon: clone complete\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/golang/go.git",
+        "$DEST"
+      ],
+      "mode": "stock",
+      "pack_bytes": 40135548,
+      "repo": "golang/go",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 16.61106595800001,
+      "started": "2026-12-28T21:45:39.526023+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "524f70813b8301d4358ffdf76ca9c7d1610add67"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "524f70813b8301d4358ffdf76ca9c7d1610add67",
+        "index_sha256": "419c641967896c7cda3de19b5d6a2df74f7729b4868e7bfeb1d634b496788c9e",
+        "origin": "https://github.com/golang/go.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 16825,
+        "tree": "e05530c6a1031f2a37bed5bd198a035da423b80a",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\nUpdating files:  54% (9211/16825)\rUpdating files:  55% (9254/16825)\rUpdating files:  56% (9422/16825)\rUpdating files:  57% (9591/16825)\rUpdating files:  58% (9759/16825)\rUpdating files:  59% (9927/16825)\rUpdating files:  60% (10095/16825)\rUpdating files:  61% (10264/16825)\rUpdating files:  62% (10432/16825)\rUpdating files:  63% (10600/16825)\rUpdating files:  64% (10768/16825)\rUpdating files:  65% (10937/16825)\rUpdating files:  66% (11105/16825)\rUpdating files:  67% (11273/16825)\rUpdating files:  68% (11441/16825)\rUpdating files:  69% (11610/16825)\rUpdating files:  70% (11778/16825)\rUpdating files:  71% (11946/16825)\rUpdating files:  72% (12114/16825)\rUpdating files:  73% (12283/16825)\rUpdating files:  74% (12451/16825)\rUpdating files:  75% (12619/16825)\rUpdating files:  76% (12787/16825)\rUpdating files:  77% (12956/16825)\rUpdating files:  78% (13124/16825)\rUpdating files:  79% (13292/16825)\rUpdating files:  80% (13460/16825)\rUpdating files:  81% (13629/16825)\rUpdating files:  82% (13797/16825)\rUpdating files:  83% (13965/16825)\rUpdating files:  84% (14133/16825)\rUpdating files:  85% (14302/16825)\rUpdating files:  86% (14470/16825)\rUpdating files:  87% (14638/16825)\rUpdating files:  88% (14806/16825)\rUpdating files:  89% (14975/16825)\rUpdating files:  90% (15143/16825)\rUpdating files:  91% (15311/16825)\rUpdating files:  92% (15479/16825)\rUpdating files:  93% (15648/16825)\rUpdating files:  94% (15816/16825)\rUpdating files:  95% (15984/16825)\rUpdating files:  96% (16152/16825)\rUpdating files:  97% (16321/16825)\rUpdating files:  98% (16489/16825)\rUpdating files:  99% (16657/16825)\rUpdating files: 100% (16825/16825)\rUpdating files: 100% (16825/16825), done.\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/curl/curl.git",
+        "$DEST"
+      ],
+      "mode": "single",
+      "pack_bytes": 5439725,
+      "repo": "curl/curl",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 5.0720202500000084,
+      "started": "2026-12-28T21:45:58.393105+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "67a14cc752bf6084a694d5a006bf851b34eb8196"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "67a14cc752bf6084a694d5a006bf851b34eb8196",
+        "index_sha256": "5f1b49bf9049b1e3db745c06893e70dc94b5c7fbe45c5ac48efba0f37484c78e",
+        "origin": "https://github.com/curl/curl.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 4900,
+        "tree": "40b46f46169e721874bd3dcd17f6243e3373b2e9",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\ntachyon: phase init 0.143733s elapsed 0.143733s\n{\"event\":\"tachyon_http\",\"command\":\"ls-refs\",\"elapsed_s\":0.233372,\"lookup_s\":0.003327,\"connect_s\":0.030102,\"tls_s\":0.067401,\"first_byte_s\":0.212191,\"first_pack_s\":null,\"total_s\":0.229316,\"request_bytes\":86,\"response_bytes\":14874,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.233s received 222 refs\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":4.503831,\"lookup_s\":0.000014,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.915763,\"first_pack_s\":0.965310,\"total_s\":4.270255,\"request_bytes\":144,\"response_bytes\":5442710,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 4.504s received primary pack\ntachyon: 4.537s native index 5439725 bytes\ntachyon: 4.538s verified advertised tips\ntachyon: phase fetch-and-index 4.543895s elapsed 4.687628s\ntachyon: phase refs 0.034647s elapsed 4.722275s\ntachyon: phase connectivity 0.013704s elapsed 4.735979s\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: phase checkout 0.327180s elapsed 5.063159s\ntachyon: phase publish 0.005107s elapsed 5.068266s\ntachyon: clone complete\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/curl/curl.git",
+        "$DEST"
+      ],
+      "mode": "parallel",
+      "pack_bytes": 5890078,
+      "repo": "curl/curl",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 2.262459416000013,
+      "started": "2026-12-28T21:46:04.445997+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "67a14cc752bf6084a694d5a006bf851b34eb8196"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "67a14cc752bf6084a694d5a006bf851b34eb8196",
+        "index_sha256": "5f1b49bf9049b1e3db745c06893e70dc94b5c7fbe45c5ac48efba0f37484c78e",
+        "origin": "https://github.com/curl/curl.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 4900,
+        "tree": "40b46f46169e721874bd3dcd17f6243e3373b2e9",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\ntachyon: phase init 0.193179s elapsed 0.193179s\n{\"event\":\"tachyon_http\",\"command\":\"ls-refs\",\"elapsed_s\":0.259977,\"lookup_s\":0.002052,\"connect_s\":0.086424,\"tls_s\":0.115871,\"first_byte_s\":0.237959,\"first_pack_s\":null,\"total_s\":0.256077,\"request_bytes\":86,\"response_bytes\":14874,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.260s received 222 refs\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":0.515594,\"lookup_s\":0.000017,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.206898,\"first_pack_s\":0.206929,\"total_s\":0.255361,\"request_bytes\":165,\"response_bytes\":131141,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.516s received primary pack\ntachyon: 0.518s native index 130991 bytes\ntachyon: 0.520s fetching 4 batches over 4 lanes\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":1.427581,\"lookup_s\":0.002887,\"connect_s\":0.028487,\"tls_s\":0.056674,\"first_byte_s\":0.602530,\"first_pack_s\":0.602576,\"total_s\":0.906250,\"request_bytes\":61315,\"response_bytes\":1412191,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 1.439s native index 1411394 bytes\ntachyon: 1.439s indexed batch 1\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":1.502107,\"lookup_s\":0.002953,\"connect_s\":0.030191,\"tls_s\":0.063862,\"first_byte_s\":0.602513,\"first_pack_s\":0.602561,\"total_s\":0.980747,\"request_bytes\":61265,\"response_bytes\":1321056,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 1.513s native index 1320324 bytes\ntachyon: 1.513s indexed batch 4\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":1.603815,\"lookup_s\":0.000018,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.724549,\"first_pack_s\":0.724582,\"total_s\":1.082515,\"request_bytes\":61315,\"response_bytes\":1529667,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 1.615s native index 1528885 bytes\ntachyon: 1.615s indexed batch 2\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":1.756113,\"lookup_s\":0.002895,\"connect_s\":0.028579,\"tls_s\":0.058202,\"first_byte_s\":0.694334,\"first_pack_s\":0.694364,\"total_s\":1.234795,\"request_bytes\":61315,\"response_bytes\":1499211,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 1.768s native index 1498484 bytes\ntachyon: 1.768s indexed batch 3\ntachyon: 1.769s verified advertised tips\ntachyon: phase fetch-and-index 1.775030s elapsed 1.968209s\ntachyon: phase refs 0.028551s elapsed 1.996760s\ntachyon: phase connectivity 0.014656s elapsed 2.011416s\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: phase checkout 0.241913s elapsed 2.253329s\ntachyon: phase publish 0.005075s elapsed 2.258404s\ntachyon: clone complete\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/curl/curl.git",
+        "$DEST"
+      ],
+      "mode": "stock",
+      "pack_bytes": 5455472,
+      "repo": "curl/curl",
+      "returncode": 0,
+      "sample": 2,
+      "seconds": 6.662190667000004,
+      "started": "2026-12-28T21:46:07.695594+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "67a14cc752bf6084a694d5a006bf851b34eb8196"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "67a14cc752bf6084a694d5a006bf851b34eb8196",
+        "index_sha256": "5f1b49bf9049b1e3db745c06893e70dc94b5c7fbe45c5ac48efba0f37484c78e",
+        "origin": "https://github.com/curl/curl.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 4900,
+        "tree": "40b46f46169e721874bd3dcd17f6243e3373b2e9",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "mode": "parallel",
+      "pack_bytes": 14109973,
+      "repo": "git/git",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 3.7656455420000157,
+      "started": "2026-12-28T21:46:15.231011+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "b8df996a24bc06948c56486b388fbc1434fcb18b"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "origin": "https://github.com/git/git.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 4882,
+        "tree": "2541f57a4d2bdcbdab39ff0e367fd06a7a0ff8a5",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\ntachyon: phase init 0.197150s elapsed 0.197150s\n{\"event\":\"tachyon_http\",\"command\":\"ls-refs\",\"elapsed_s\":0.265053,\"lookup_s\":0.002185,\"connect_s\":0.031181,\"tls_s\":0.060514,\"first_byte_s\":0.212055,\"first_pack_s\":null,\"total_s\":0.261048,\"request_bytes\":86,\"response_bytes\":66013,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.265s received 1024 refs\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":0.517444,\"lookup_s\":0.000015,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.203138,\"first_pack_s\":0.204743,\"total_s\":0.252171,\"request_bytes\":165,\"response_bytes\":150511,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.517s received primary pack\ntachyon: 0.520s native index 150341 bytes\ntachyon: 0.523s fetching 4 batches over 4 lanes\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":1.398974,\"lookup_s\":0.000013,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.578969,\"first_pack_s\":0.579007,\"total_s\":0.875588,\"request_bytes\":59615,\"response_bytes\":3582650,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 1.418s native index 3580938 bytes\ntachyon: 1.418s indexed batch 3\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":1.747335,\"lookup_s\":0.002253,\"connect_s\":0.027436,\"tls_s\":0.057408,\"first_byte_s\":0.764264,\"first_pack_s\":0.768922,\"total_s\":1.223909,\"request_bytes\":59665,\"response_bytes\":3354946,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 1.764s native index 3353239 bytes\ntachyon: 1.765s indexed batch 1\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":2.282546,\"lookup_s\":0.002325,\"connect_s\":0.027453,\"tls_s\":0.055785,\"first_byte_s\":0.853712,\"first_pack_s\":1.157193,\"total_s\":1.759214,\"request_bytes\":59615,\"response_bytes\":3062205,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 2.303s native index 3060788 bytes\ntachyon: 2.303s indexed batch 2\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":3.180946,\"lookup_s\":0.002212,\"connect_s\":0.027460,\"tls_s\":0.060644,\"first_byte_s\":0.853602,\"first_pack_s\":1.606121,\"total_s\":2.657516,\"request_bytes\":59615,\"response_bytes\":3966579,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 3.203s native index 3964667 bytes\ntachyon: 3.204s indexed batch 4\ntachyon: 3.205s verified advertised tips\ntachyon: phase fetch-and-index 3.210508s elapsed 3.407658s\ntachyon: phase refs 0.026040s elapsed 3.433698s\ntachyon: phase connectivity 0.012738s elapsed 3.446436s\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: phase checkout 0.308991s elapsed 3.755427s\ntachyon: phase publish 0.005584s elapsed 3.761011s\ntachyon: clone complete\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "mode": "stock",
+      "pack_bytes": 13767175,
+      "repo": "git/git",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 6.58172483300001,
+      "started": "2026-12-28T21:46:20.102238+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "b8df996a24bc06948c56486b388fbc1434fcb18b"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "origin": "https://github.com/git/git.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 4882,
+        "tree": "2541f57a4d2bdcbdab39ff0e367fd06a7a0ff8a5",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/git/git.git",
+        "$DEST"
+      ],
+      "mode": "single",
+      "pack_bytes": 13767175,
+      "repo": "git/git",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 3.945063833000006,
+      "started": "2026-12-28T21:46:27.887277+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "b8df996a24bc06948c56486b388fbc1434fcb18b"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+        "index_sha256": "e2fa8c375a94af5bce67701f048605e5fb2b4c33268eb91f5b121dd515e1bf22",
+        "origin": "https://github.com/git/git.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 4882,
+        "tree": "2541f57a4d2bdcbdab39ff0e367fd06a7a0ff8a5",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\ntachyon: phase init 0.136896s elapsed 0.136896s\n{\"event\":\"tachyon_http\",\"command\":\"ls-refs\",\"elapsed_s\":0.264738,\"lookup_s\":0.021173,\"connect_s\":0.048739,\"tls_s\":0.084208,\"first_byte_s\":0.208226,\"first_pack_s\":null,\"total_s\":0.261731,\"request_bytes\":86,\"response_bytes\":66013,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.265s received 1024 refs\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":3.409732,\"lookup_s\":0.000029,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.664476,\"first_pack_s\":1.723466,\"total_s\":3.144550,\"request_bytes\":144,\"response_bytes\":13772990,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 3.410s received primary pack\ntachyon: 3.448s native index 13767175 bytes\ntachyon: 3.449s verified advertised tips\ntachyon: phase fetch-and-index 3.454230s elapsed 3.591126s\ntachyon: phase refs 0.023351s elapsed 3.614477s\ntachyon: phase connectivity 0.011730s elapsed 3.626207s\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: phase checkout 0.309704s elapsed 3.935911s\ntachyon: phase publish 0.005161s elapsed 3.941072s\ntachyon: clone complete\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/golang/go.git",
+        "$DEST"
+      ],
+      "mode": "parallel",
+      "pack_bytes": 41882223,
+      "repo": "golang/go",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 10.762433875,
+      "started": "2026-12-28T21:46:32.868194+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "524f70813b8301d4358ffdf76ca9c7d1610add67"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "524f70813b8301d4358ffdf76ca9c7d1610add67",
+        "index_sha256": "419c641967896c7cda3de19b5d6a2df74f7729b4868e7bfeb1d634b496788c9e",
+        "origin": "https://github.com/golang/go.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 16825,
+        "tree": "e05530c6a1031f2a37bed5bd198a035da423b80a",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\ntachyon: phase init 0.140280s elapsed 0.140280s\n{\"event\":\"tachyon_http\",\"command\":\"ls-refs\",\"elapsed_s\":0.223267,\"lookup_s\":0.002630,\"connect_s\":0.036123,\"tls_s\":0.069379,\"first_byte_s\":0.194938,\"first_pack_s\":null,\"total_s\":0.219771,\"request_bytes\":86,\"response_bytes\":33449,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.223s received 506 refs\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":0.516065,\"lookup_s\":0.000025,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.195847,\"first_pack_s\":0.195909,\"total_s\":0.292343,\"request_bytes\":165,\"response_bytes\":552828,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.516s received primary pack\ntachyon: 0.526s native index 552423 bytes\ntachyon: 0.535s fetching 4 batches over 4 lanes\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":3.557743,\"lookup_s\":0.002432,\"connect_s\":0.031678,\"tls_s\":0.064634,\"first_byte_s\":0.888461,\"first_pack_s\":1.221775,\"total_s\":3.021331,\"request_bytes\":205465,\"response_bytes\":9709816,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 3.599s native index 9706239 bytes\ntachyon: 3.599s indexed batch 2\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":3.885424,\"lookup_s\":0.002500,\"connect_s\":0.031632,\"tls_s\":0.066189,\"first_byte_s\":0.888514,\"first_pack_s\":1.234849,\"total_s\":3.349057,\"request_bytes\":205465,\"response_bytes\":10611697,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 3.922s native index 10607355 bytes\ntachyon: 3.922s indexed batch 1\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":6.826765,\"lookup_s\":0.000014,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":1.094333,\"first_pack_s\":1.648050,\"total_s\":6.290344,\"request_bytes\":205465,\"response_bytes\":10940759,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 6.856s native index 10936197 bytes\ntachyon: 6.856s indexed batch 3\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":9.589765,\"lookup_s\":0.002420,\"connect_s\":0.033030,\"tls_s\":0.067632,\"first_byte_s\":0.888248,\"first_pack_s\":1.455986,\"total_s\":9.053131,\"request_bytes\":205465,\"response_bytes\":10084276,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 9.624s native index 10080009 bytes\ntachyon: 9.625s indexed batch 4\ntachyon: 9.627s verified advertised tips\ntachyon: phase fetch-and-index 9.633221s elapsed 9.773501s\ntachyon: phase refs 0.025810s elapsed 9.799311s\ntachyon: phase connectivity 0.019009s elapsed 9.818320s\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: phase checkout 0.935122s elapsed 10.753442s\ntachyon: phase publish 0.005131s elapsed 10.758573s\ntachyon: clone complete\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/golang/go.git",
+        "$DEST"
+      ],
+      "mode": "stock",
+      "pack_bytes": 40144862,
+      "repo": "golang/go",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 11.765483166999985,
+      "started": "2026-12-28T21:46:46.433000+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "524f70813b8301d4358ffdf76ca9c7d1610add67"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "524f70813b8301d4358ffdf76ca9c7d1610add67",
+        "index_sha256": "419c641967896c7cda3de19b5d6a2df74f7729b4868e7bfeb1d634b496788c9e",
+        "origin": "https://github.com/golang/go.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 16825,
+        "tree": "e05530c6a1031f2a37bed5bd198a035da423b80a",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\nUpdating files:  57% (9656/16825)\rUpdating files:  58% (9759/16825)\rUpdating files:  59% (9927/16825)\rUpdating files:  60% (10095/16825)\rUpdating files:  61% (10264/16825)\rUpdating files:  62% (10432/16825)\rUpdating files:  63% (10600/16825)\rUpdating files:  64% (10768/16825)\rUpdating files:  65% (10937/16825)\rUpdating files:  66% (11105/16825)\rUpdating files:  67% (11273/16825)\rUpdating files:  68% (11441/16825)\rUpdating files:  69% (11610/16825)\rUpdating files:  70% (11778/16825)\rUpdating files:  71% (11946/16825)\rUpdating files:  72% (12114/16825)\rUpdating files:  73% (12283/16825)\rUpdating files:  74% (12451/16825)\rUpdating files:  75% (12619/16825)\rUpdating files:  76% (12787/16825)\rUpdating files:  77% (12956/16825)\rUpdating files:  78% (13124/16825)\rUpdating files:  79% (13292/16825)\rUpdating files:  80% (13460/16825)\rUpdating files:  81% (13629/16825)\rUpdating files:  82% (13797/16825)\rUpdating files:  83% (13965/16825)\rUpdating files:  84% (14133/16825)\rUpdating files:  85% (14302/16825)\rUpdating files:  86% (14470/16825)\rUpdating files:  87% (14638/16825)\rUpdating files:  88% (14806/16825)\rUpdating files:  89% (14975/16825)\rUpdating files:  90% (15143/16825)\rUpdating files:  91% (15311/16825)\rUpdating files:  92% (15479/16825)\rUpdating files:  93% (15648/16825)\rUpdating files:  94% (15816/16825)\rUpdating files:  95% (15984/16825)\rUpdating files:  96% (16152/16825)\rUpdating files:  97% (16321/16825)\rUpdating files:  98% (16489/16825)\rUpdating files:  99% (16657/16825)\rUpdating files: 100% (16825/16825)\rUpdating files: 100% (16825/16825), done.\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/golang/go.git",
+        "$DEST"
+      ],
+      "mode": "single",
+      "pack_bytes": 40144862,
+      "repo": "golang/go",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 15.29005087500002,
+      "started": "2026-12-28T21:47:00.397641+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "524f70813b8301d4358ffdf76ca9c7d1610add67"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "524f70813b8301d4358ffdf76ca9c7d1610add67",
+        "index_sha256": "419c641967896c7cda3de19b5d6a2df74f7729b4868e7bfeb1d634b496788c9e",
+        "origin": "https://github.com/golang/go.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 16825,
+        "tree": "e05530c6a1031f2a37bed5bd198a035da423b80a",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\ntachyon: phase init 0.142437s elapsed 0.142437s\n{\"event\":\"tachyon_http\",\"command\":\"ls-refs\",\"elapsed_s\":0.429655,\"lookup_s\":0.001920,\"connect_s\":0.027981,\"tls_s\":0.060948,\"first_byte_s\":0.223855,\"first_pack_s\":null,\"total_s\":0.425714,\"request_bytes\":86,\"response_bytes\":33449,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.430s received 506 refs\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":14.091857,\"lookup_s\":0.000033,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.685665,\"first_pack_s\":2.804168,\"total_s\":13.661616,\"request_bytes\":144,\"response_bytes\":40162897,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 14.092s received primary pack\ntachyon: 14.180s native index 40144862 bytes\ntachyon: 14.183s verified advertised tips\ntachyon: phase fetch-and-index 14.188510s elapsed 14.330947s\ntachyon: phase refs 0.026454s elapsed 14.357401s\ntachyon: phase connectivity 0.017191s elapsed 14.374592s\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: phase checkout 0.906557s elapsed 15.281149s\ntachyon: phase publish 0.005043s elapsed 15.286192s\ntachyon: clone complete\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/curl/curl.git",
+        "$DEST"
+      ],
+      "mode": "parallel",
+      "pack_bytes": 5879370,
+      "repo": "curl/curl",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 2.270344458000011,
+      "started": "2026-12-28T21:47:18.512652+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "67a14cc752bf6084a694d5a006bf851b34eb8196"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "67a14cc752bf6084a694d5a006bf851b34eb8196",
+        "index_sha256": "5f1b49bf9049b1e3db745c06893e70dc94b5c7fbe45c5ac48efba0f37484c78e",
+        "origin": "https://github.com/curl/curl.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 4900,
+        "tree": "40b46f46169e721874bd3dcd17f6243e3373b2e9",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\ntachyon: phase init 0.134894s elapsed 0.134894s\n{\"event\":\"tachyon_http\",\"command\":\"ls-refs\",\"elapsed_s\":0.247004,\"lookup_s\":0.020890,\"connect_s\":0.048977,\"tls_s\":0.077788,\"first_byte_s\":0.223932,\"first_pack_s\":null,\"total_s\":0.243833,\"request_bytes\":86,\"response_bytes\":14874,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.247s received 222 refs\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":0.559780,\"lookup_s\":0.000038,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.265218,\"first_pack_s\":0.268753,\"total_s\":0.312277,\"request_bytes\":165,\"response_bytes\":131146,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.560s received primary pack\ntachyon: 0.565s native index 130996 bytes\ntachyon: 0.569s fetching 4 batches over 4 lanes\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":1.287273,\"lookup_s\":0.002839,\"connect_s\":0.022654,\"tls_s\":0.064746,\"first_byte_s\":0.443726,\"first_pack_s\":0.443767,\"total_s\":0.717447,\"request_bytes\":61265,\"response_bytes\":1323272,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 1.302s native index 1322505 bytes\ntachyon: 1.302s indexed batch 4\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":1.367754,\"lookup_s\":0.000012,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.545234,\"first_pack_s\":0.545296,\"total_s\":0.797779,\"request_bytes\":61315,\"response_bytes\":1515459,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 1.384s native index 1514697 bytes\ntachyon: 1.384s indexed batch 2\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":1.657894,\"lookup_s\":0.003002,\"connect_s\":0.027463,\"tls_s\":0.064571,\"first_byte_s\":0.617639,\"first_pack_s\":0.617688,\"total_s\":1.087840,\"request_bytes\":61315,\"response_bytes\":1498782,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 1.671s native index 1498015 bytes\ntachyon: 1.671s indexed batch 3\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":1.817595,\"lookup_s\":0.003214,\"connect_s\":0.027383,\"tls_s\":0.064251,\"first_byte_s\":0.560357,\"first_pack_s\":0.560393,\"total_s\":1.247547,\"request_bytes\":61315,\"response_bytes\":1413874,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 1.834s native index 1413157 bytes\ntachyon: 1.835s indexed batch 1\ntachyon: 1.836s verified advertised tips\ntachyon: phase fetch-and-index 1.840498s elapsed 1.975392s\ntachyon: phase refs 0.024477s elapsed 1.999869s\ntachyon: phase connectivity 0.011278s elapsed 2.011147s\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: phase checkout 0.250499s elapsed 2.261646s\ntachyon: phase publish 0.004817s elapsed 2.266463s\ntachyon: clone complete\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/curl/curl.git",
+        "$DEST"
+      ],
+      "mode": "stock",
+      "pack_bytes": 5455472,
+      "repo": "curl/curl",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 3.079456332999996,
+      "started": "2026-12-28T21:47:21.537332+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "67a14cc752bf6084a694d5a006bf851b34eb8196"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "67a14cc752bf6084a694d5a006bf851b34eb8196",
+        "index_sha256": "5f1b49bf9049b1e3db745c06893e70dc94b5c7fbe45c5ac48efba0f37484c78e",
+        "origin": "https://github.com/curl/curl.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 4900,
+        "tree": "40b46f46169e721874bd3dcd17f6243e3373b2e9",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth=1",
+        "https://github.com/curl/curl.git",
+        "$DEST"
+      ],
+      "mode": "single",
+      "pack_bytes": 5455472,
+      "repo": "curl/curl",
+      "returncode": 0,
+      "sample": 3,
+      "seconds": 2.518145916000009,
+      "started": "2026-12-28T21:47:25.456094+00:00",
+      "state": {
+        "alternates": false,
+        "boundaries": [
+          "67a14cc752bf6084a694d5a006bf851b34eb8196"
+        ],
+        "branch": "refs/heads/master",
+        "clean": true,
+        "fsck_full": "ok",
+        "head": "67a14cc752bf6084a694d5a006bf851b34eb8196",
+        "index_sha256": "5f1b49bf9049b1e3db745c06893e70dc94b5c7fbe45c5ac48efba0f37484c78e",
+        "origin": "https://github.com/curl/curl.git",
+        "origin_head": "refs/remotes/origin/master",
+        "promisor": false,
+        "shallow": true,
+        "tracked": 4900,
+        "tree": "40b46f46169e721874bd3dcd17f6243e3373b2e9",
+        "upstream": "refs/remotes/origin/master"
+      },
+      "stderr": "Cloning into '$TRIAL/repo'...\ntachyon: phase init 0.184036s elapsed 0.184036s\n{\"event\":\"tachyon_http\",\"command\":\"ls-refs\",\"elapsed_s\":0.223901,\"lookup_s\":0.002099,\"connect_s\":0.023257,\"tls_s\":0.050534,\"first_byte_s\":0.201484,\"first_pack_s\":null,\"total_s\":0.220553,\"request_bytes\":86,\"response_bytes\":14874,\"new_connections\":1,\"http_status\":200,\"curl_status\":0}\ntachyon: 0.224s received 222 refs\n{\"event\":\"tachyon_http\",\"command\":\"fetch\",\"elapsed_s\":2.010283,\"lookup_s\":0.000051,\"connect_s\":0.000000,\"tls_s\":0.000000,\"first_byte_s\":0.667241,\"first_pack_s\":1.140563,\"total_s\":1.785211,\"request_bytes\":144,\"response_bytes\":5458712,\"new_connections\":0,\"http_status\":200,\"curl_status\":0}\ntachyon: 2.010s received primary pack\ntachyon: 2.038s native index 5455472 bytes\ntachyon: 2.039s verified advertised tips\ntachyon: phase fetch-and-index 2.044074s elapsed 2.228110s\ntachyon: phase refs 0.024297s elapsed 2.252407s\ntachyon: phase connectivity 0.010768s elapsed 2.263175s\ntachyon: 0.001s using Git checkout for repository semantics\ntachyon: phase checkout 0.246344s elapsed 2.509519s\ntachyon: phase publish 0.004610s elapsed 2.514129s\ntachyon: clone complete\n"
+    }
+  ],
+  "suite": "depth-one-v1"
+}

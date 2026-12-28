@@ -1,0 +1,436 @@
+{
+  "started_utc": "2026-12-28T21:59:40+00:00",
+  "collected_utc": "2026-12-28T21:59:55+00:00",
+  "start": "2026-12-21",
+  "end": "2026-12-27",
+  "github_api_version": "2026-03-10",
+  "documentation": {
+    "repositories": "https://docs.github.com/en/graphql/reference/repos",
+    "stars": "https://docs.github.com/en/rest/activity/starring",
+    "traffic": "https://docs.github.com/en/rest/metrics/traffic#get-repository-clones",
+    "npm": "https://github.com/npm/registry/blob/main/docs/download-counts.md"
+  },
+  "method": "GitHub diskUsage, defaultBranchRef and stargazerCount at collection. Weekly stars sum GitHub calendar buckets over npm's seven named dates. Calendar boundaries can differ by source. npm downloads cover all versions of each named package. Null means no direct npm package was selected. No metric here measures Git clone traffic.",
+  "projects": [
+    {
+      "repo": "torvalds/linux",
+      "canonical": "torvalds/linux",
+      "default_branch": "master",
+      "size_kib": 6584255,
+      "stars": 258229,
+      "weekly_stars": 1033,
+      "stars_by_date": {
+        "2026-12-21": 157,
+        "2026-12-22": 172,
+        "2026-12-23": 158,
+        "2026-12-24": 130,
+        "2026-12-25": 128,
+        "2026-12-26": 164,
+        "2026-12-27": 124
+      },
+      "history_url": "https://api.github.com/repos/torvalds/linux/stargazers/history?per_page=3",
+      "npm": null
+    },
+    {
+      "repo": "chromium/chromium",
+      "canonical": "chromium/chromium",
+      "default_branch": "main",
+      "size_kib": 69807040,
+      "stars": 25690,
+      "weekly_stars": 76,
+      "stars_by_date": {
+        "2026-12-21": 12,
+        "2026-12-22": 8,
+        "2026-12-23": 14,
+        "2026-12-24": 7,
+        "2026-12-25": 8,
+        "2026-12-26": 15,
+        "2026-12-27": 12
+      },
+      "history_url": "https://api.github.com/repos/chromium/chromium/stargazers/history?per_page=3",
+      "npm": null
+    },
+    {
+      "repo": "llvm/llvm-project",
+      "canonical": "llvm/llvm-project",
+      "default_branch": "main",
+      "size_kib": 4688677,
+      "stars": 42022,
+      "weekly_stars": 131,
+      "stars_by_date": {
+        "2026-12-21": 21,
+        "2026-12-22": 24,
+        "2026-12-23": 18,
+        "2026-12-24": 17,
+        "2026-12-25": 19,
+        "2026-12-26": 12,
+        "2026-12-27": 20
+      },
+      "history_url": "https://api.github.com/repos/llvm/llvm-project/stargazers/history?per_page=3",
+      "npm": null
+    },
+    {
+      "repo": "rust-lang/rust",
+      "canonical": "rust-lang/rust",
+      "default_branch": "main",
+      "size_kib": 1091577,
+      "stars": 122390,
+      "weekly_stars": 674,
+      "stars_by_date": {
+        "2026-12-21": 86,
+        "2026-12-22": 93,
+        "2026-12-23": 106,
+        "2026-12-24": 108,
+        "2026-12-25": 77,
+        "2026-12-26": 111,
+        "2026-12-27": 93
+      },
+      "history_url": "https://api.github.com/repos/rust-lang/rust/stargazers/history?per_page=3",
+      "npm": null
+    },
+    {
+      "repo": "nodejs/node",
+      "canonical": "nodejs/node",
+      "default_branch": "main",
+      "size_kib": 1731758,
+      "stars": 122783,
+      "weekly_stars": 336,
+      "stars_by_date": {
+        "2026-12-21": 33,
+        "2026-12-22": 32,
+        "2026-12-23": 47,
+        "2026-12-24": 64,
+        "2026-12-25": 41,
+        "2026-12-26": 64,
+        "2026-12-27": 55
+      },
+      "history_url": "https://api.github.com/repos/nodejs/node/stargazers/history?per_page=3",
+      "npm": null
+    },
+    {
+      "repo": "oven-sh/bun",
+      "canonical": "oven-sh/bun",
+      "default_branch": "main",
+      "size_kib": 2137802,
+      "stars": 97624,
+      "weekly_stars": 293,
+      "stars_by_date": {
+        "2026-12-21": 61,
+        "2026-12-22": 61,
+        "2026-12-23": 40,
+        "2026-12-24": 34,
+        "2026-12-25": 30,
+        "2026-12-26": 36,
+        "2026-12-27": 31
+      },
+      "history_url": "https://api.github.com/repos/oven-sh/bun/stargazers/history?per_page=3",
+      "npm": {
+        "package": "bun",
+        "downloads": 6993695,
+        "registry_version": "1.5.0",
+        "published": "2026-12-18T22:12:44.686Z",
+        "metadata_url": "https://registry.npmjs.org/-/v1/search?text=bun&size=8",
+        "repository_url": "https://github.com/oven-sh/bun",
+        "downloads_url": "https://api.npmjs.org/downloads/point/2026-12-21:2026-12-27/bun"
+      }
+    },
+    {
+      "repo": "microsoft/TypeScript",
+      "canonical": "microsoft/TypeScript",
+      "default_branch": "main",
+      "size_kib": 2941037,
+      "stars": 112251,
+      "weekly_stars": 208,
+      "stars_by_date": {
+        "2026-12-21": 39,
+        "2026-12-22": 37,
+        "2026-12-23": 15,
+        "2026-12-24": 31,
+        "2026-12-25": 24,
+        "2026-12-26": 29,
+        "2026-12-27": 33
+      },
+      "history_url": "https://api.github.com/repos/microsoft/TypeScript/stargazers/history?per_page=3",
+      "npm": {
+        "package": "typescript",
+        "downloads": 480911911,
+        "registry_version": "7.1.2",
+        "published": "2026-12-17T21:07:07.951Z",
+        "metadata_url": "https://registry.npmjs.org/-/v1/search?text=typescript&size=8",
+        "repository_url": "https://github.com/microsoft/TypeScript",
+        "downloads_url": "https://api.npmjs.org/downloads/point/2026-12-21:2026-12-27/typescript"
+      }
+    },
+    {
+      "repo": "nginx/nginx",
+      "canonical": "nginx/nginx",
+      "default_branch": "master",
+      "size_kib": 77182,
+      "stars": 34728,
+      "weekly_stars": 165,
+      "stars_by_date": {
+        "2026-12-21": 13,
+        "2026-12-22": 23,
+        "2026-12-23": 26,
+        "2026-12-24": 23,
+        "2026-12-25": 20,
+        "2026-12-26": 33,
+        "2026-12-27": 27
+      },
+      "history_url": "https://api.github.com/repos/nginx/nginx/stargazers/history?per_page=3",
+      "npm": null
+    },
+    {
+      "repo": "Homebrew/brew",
+      "canonical": "Homebrew/brew",
+      "default_branch": "main",
+      "size_kib": 140756,
+      "stars": 50659,
+      "weekly_stars": 61,
+      "stars_by_date": {
+        "2026-12-21": 13,
+        "2026-12-22": 6,
+        "2026-12-23": 6,
+        "2026-12-24": 9,
+        "2026-12-25": 9,
+        "2026-12-26": 9,
+        "2026-12-27": 9
+      },
+      "history_url": "https://api.github.com/repos/Homebrew/brew/stargazers/history?per_page=3",
+      "npm": null
+    },
+    {
+      "repo": "ruby/ruby",
+      "canonical": "ruby/ruby",
+      "default_branch": "master",
+      "size_kib": 435463,
+      "stars": 23957,
+      "weekly_stars": 56,
+      "stars_by_date": {
+        "2026-12-21": 18,
+        "2026-12-22": 15,
+        "2026-12-23": 4,
+        "2026-12-24": 1,
+        "2026-12-25": 0,
+        "2026-12-26": 10,
+        "2026-12-27": 8
+      },
+      "history_url": "https://api.github.com/repos/ruby/ruby/stargazers/history?per_page=3",
+      "npm": null
+    },
+    {
+      "repo": "git/git",
+      "canonical": "git/git",
+      "default_branch": "master",
+      "size_kib": 330248,
+      "stars": 65002,
+      "weekly_stars": 190,
+      "stars_by_date": {
+        "2026-12-21": 28,
+        "2026-12-22": 30,
+        "2026-12-23": 23,
+        "2026-12-24": 27,
+        "2026-12-25": 35,
+        "2026-12-26": 27,
+        "2026-12-27": 20
+      },
+      "history_url": "https://api.github.com/repos/git/git/stargazers/history?per_page=3",
+      "npm": null
+    },
+    {
+      "repo": "curl/curl",
+      "canonical": "curl/curl",
+      "default_branch": "master",
+      "size_kib": 156232,
+      "stars": 43915,
+      "weekly_stars": 70,
+      "stars_by_date": {
+        "2026-12-21": 9,
+        "2026-12-22": 11,
+        "2026-12-23": 8,
+        "2026-12-24": 9,
+        "2026-12-25": 12,
+        "2026-12-26": 6,
+        "2026-12-27": 15
+      },
+      "history_url": "https://api.github.com/repos/curl/curl/stargazers/history?per_page=3",
+      "npm": null
+    },
+    {
+      "repo": "golang/go",
+      "canonical": "golang/go",
+      "default_branch": "master",
+      "size_kib": 486294,
+      "stars": 138704,
+      "weekly_stars": 443,
+      "stars_by_date": {
+        "2026-12-21": 37,
+        "2026-12-22": 34,
+        "2026-12-23": 128,
+        "2026-12-24": 83,
+        "2026-12-25": 47,
+        "2026-12-26": 67,
+        "2026-12-27": 47
+      },
+      "history_url": "https://api.github.com/repos/golang/go/stargazers/history?per_page=3",
+      "npm": null
+    },
+    {
+      "repo": "microsoft/vscode",
+      "canonical": "microsoft/vscode",
+      "default_branch": "main",
+      "size_kib": 1778792,
+      "stars": 194826,
+      "weekly_stars": 453,
+      "stars_by_date": {
+        "2026-12-21": 49,
+        "2026-12-22": 65,
+        "2026-12-23": 78,
+        "2026-12-24": 73,
+        "2026-12-25": 62,
+        "2026-12-26": 74,
+        "2026-12-27": 52
+      },
+      "history_url": "https://api.github.com/repos/microsoft/vscode/stargazers/history?per_page=3",
+      "npm": null
+    },
+    {
+      "repo": "facebook/react",
+      "canonical": "react/react",
+      "default_branch": "main",
+      "size_kib": 1185936,
+      "stars": 251679,
+      "weekly_stars": 424,
+      "stars_by_date": {
+        "2026-12-21": 57,
+        "2026-12-22": 59,
+        "2026-12-23": 72,
+        "2026-12-24": 90,
+        "2026-12-25": 51,
+        "2026-12-26": 65,
+        "2026-12-27": 30
+      },
+      "history_url": "https://api.github.com/repos/react/react/stargazers/history?per_page=3",
+      "npm": {
+        "package": "react",
+        "downloads": 296265182,
+        "registry_version": "19.3.1",
+        "published": "2026-10-14T16:47:15.290Z",
+        "metadata_url": "https://registry.npmjs.org/-/v1/search?text=react&size=8",
+        "repository_url": "https://github.com/react/react",
+        "downloads_url": "https://api.npmjs.org/downloads/point/2026-12-21:2026-12-27/react"
+      }
+    },
+    {
+      "repo": "vuejs/core",
+      "canonical": "vuejs/core",
+      "default_branch": "main",
+      "size_kib": 53030,
+      "stars": 55577,
+      "weekly_stars": 308,
+      "stars_by_date": {
+        "2026-12-21": 39,
+        "2026-12-22": 28,
+        "2026-12-23": 58,
+        "2026-12-24": 59,
+        "2026-12-25": 45,
+        "2026-12-26": 56,
+        "2026-12-27": 23
+      },
+      "history_url": "https://api.github.com/repos/vuejs/core/stargazers/history?per_page=3",
+      "npm": {
+        "package": "vue",
+        "downloads": 26942834,
+        "registry_version": "3.5.48",
+        "published": "2026-12-18T06:47:08.562Z",
+        "metadata_url": "https://registry.npmjs.org/-/v1/search?text=vue&size=8",
+        "repository_url": "https://github.com/vuejs/core",
+        "downloads_url": "https://api.npmjs.org/downloads/point/2026-12-21:2026-12-27/vue"
+      }
+    },
+    {
+      "repo": "denoland/deno",
+      "canonical": "denoland/deno",
+      "default_branch": "main",
+      "size_kib": 260411,
+      "stars": 109134,
+      "weekly_stars": 123,
+      "stars_by_date": {
+        "2026-12-21": 27,
+        "2026-12-22": 21,
+        "2026-12-23": 7,
+        "2026-12-24": 13,
+        "2026-12-25": 20,
+        "2026-12-26": 20,
+        "2026-12-27": 15
+      },
+      "history_url": "https://api.github.com/repos/denoland/deno/stargazers/history?per_page=3",
+      "npm": {
+        "package": "deno",
+        "downloads": 1007791,
+        "registry_version": "2.9.10",
+        "published": "2026-12-22T15:18:01.431Z",
+        "metadata_url": "https://registry.npmjs.org/-/v1/search?text=deno&size=8",
+        "repository_url": "https://github.com/denoland/deno",
+        "downloads_url": "https://api.npmjs.org/downloads/point/2026-12-21:2026-12-27/deno"
+      }
+    },
+    {
+      "repo": "redis/redis",
+      "canonical": "redis/redis",
+      "default_branch": "unstable",
+      "size_kib": 224420,
+      "stars": 78175,
+      "weekly_stars": 255,
+      "stars_by_date": {
+        "2026-12-21": 26,
+        "2026-12-22": 17,
+        "2026-12-23": 49,
+        "2026-12-24": 41,
+        "2026-12-25": 28,
+        "2026-12-26": 72,
+        "2026-12-27": 22
+      },
+      "history_url": "https://api.github.com/repos/redis/redis/stargazers/history?per_page=3",
+      "npm": null
+    },
+    {
+      "repo": "python/cpython",
+      "canonical": "python/cpython",
+      "default_branch": "main",
+      "size_kib": 915597,
+      "stars": 77017,
+      "weekly_stars": 310,
+      "stars_by_date": {
+        "2026-12-21": 39,
+        "2026-12-22": 33,
+        "2026-12-23": 44,
+        "2026-12-24": 55,
+        "2026-12-25": 40,
+        "2026-12-26": 65,
+        "2026-12-27": 34
+      },
+      "history_url": "https://api.github.com/repos/python/cpython/stargazers/history?per_page=3",
+      "npm": null
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "canonical": "kubernetes/kubernetes",
+      "default_branch": "master",
+      "size_kib": 1573392,
+      "stars": 127986,
+      "weekly_stars": 291,
+      "stars_by_date": {
+        "2026-12-21": 30,
+        "2026-12-22": 37,
+        "2026-12-23": 37,
+        "2026-12-24": 55,
+        "2026-12-25": 42,
+        "2026-12-26": 66,
+        "2026-12-27": 24
+      },
+      "history_url": "https://api.github.com/repos/kubernetes/kubernetes/stargazers/history?per_page=3",
+      "npm": null
+    }
+  ]
+}

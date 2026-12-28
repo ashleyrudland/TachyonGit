@@ -1,0 +1,99 @@
+{
+  "upstream": "git v2.54.0 t/interop",
+  "system": "Linux ARM64",
+  "network": "Docker --network none (local loopback only)",
+  "historical_trees": {
+    "v1.0.0": "08ffe5b40e062d596deee47f3869278f4661a858",
+    "v1.6.6.3": "765c8424399d79902351f3fefc68b4dcfc57b53b",
+    "v2.0.0": "55aeb4d32091e0e6062759958c30d316f77a570e",
+    "v2.11.1": "aeef90b5ddf7cb6c0aaabeafc946e4fd9e53816f"
+  },
+  "historical_make_flags": [
+    "NO_CURL=1",
+    "NO_OPENSSL=1",
+    "NO_EXPAT=1",
+    "NO_TCLTK=1",
+    "NO_GETTEXT=1",
+    "NO_PERL=1",
+    "NO_PYTHON=1",
+    "CFLAGS=-O0 -fcommon"
+  ],
+  "candidate_sha256": "3b65dc86dbb5d68bd2f16ffbcd5f8535e1db79767279ed51a3666b44646c8d1b",
+  "scope": "i0000 uses only historical versions. i5500 and i5700 use the selected executable for the current version. TachyonGit can delegate to stock Git.",
+  "stock": {
+    "binary": "/opt/git/bin/git",
+    "scripts": [
+      {
+        "script": "i0000-basic.sh",
+        "exit_code": 0,
+        "tap": [
+          "ok 1 - bare git is forbidden",
+          "ok 2 - git.a version (v1.6.6.3)",
+          "ok 3 - git.b version (v2.11.1)"
+        ]
+      },
+      {
+        "script": "i5500-git-daemon.sh",
+        "exit_code": 0,
+        "tap": [
+          "ok 1 - create repo served by .",
+          "ok 2 - clone with v1.0.0",
+          "ok 3 - fetch with v1.0.0"
+        ]
+      },
+      {
+        "script": "i5700-protocol-transition.sh",
+        "exit_code": 0,
+        "tap": [
+          "ok 1 - create repo served by v2.0.0",
+          "ok 2 - git:// clone with . and protocol v1",
+          "ok 3 - git:// fetch with . and protocol v1",
+          "ok 4 - create repo served by v2.0.0",
+          "ok 5 - file:// clone with . and protocol v1",
+          "ok 6 - file:// fetch with . and protocol v1"
+        ]
+      }
+    ],
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0
+  },
+  "candidate": {
+    "binary": "/client/build/git",
+    "scripts": [
+      {
+        "script": "i0000-basic.sh",
+        "exit_code": 0,
+        "tap": [
+          "ok 1 - bare git is forbidden",
+          "ok 2 - git.a version (v1.6.6.3)",
+          "ok 3 - git.b version (v2.11.1)"
+        ]
+      },
+      {
+        "script": "i5500-git-daemon.sh",
+        "exit_code": 0,
+        "tap": [
+          "ok 1 - create repo served by .",
+          "ok 2 - clone with v1.0.0",
+          "ok 3 - fetch with v1.0.0"
+        ]
+      },
+      {
+        "script": "i5700-protocol-transition.sh",
+        "exit_code": 0,
+        "tap": [
+          "ok 1 - create repo served by v2.0.0",
+          "ok 2 - git:// clone with . and protocol v1",
+          "ok 3 - git:// fetch with . and protocol v1",
+          "ok 4 - create repo served by v2.0.0",
+          "ok 5 - file:// clone with . and protocol v1",
+          "ok 6 - file:// fetch with . and protocol v1"
+        ]
+      }
+    ],
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0
+  }
+}

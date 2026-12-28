@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-28",
+  "scope": "Offline pack indexing only. Excludes GitHub transfer, reference handling and checkout.",
+  "machine": {
+    "arch": "arm64",
+    "cpus": 12,
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "hw.memsize": "34359738368",
+    "hw.perflevel0.physicalcpu": 8,
+    "hw.perflevel1.physicalcpu": 4,
+    "macOS": "27.0.1",
+    "machdep.cpu.brand_string": "Apple M2 Pro",
+    "release": "27.0.0",
+    "system": "Darwin"
+  },
+  "method": {
+    "input": "Use the same existing pack from each public GitHub baseline clone for every trial. OS file caching is allowed. Each process writes a fresh index.",
+    "stock": "/usr/bin/git index-pack --no-rev-index -o <new.idx> <input.pack>",
+    "native": "build/tachyon-io index <input.pack> <new.idx> using a frozen copy of the Apple Clang 21 C++23 -O3 release helper.",
+    "reproduce": "python3 tests/pack.py build/tachyon-io <input.pack> --trials 3 --git /usr/bin/git",
+    "trials": "Three paired trials per pack. Each pair ran sequentially. The order was Git first, native first, Git first. Separate GitHub clone benchmarks ran concurrently on the same Mac, so these results include normal load variation.",
+    "clock": "Python time.perf_counter around each subprocess, including startup and exit. Times are in seconds, rounded to nine decimal places.",
+    "verification": "tests/pack.py passed all 31 offline regression cases before each repository. After the clock stopped in each trial, the new native and stock indexes matched byte for byte in all 12 pairs.",
+    "speedup": "Median stock time divided by median native time. These figures apply only to creating the index.",
+    "integrity": "Incoming object IDs are computed with SHA1DC collision detection, using the library from Git b8df996a24bc06948c56486b388fbc1434fcb18b. CommonCrypto computes pack and index trailer checksums on this Mac.",
+    "binary_sha256": "b00948430f5b91c5c891198926f78290b548f3f800afab9775a4777b797b4475"
+  },
+  "results": [
+    {
+      "repo": "vscode",
+      "origin": "https://github.com/microsoft/vscode.git",
+      "head": "360f08fd407320cb295905e4e16ee7ca06da9b2f",
+      "shallow": true,
+      "pack": "pack-f6079950267e570daccb231755ae8d094f9b22e6.pack",
+      "bytes": 101398270,
+      "objects": 25975,
+      "seconds": {
+        "git": [
+          1.754081125,
+          1.665528834,
+          1.586280416
+        ],
+        "native": [
+          0.2239535,
+          0.227778,
+          0.198069208
+        ]
+      },
+      "median_seconds": {
+        "git": 1.665528834,
+        "native": 0.2239535
+      },
+      "index_speedup": 7.437,
+      "byte_identical": true
+    },
+    {
+      "repo": "git",
+      "origin": "https://github.com/git/git.git",
+      "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+      "shallow": false,
+      "pack": "pack-0e60ea12c96c2c6d9f82bce6ab51cc02e3e18d3d.pack",
+      "bytes": 332186050,
+      "objects": 427041,
+      "seconds": {
+        "git": [
+          8.570715042,
+          8.558407167,
+          8.525924042
+        ],
+        "native": [
+          2.800354375,
+          3.142350875,
+          2.76792475
+        ]
+      },
+      "median_seconds": {
+        "git": 8.558407167,
+        "native": 2.800354375
+      },
+      "index_speedup": 3.056,
+      "byte_identical": true
+    },
+    {
+      "repo": "linux",
+      "origin": "https://github.com/torvalds/linux.git",
+      "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+      "shallow": true,
+      "pack": "pack-a4dbd680b965a9346786d0b8a86b43130dfb6567.pack",
+      "bytes": 306505526,
+      "objects": 104167,
+      "seconds": {
+        "git": [
+          5.682990542,
+          6.110030458,
+          6.154338333
+        ],
+        "native": [
+          0.789934666,
+          0.800331833,
+          1.177877917
+        ]
+      },
+      "median_seconds": {
+        "git": 6.110030458,
+        "native": 0.800331833
+      },
+      "index_speedup": 7.634,
+      "byte_identical": true
+    },
+    {
+      "repo": "rust",
+      "origin": "https://github.com/rust-lang/rust.git",
+      "head": "543beefebe9b92570125380e9bdbdd8b0cf55ad1",
+      "shallow": true,
+      "pack": "pack-1c1ee1c116edd1cd84f283b3f7c3b6fb5f106294.pack",
+      "bytes": 52391891,
+      "objects": 68822,
+      "seconds": {
+        "git": [
+          1.465079041,
+          1.290558416,
+          1.497573291
+        ],
+        "native": [
+          0.175078334,
+          0.178018125,
+          0.277422791
+        ]
+      },
+      "median_seconds": {
+        "git": 1.465079041,
+        "native": 0.178018125
+      },
+      "index_speedup": 8.23,
+      "byte_identical": true
+    }
+  ]
+}

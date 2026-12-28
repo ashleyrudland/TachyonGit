@@ -1,0 +1,65 @@
+// Test-only replacement for the libcurl adapter. Exercise real protocol v2
+// packets without a listener, credentials, or GitHub access.
+#include "http.hpp"
+#include <algorithm>
+#include <array>
+#include <cstdio>
+#include <cstdlib>
+#include <memory>
+#include <stdexcept>
+#include <sys/wait.h>
+#include <unistd.h>
+
+namespace tachyon {
+void upload_pack(const std::string& endpoint, const std::string& body, const Receiver& receive) {
+    if (endpoint != "https://github.com/fixture/sample.git/git-upload-pack")
+        throw std::runtime_error("bad fixture URL");
+    if (auto pin = std::getenv("TEST_PIN_WANT")) {
+        if (!body.contains("command=fetch\n") || body.contains("include-tag\n") ||
+            (body.contains("deepen ") && (!body.contains("deepen 1\n") ||
+             !body.contains(std::string("want ") + pin + "\n") ||
+             body.find("want ") != body.rfind("want "))))
+            throw std::runtime_error("unexpected request for pinned clone");
+    }
+    if (auto ready = std::getenv("TEST_PAUSE")) {
+        if (auto f = fopen(ready, "wx")) fclose(f);
+        sleep(30);
+        throw std::runtime_error("expected interrupt");
+    }
+    if (std::getenv("TEST_BAD_PACKET")) {
+        receive("000aattr");
+        return;
+    }
+    if (std::getenv("TEST_FULL_ONLY") &&
+        (body.contains("filter ") || body.contains("deepen ")))
+        throw std::runtime_error("unexpected clone restriction");
+    if (std::getenv("TEST_FAIL_BASE") && body.contains("command=fetch") &&
+        !body.contains("have "))
+        throw std::runtime_error("failed first range");
+    auto source = std::getenv("TEST_ORIGIN");
+    auto close_file = [](FILE* f) { fclose(f); };
+    using File = std::unique_ptr<FILE, decltype(close_file)>;
+    File in(tmpfile(), close_file), out(tmpfile(), close_file);
+    if (!source || !in || !out || fwrite(body.data(), 1, body.size(), in.get()) != body.size())
+        throw std::runtime_error("fixture unavailable");
+    rewind(in.get());
+    auto pid = fork();
+    if (pid == 0) {
+        if (dup2(fileno(in.get()), 0) == -1 || dup2(fileno(out.get()), 1) == -1) _exit(127);
+        execl("/usr/bin/git", "git", "upload-pack", "--stateless-rpc", source, nullptr);
+        _exit(127);
+    }
+    int status;
+    if (pid < 0 || waitpid(pid, &status, 0) != pid || status != 0)
+        throw std::runtime_error("upload-pack fixture failed");
+    rewind(out.get());
+    // The first two packets split even the length prefix. The bulk of the
+    // pack crosses a different boundary on almost every read.
+    std::array<char, 373> chunk;
+    size_t size = 1;
+    while (auto n = fread(chunk.data(), 1, size, out.get())) {
+        receive({chunk.data(), n});
+        if (size < chunk.size()) size = std::min(size + 7, chunk.size());
+    }
+}
+}

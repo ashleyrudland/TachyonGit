@@ -1,0 +1,153 @@
+{
+  "git": "git version 2.54.0 (Apple Git-157)",
+  "upstream": "v2.54.0",
+  "suites": [
+    {
+      "suite": "t5600-clone-fail-cleanup.sh",
+      "passed": 14,
+      "skipped": 0,
+      "expected_failures": 0,
+      "failed": 0,
+      "returncode": 0
+    },
+    {
+      "suite": "t5601-clone.sh",
+      "passed": 108,
+      "skipped": 1,
+      "expected_failures": 0,
+      "failed": 0,
+      "returncode": 0
+    },
+    {
+      "suite": "t5602-clone-remote-exec.sh",
+      "passed": 3,
+      "skipped": 0,
+      "expected_failures": 0,
+      "failed": 0,
+      "returncode": 0
+    },
+    {
+      "suite": "t5603-clone-dirname.sh",
+      "passed": 47,
+      "skipped": 0,
+      "expected_failures": 0,
+      "failed": 0,
+      "returncode": 0
+    },
+    {
+      "suite": "t5604-clone-reference.sh",
+      "passed": 34,
+      "skipped": 0,
+      "expected_failures": 0,
+      "failed": 0,
+      "returncode": 0
+    },
+    {
+      "suite": "t5605-clone-local.sh",
+      "passed": 23,
+      "skipped": 0,
+      "expected_failures": 0,
+      "failed": 0,
+      "returncode": 0
+    },
+    {
+      "suite": "t5606-clone-options.sh",
+      "passed": 21,
+      "skipped": 0,
+      "expected_failures": 0,
+      "failed": 0,
+      "returncode": 0
+    },
+    {
+      "suite": "t5607-clone-bundle.sh",
+      "passed": 16,
+      "skipped": 0,
+      "expected_failures": 0,
+      "failed": 0,
+      "returncode": 0
+    },
+    {
+      "suite": "t5609-clone-branch.sh",
+      "passed": 7,
+      "skipped": 0,
+      "expected_failures": 0,
+      "failed": 0,
+      "returncode": 0
+    },
+    {
+      "suite": "t5610-clone-detached.sh",
+      "passed": 12,
+      "skipped": 0,
+      "expected_failures": 1,
+      "failed": 0,
+      "returncode": 0,
+      "known_breakages": [
+        "not ok 4 - cloned HEAD is detached # TODO known breakage"
+      ]
+    },
+    {
+      "suite": "t5611-clone-config.sh",
+      "passed": 12,
+      "skipped": 1,
+      "expected_failures": 0,
+      "failed": 0,
+      "returncode": 0
+    },
+    {
+      "suite": "t5612-clone-refspec.sh",
+      "passed": 13,
+      "skipped": 0,
+      "expected_failures": 0,
+      "failed": 0,
+      "returncode": 0
+    },
+    {
+      "suite": "t5614-clone-submodules-shallow.sh",
+      "passed": 9,
+      "skipped": 0,
+      "expected_failures": 0,
+      "failed": 0,
+      "returncode": 0
+    },
+    {
+      "suite": "t5616-partial-clone.sh",
+      "passed": 44,
+      "skipped": 0,
+      "expected_failures": 0,
+      "failed": 0,
+      "returncode": 0
+    },
+    {
+      "suite": "t5617-clone-submodules-remote.sh",
+      "passed": 9,
+      "skipped": 0,
+      "expected_failures": 0,
+      "failed": 0,
+      "returncode": 0
+    },
+    {
+      "suite": "t5619-clone-local-ambiguous-transport.sh",
+      "passed": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "failed": 0,
+      "returncode": 0,
+      "suite_skip": "SKIP skipping test, git built without http support"
+    },
+    {
+      "suite": "t5621-clone-revision.sh",
+      "passed": 12,
+      "skipped": 0,
+      "expected_failures": 0,
+      "failed": 0,
+      "returncode": 0
+    }
+  ],
+  "totals": {
+    "passed": 384,
+    "skipped": 2,
+    "expected_failures": 1,
+    "failed": 0,
+    "skipped_suites": 1
+  }
+}
