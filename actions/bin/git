@@ -1,0 +1,6 @@
+#!/bin/sh
+# Only the v7 checkout step sees this PATH. Keep the other Git calls cheap.
+if [ "${1-}" = -c ] && [ "${2-}" = protocol.version=2 ] && [ "${3-}" = fetch ]; then
+    exec /usr/bin/python3 -I "${0%/*}/../fetch.py" "$@"
+fi
+exec /usr/bin/git "$@"

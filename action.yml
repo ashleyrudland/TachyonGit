@@ -1,0 +1,146 @@
+name: TachyonGit Checkout
+description: Accelerate pinned GitHub fetches while keeping actions/checkout v7 behavior.
+branding:
+  icon: zap
+  color: purple
+inputs:
+  repository:
+    description: 'Repository in owner/name form.'
+    default: '${{ github.repository }}'
+  ref:
+    description: 'Branch, tag or commit SHA.'
+  token:
+    description: 'GitHub token used by the official checkout action.'
+    default: '${{ github.token }}'
+  ssh-key:
+    description: 'Private SSH key.'
+  ssh-known-hosts:
+    description: 'Additional SSH known hosts.'
+  ssh-strict:
+    description: 'Use strict SSH host verification.'
+    default: 'true'
+  ssh-user:
+    description: 'SSH username.'
+    default: 'git'
+  persist-credentials:
+    description: 'Make credentials available to later Git commands until post-job cleanup.'
+    default: 'true'
+  path:
+    description: 'Destination relative to the workspace.'
+  clean:
+    description: 'Clean an existing worktree before fetching.'
+    default: 'true'
+  filter:
+    description: 'Partial clone filter.'
+  sparse-checkout:
+    description: 'Sparse patterns, one per line.'
+  sparse-checkout-cone-mode:
+    description: 'Use cone mode for sparse checkout.'
+    default: 'true'
+  fetch-depth:
+    description: 'History depth. Use 0 for full history.'
+    default: '1'
+  fetch-tags:
+    description: 'Fetch tags even with a positive depth.'
+    default: 'false'
+  show-progress:
+    description: 'Show Git progress.'
+    default: 'true'
+  lfs:
+    description: 'Fetch Git LFS objects.'
+    default: 'false'
+  submodules:
+    description: 'Set to true or recursive to checkout submodules.'
+    default: 'false'
+  set-safe-directory:
+    description: 'Add the checkout to safe.directory.'
+    default: 'true'
+  github-server-url:
+    description: 'GitHub server URL override.'
+  allow-unsafe-pr-checkout:
+    description: 'Opt in to untrusted PR code from privileged events. See upstream checkout security guidance.'
+    default: 'false'
+outputs:
+  commit:
+    description: Checked-out commit SHA.
+    value: ${{ steps.accelerated.outputs.commit || steps.stock.outputs.commit }}
+  ref:
+    description: Ref reported by actions/checkout.
+    value: ${{ steps.accelerated.outputs.ref || steps.stock.outputs.ref }}
+  mode:
+    description: Whether the fetch used tgit or Git.
+    value: ${{ steps.accelerated.outputs.tgit_mode || 'fallback' }}
+runs:
+  using: composite
+  steps:
+    - name: Check for a fresh, pinned Linux checkout
+      id: prepare
+      if: >-
+        runner.os == 'Linux' && runner.arch == 'X64' && runner.environment == 'github-hosted' &&
+        github.server_url == 'https://github.com' && !inputs.github-server-url &&
+        github.event_name != 'pull_request_target' && github.event_name != 'workflow_run' &&
+        inputs.fetch-depth == '1' && inputs.fetch-tags == 'false' &&
+        !inputs.ssh-key && !inputs.filter && !inputs.sparse-checkout &&
+        inputs.lfs == 'false' && inputs.submodules == 'false'
+      shell: sh
+      env:
+        DEST: ${{ inputs.path }}
+        SHIM: ${{ github.action_path }}/actions/bin
+      run: |
+        if [ -x /usr/bin/python3 ] && [ -x "$SHIM/git" ] && [ "$(command -v git)" = /usr/bin/git ]; then
+          /usr/bin/python3 -I "$GITHUB_ACTION_PATH/actions/prepare.py" || echo "Using standard checkout"
+        fi
+    - name: Checkout
+      id: accelerated
+      if: steps.prepare.outputs.path != ''
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      env:
+        PATH: ${{ steps.prepare.outputs.path }}
+      with:
+        repository: ${{ inputs.repository }}
+        ref: ${{ inputs.ref }}
+        token: ${{ inputs.token }}
+        ssh-key: ${{ inputs.ssh-key }}
+        ssh-known-hosts: ${{ inputs.ssh-known-hosts }}
+        ssh-strict: ${{ inputs.ssh-strict }}
+        ssh-user: ${{ inputs.ssh-user }}
+        persist-credentials: ${{ inputs.persist-credentials }}
+        path: ${{ inputs.path }}
+        clean: ${{ inputs.clean }}
+        filter: ${{ inputs.filter }}
+        sparse-checkout: ${{ inputs.sparse-checkout }}
+        sparse-checkout-cone-mode: ${{ inputs.sparse-checkout-cone-mode }}
+        fetch-depth: ${{ inputs.fetch-depth }}
+        fetch-tags: ${{ inputs.fetch-tags }}
+        show-progress: ${{ inputs.show-progress }}
+        lfs: ${{ inputs.lfs }}
+        submodules: ${{ inputs.submodules }}
+        set-safe-directory: ${{ inputs.set-safe-directory }}
+        github-server-url: ${{ inputs.github-server-url }}
+        allow-unsafe-pr-checkout: ${{ inputs.allow-unsafe-pr-checkout }}
+    - name: Checkout
+      id: stock
+      if: steps.prepare.outputs.path == ''
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: ${{ inputs.repository }}
+        ref: ${{ inputs.ref }}
+        token: ${{ inputs.token }}
+        ssh-key: ${{ inputs.ssh-key }}
+        ssh-known-hosts: ${{ inputs.ssh-known-hosts }}
+        ssh-strict: ${{ inputs.ssh-strict }}
+        ssh-user: ${{ inputs.ssh-user }}
+        persist-credentials: ${{ inputs.persist-credentials }}
+        path: ${{ inputs.path }}
+        clean: ${{ inputs.clean }}
+        filter: ${{ inputs.filter }}
+        sparse-checkout: ${{ inputs.sparse-checkout }}
+        sparse-checkout-cone-mode: ${{ inputs.sparse-checkout-cone-mode }}
+        fetch-depth: ${{ inputs.fetch-depth }}
+        fetch-tags: ${{ inputs.fetch-tags }}
+        show-progress: ${{ inputs.show-progress }}
+        lfs: ${{ inputs.lfs }}
+        submodules: ${{ inputs.submodules }}
+        set-safe-directory: ${{ inputs.set-safe-directory }}
+        github-server-url: ${{ inputs.github-server-url }}
+        allow-unsafe-pr-checkout: ${{ inputs.allow-unsafe-pr-checkout }}

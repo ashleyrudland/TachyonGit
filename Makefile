@@ -53,6 +53,9 @@ test: all $(BUILD)/fixture/tachyon-io
 	python3 tests/graph.py $(BUILD)
 	python3 tests/checkout.py $(BUILD)
 	python3 tests/installer.py $(BUILD)
+	python3 -B tests/action.py
+	python3 -B tests/actions_trial.py
+	python3 -B tests/actions_report.py
 
 install: all
 	install -d "$(DESTDIR)$(PREFIX)/bin"

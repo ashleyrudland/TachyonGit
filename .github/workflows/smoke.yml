@@ -1,0 +1,46 @@
+name: Verify published checkout
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - id: current
+        uses: ashleyrudland/TachyonGit@main
+      - name: Check the default branch and credential settings
+        env:
+          MODE: ${{ steps.current.outputs.mode }}
+          COMMIT: ${{ steps.current.outputs.commit }}
+          REF: ${{ steps.current.outputs.ref }}
+        run: |
+          test "$MODE" = native
+          test "$COMMIT" = "$GITHUB_SHA"
+          test "$REF" = "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git symbolic-ref HEAD)" = "$GITHUB_REF"
+          test "$(git rev-parse --is-shallow-repository)" = true
+          test -z "$(git status --porcelain)"
+          git config --includes --name-only --get-regexp '^http\..*\.extraheader$' >/dev/null
+          git fsck --full --no-dangling
+      - id: full
+        uses: ashleyrudland/TachyonGit@main
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          path: complete
+      - name: Check full-history fallback
+        working-directory: complete
+        env:
+          MODE: ${{ steps.full.outputs.mode }}
+          COMMIT: ${{ steps.full.outputs.commit }}
+        run: |
+          test "$MODE" = fallback
+          test "$COMMIT" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          test "$(git rev-list --count HEAD)" -gt 1
+          test -z "$(git status --porcelain)"
+          if git config --includes --name-only --get-regexp '^http\..*\.extraheader$' >/dev/null; then exit 1; fi
+          git fsck --full --no-dangling

@@ -62,6 +62,12 @@ def verify(raw):
                     or status in ("ok", "passed"), "fsck failed")
             fsck += 1
     require(all(stock[k] == tgit[k] for k in ("tree", "index", "files")), "content mismatch")
+    if "refs" in stock or "refs" in tgit:
+        require(isinstance(stock.get("refs"), str) and re.fullmatch(HASH, stock["refs"]) and
+                stock["refs"] == tgit.get("refs"), "refs differ")
+    if "origin" in stock or "origin" in tgit:
+        require(stock.get("origin") == tgit.get("origin") == "https://github.com/" + raw["repo"],
+                "unexpected remote")
     require(tgit.get("mode") in ("native", "fallback"), "unknown client mode")
     speedup = stock["seconds"] / tgit["seconds"]
     require(valid_time(speedup), "invalid duration")
@@ -178,6 +184,9 @@ def markdown(data):
     if s:
         lines.extend([
             "## Measured checkout time", "",
+            "Each pair compares `actions/checkout` v7.0.1 with the local TachyonGit action on one fresh "
+            "hosted runner. Both request the same pinned commit at depth 1, in a fresh directory, with "
+            "credential persistence disabled. Full history transfer is outside this CI checkout benchmark.", "",
             "| Across verified pairs | Stock Git | TachyonGit |",
             "| --- | ---: | ---: |",
             f"| Sum of checkout times | {s['stock_seconds']:.3f} s | {s['tgit_seconds']:.3f} s |",
@@ -187,12 +196,16 @@ def markdown(data):
             f"**{s['geometric_mean_speedup']:.3f}× geometric mean**. "
             f"TachyonGit took {abs(s['seconds_saved']):.3f} s {'less' if s['seconds_saved'] >= 0 else 'more'} in total.", "",
             f"**{s['faster']} faster · {s['slower']} slower · {s['tied']} tied.** "
-            f"Native execution covered {s['native']} pairs. The other {s['fallback']} used the installed Git fallback "
-            f"and remain in the comparison. Stock ran first in {s['stock_first']} pairs.", "",
-            "Each valid pair has equal weight. The two clients produced clean shallow checkouts at the requested "
+            f"TachyonGit used its native fetch in {s['native']} pairs and the Git fallback in {s['fallback']}. "
+            f"Both modes count. Stock ran first in {s['stock_first']} pairs.", "",
+            "The median and geometric mean give each pair equal weight. Longer checkouts contribute more "
+            "to the ratio of sums. Both actions produced clean shallow checkouts at the requested "
             "commit, with identical tree IDs, index digests and file counts. "
             f"Successful integrity checks were recorded for {s['fsck_checks']} of {2*n} checkouts. "
-            "Timing sums exclude all other workflow steps and do not represent pipeline wall time. "
+            "Each timer spans adjacent steps around the checkout action, including runtime setup, any "
+            "TachyonGit binary download and runner step transitions. Offline verification, directory removal "
+            "and post-job hooks are excluded. "
+            "Timing sums do not represent pipeline wall time. "
             "Network conditions and run order can affect these observations.", "",
             "## Results by repository", "",
             "Times are medians. The ratio column uses the median of paired stock / TachyonGit times. "

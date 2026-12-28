@@ -1,0 +1,108 @@
+name: Benchmark checkout actions
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Projects to compare
+        type: choice
+        options: [smoke, all]
+        default: smoke
+      samples:
+        description: Paired trials per project
+        type: choice
+        options: ['1', '2', '3']
+        default: '1'
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.targets.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Resolve each public HEAD once for all samples
+        id: targets
+        env:
+          SUITE: ${{ inputs.suite }}
+          SAMPLES: ${{ inputs.samples }}
+        run: python3 benchmarks/actions_trial.py plan "$SUITE" "$SAMPLES" >> "$GITHUB_OUTPUT"
+
+  compare:
+    name: ${{ matrix.repo }} · sample ${{ matrix.sample }} · ${{ matrix.first }} first
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      TRIAL_REPO: ${{ matrix.repo }}
+      TRIAL_SHA: ${{ matrix.sha }}
+      TRIAL_SAMPLE: ${{ matrix.sample }}
+      TRIAL_FIRST: ${{ matrix.first }}
+    steps:
+      - name: Check out the benchmark and local action
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Bracket each uses step directly. Runner step transitions and the action's
+      # own setup count. Offline verification, cleanup and post-job hooks do not.
+      - if: matrix.first == 'stock'
+        id: before_stock
+        run: python3 benchmarks/actions_trial.py start stock
+      - if: matrix.first == 'stock'
+        id: stock
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: &checkout
+          repository: ${{ matrix.repo }}
+          ref: ${{ matrix.sha }}
+          path: trial
+          persist-credentials: false
+          fetch-depth: 1
+          show-progress: false
+      - if: "!cancelled() && steps.before_stock.outcome == 'success'"
+        env:
+          TRIAL_OUTCOME: ${{ steps.stock.outcome }}
+          TRIAL_COMMIT: ${{ steps.stock.outputs.commit }}
+        run: python3 benchmarks/actions_trial.py finish stock
+
+      - id: before_tgit
+        run: python3 benchmarks/actions_trial.py start tgit
+      - id: tgit
+        uses: ./
+        with: *checkout
+      - if: "!cancelled() && steps.before_tgit.outcome == 'success'"
+        env:
+          TRIAL_OUTCOME: ${{ steps.tgit.outcome }}
+          TRIAL_COMMIT: ${{ steps.tgit.outputs.commit }}
+          TRIAL_MODE: ${{ steps.tgit.outputs.mode }}
+        run: python3 benchmarks/actions_trial.py finish tgit
+
+      - if: matrix.first == 'tgit'
+        id: before_last
+        run: python3 benchmarks/actions_trial.py start stock
+      - if: matrix.first == 'tgit'
+        id: last
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: *checkout
+      - if: "!cancelled() && steps.before_last.outcome == 'success'"
+        env:
+          TRIAL_OUTCOME: ${{ steps.last.outcome }}
+          TRIAL_COMMIT: ${{ steps.last.outputs.commit }}
+        run: python3 benchmarks/actions_trial.py finish stock
+
+      - if: "!cancelled()"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pair-${{ matrix.key }}-${{ matrix.sample }}
+          path: ${{ runner.temp }}/pair-${{ matrix.key }}-${{ matrix.sample }}.json
+          if-no-files-found: error
+          retention-days: 5
