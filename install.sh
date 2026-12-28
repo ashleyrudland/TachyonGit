@@ -98,6 +98,11 @@ main() {
                 die "modified file $release/$name"
             fi
         done
+        # Restore only the owner's execute permission, after all content checks.
+        for name in tachyon tachyon-io; do
+            [ -x "$release/$name" ] || chmod u+x "$release/$name"
+            [ -x "$release/$name" ] || die "cannot execute $release/$name"
+        done
     else
         mv "$stage" "$release"
         stage=

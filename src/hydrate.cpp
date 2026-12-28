@@ -67,6 +67,16 @@ bool still_owner(int fd) {
            held.st_ino == name.st_ino && held.st_dev == name.st_dev && held.st_nlink == 1;
 }
 
+// A commit can return while Git's detached maintenance is still repacking.
+// Repack rewrites .git/shallow even for an unchanged boundary, invalidating
+// fetch's stat check. Let active maintenance finish before Git reads it.
+// Never remove a Git lock or block forever on one left by a crashed worker.
+void wait_for_maintenance() {
+    struct stat st{};
+    for (int i = 0; i < 100 && !lstat(".git/objects/maintenance.lock", &st); ++i)
+        usleep(20000);
+}
+
 // This experiment fetches a complete verified graph concurrently from the
 // original GitHub URL. The staging repository exists only for this invocation.
 // Publish its immutable packs first, then let Git import refs atomically from
@@ -134,6 +144,7 @@ bool import_history(const char* git, int fd, const char* client) {
     // This is the last destructive transition. Keep the shallow boundary
     // intact unless the live object database can traverse every ancestor
     // with that boundary ignored, including any commits made during fetch.
+    wait_for_maintenance();
     Descriptor barrier{open(".git/shallow.lock", O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0600)};
     if (barrier.value < 0) return false;
     struct Unlock { ~Unlock() { unlink(".git/shallow.lock"); } } release;
@@ -153,6 +164,7 @@ bool import_history(const char* git, int fd, const char* client) {
 }
 
 int finish(const char* git, int fd, const char* client = nullptr) {
+    wait_for_maintenance();
     struct stat st{};
     if (lstat(".git/shallow", &st)) {
         // A manual unshallow by a different Git client is also sufficient.

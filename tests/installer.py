@@ -74,11 +74,24 @@ cp "$ASSETS/${3##*/}" "$2"
     shim = bin_dir / "git"
     assert tgit.is_symlink() and not os.path.lexists(shim)
     client = tgit.resolve(strict=True)
-    assert (client.parent / "tachyon-io").is_file()
+    helper = client.parent / "tachyon-io"
+    assert helper.is_file()
     assert (client.parent / "SHA1DC-LICENSE.txt").read_bytes() == (ROOT / "third_party/sha1dc/LICENSE.txt").read_bytes()
     assert run([tgit, "--version"], env) == run([GIT, "--version"], env)
     install(env, "--git")
+    # A backup restore may preserve contents but lose both executable bits.
+    # Defer repairs until every file in the release has been verified.
+    client.chmod(0o644)
+    helper.chmod(0o644)
+    notes = client.parent / "START.txt"
+    original = notes.read_bytes()
+    notes.write_bytes(b"modified")
+    install(env, "--git", success=False)
+    assert not os.access(client, os.X_OK) and not os.access(helper, os.X_OK)
+    notes.write_bytes(original)
     install(env, "--git")
+    assert os.access(client, os.X_OK) and os.access(helper, os.X_OK)
+    assert run([helper, "read", GIT, "--version"], env) == run([GIT, "--version"], env)
     assert shim.is_symlink() and shim.samefile(tgit) and tgit.resolve() == client
     path_env = dict(env, PATH=f"{bin_dir}:{env['PATH']}")
     repo = root / "repo"

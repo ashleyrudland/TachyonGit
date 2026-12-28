@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline worktree-first transactions. Run against the local upload-pack fixture build."""
 from contextlib import contextmanager
+import fcntl
 import os
 from pathlib import Path
 import subprocess
@@ -144,6 +145,47 @@ def wait_for_fetch(repo):
     assert calls(repo) == 1, (repo, calls(repo))
 
 
+def maintenance(base, stock):
+    # Git can detach a repack after a local commit. Its final shallow-file
+    # rewrite replaces the inode even when no boundary changed. Hold the
+    # same maintenance lock and make that race deterministic.
+    repo = start(base, "maintenance")
+    db = repo / ".git"
+    lock = db / "objects/maintenance.lock"
+    lock.touch(exist_ok=False)
+    reader = subprocess.Popen([CLIENT, "log", "-1", "--format=%H"], cwd=repo,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    try:
+        try:
+            with (db / "tachyon-history").open() as marker:
+                deadline = time.monotonic() + 5
+                while time.monotonic() < deadline and reader.poll() is None:
+                    try:
+                        fcntl.flock(marker, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                    except BlockingIOError:
+                        break
+                    fcntl.flock(marker, fcntl.LOCK_UN)
+                    time.sleep(0.01)
+                else:
+                    raise AssertionError("hydration worker did not acquire its marker")
+            time.sleep(0.15)
+            assert reader.poll() is None and calls(repo) == 0
+            shallow = db / "shallow"
+            replacement = db / "shallow.lock"
+            replacement.write_bytes(shallow.read_bytes())
+            replacement.replace(shallow)
+        finally:
+            lock.unlink()
+        out, err = reader.communicate(timeout=15)
+        assert reader.returncode == 0 and out == git(stock, "rev-parse", "HEAD"), err
+        assert calls(repo) == 1
+        completed(repo, stock)
+    finally:
+        if reader.poll() is None:
+            reader.kill()
+            reader.wait()
+
+
 def concurrent(base, stock, background):
     readers = []
     try:
@@ -275,6 +317,7 @@ def main():
         local_checkout(base, stock)
         changed_config(base, stock)
         edits(base, stock)
+        maintenance(base, stock)
         concurrent(base, stock, background=False)
         concurrent(base, stock, background=True)
         parallel(base, stock)
