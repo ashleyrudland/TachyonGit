@@ -145,6 +145,7 @@ def stats(pairs):
     return dict(pairs=len(pairs), stock_seconds=math.fsum(a), tgit_seconds=math.fsum(b),
                 seconds_saved=math.fsum(a) - math.fsum(b),
                 stock_median=median(a), tgit_median=median(b), median_speedup=median(ratios),
+                ratio_of_medians=median(a) / median(b),
                 geometric_mean_speedup=math.exp(math.fsum(map(math.log, ratios)) / len(pairs)),
                 aggregate_speedup=math.fsum(a) / math.fsum(b),
                 faster=sum(x > 1 for x in ratios), slower=sum(x < 1 for x in ratios),
@@ -208,7 +209,7 @@ def markdown(data):
             "Timing sums do not represent pipeline wall time. "
             "Network conditions and run order can affect these observations.", "",
             "## Results by repository", "",
-            "Times are medians. The ratio column uses the median of paired stock / TachyonGit times. "
+            "Times are medians. The ratio column divides the stock median by the TachyonGit median. "
             "Values below 1 indicate a slowdown.", "",
             "| Repository | Pairs | Stock | TachyonGit | Ratio | Native / fallback | Slower pairs |",
             "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -219,7 +220,7 @@ def markdown(data):
                 lines.append(f"| {name} | 0 | — | — | — | — | — |")
             else:
                 lines.append(f"| {name} | {r['pairs']} | {r['stock_median']:.3f} s | {r['tgit_median']:.3f} s "
-                             f"| {r['median_speedup']:.3f}× | {r['native']} / {r['fallback']} | {r['slower']} |")
+                             f"| {r['ratio_of_medians']:.3f}× | {r['native']} / {r['fallback']} | {r['slower']} |")
         slower = [r for r in data["measurements"] if r["speedup"] < 1]
         if slower:
             lines.extend(["", "### Slower trials", ""])
@@ -266,7 +267,7 @@ def markdown(data):
         if m:
             change = "lower" if m > 0 else "higher"
             lines.append(f"Modeled TachyonGit charges are **${abs(model['usd_saved']):.3f} {change}** "
-                         f"({abs(m)} minutes), or **${abs(model['usd_saved_per_1000_jobs']):.2f} {change} "
+                         f"({abs(m)} {'minute' if abs(m) == 1 else 'minutes'}), or **${abs(model['usd_saved_per_1000_jobs']):.2f} {change} "
                          "per 1,000 jobs** with the same mix of observations.")
         else:
             lines.append("Both alternatives use the same number of rounded minutes. Modeled savings are $0.")

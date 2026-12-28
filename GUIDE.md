@@ -4,6 +4,50 @@ TachyonGit is an experimental C++23 client for public GitHub repositories. Its d
 
 **[20-project comparison](benchmarks/LARGE.md)** · [Git compatibility results](benchmarks/COMPATIBILITY.md) · [Interactive charts](benchmarks/large.html) · [Weekly project activity](benchmarks/POPULARITY.md) · [Full-clone and background timings](benchmarks/FULL.md) · [Earlier shallow, sparse and indexing experiments](benchmarks/RESULTS.md)
 
+## Install a release
+
+The [installer](install.sh) supports macOS 14+ and Linux on arm64 and x86-64. It needs Git, curl, tar and either `sha256sum` or `shasum`. The Linux packages target Ubuntu 24.04 with glibc, libstdc++, libcurl, zlib and OpenSSL 3. On older distributions or CPUs, build from source. The Mac package is ad-hoc signed and has no Apple notarization.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ashleyrudland/TachyonGit/v0.1.0/install.sh -o install-tgit.sh
+less install-tgit.sh
+sh install-tgit.sh --git
+export PATH="$HOME/.local/bin:$PATH"
+command -v git
+tgit --version
+```
+
+The script verifies the archive against its release checksum, tests the binaries and installs into a versioned directory under `~/.local/lib/tachyongit`. It leaves shell profiles and system Git alone. Omit `--git` to install just the `tgit` command. Use `--prefix /absolute/path` to choose another prefix. The default backing executable is `/usr/bin/git`. To use another installation, export `TACHYON_GIT` with its absolute path before changing PATH.
+
+To bypass the client, use `TACHYON_DISABLE=1 git ...` or invoke your backing Git directly. To remove the optional shim, check that `readlink "$HOME/.local/bin/git"` prints `tgit`, then unlink that symlink. Remove the `tgit` symlink and its versioned directory when no background download is running.
+
+## GitHub Actions
+
+```yaml
+permissions:
+  contents: read
+steps:
+  - uses: ashleyrudland/TachyonGit@v0.1.0
+    id: checkout
+    with:
+      persist-credentials: false
+  - run: echo "Fetch mode was ${{ steps.checkout.outputs.mode }}"
+```
+
+The composite action forwards the [checkout v7.0.1](https://github.com/actions/checkout/tree/v7.0.1) inputs, including `token`, `ref`, `path` and `fetch-depth`. The official action handles access checks, credentials, the working tree and post-job cleanup. The usual `commit` and `ref` outputs are preserved. The additional `mode` output is `native` or `fallback`.
+
+The native path needs a fresh GitHub-hosted Linux x64 destination, HTTPS on github.com and a known depth-one commit. A normal push supplies the commit automatically. For another public repository, specify its full 40-character SHA as `ref`. Only the nested checkout step sees the fetch adapter. It verifies the Linux runtime against a pinned SHA-256 digest and requests public objects anonymously. If the repository requires authentication, the official Git fetch handles it. A fallback after a failed transfer can add time.
+
+Full history (`fetch-depth: 0`), named branches without a known commit, SSH, tags, LFS, filters, sparse checkout, submodules and other runner platforms use the official fetch. The action never postpones history beyond the requested depth. Performance on CI differs from a full desktop clone because the default checkout already limits history.
+
+To reproduce the [hosted comparison](benchmarks/ACTIONS.md), run the [benchmark workflow](.github/workflows/benchmark.yml) with suite `all` and two samples. It reverses the order for the second sample. Download the artifacts from that run and summarize them locally.
+
+```sh
+gh run download "$RUN_ID" -D "pairs-$RUN_ID"
+PYTHONPATH=benchmarks python3 -B -c 'from large import REPOS; print("\n".join(REPOS))' > expected.txt
+python3 -B benchmarks/actions_report.py "pairs-$RUN_ID" --samples 2 --expected-repos expected.txt
+```
+
 ## Build on Apple silicon
 
 Install the Xcode command line tools, Make and Python 3. The build uses the macOS SDK for libcurl, zlib and CommonCrypto. With FTLC already in your path, skip the first command.
@@ -23,7 +67,7 @@ FTLC compiles the C++23 command line, process control, clone transaction, refere
 After bootstrap on Apple silicon, run `tools/package-macos.sh`. It builds and verifies both arm64 and x86-64 slices, packages the executables, the `git` symlink and the SHA1DC license, and writes a SHA-256 checksum. The archive targets macOS 14 or newer. It is ad-hoc signed and has no Apple notarization. Only the Apple silicon slice was run here.
 
 ```sh
-shasum -a 256 -c build/TachyonGit-macOS-universal.tar.gz.sha256
+(cd build && shasum -a 256 -c TachyonGit-macOS-universal.tar.gz.sha256)
 tar -xzf build/TachyonGit-macOS-universal.tar.gz -C build
 build/TachyonGit/git --version
 ```
@@ -86,7 +130,7 @@ To try the normal `git` spelling for one shell command, put the build directory 
 PATH="$PWD/build:$PATH" git --version
 ```
 
-`make install PREFIX="$HOME/.local"` installs `tachyon` and `tachyon-io`. It leaves the system Git executable alone. The build-directory `git` symlink is opt-in. The version printed by `--version` is the backing Git's version.
+`make install PREFIX="$HOME/.local"` installs `tgit`, `tachyon` and `tachyon-io`. It leaves the system Git executable alone. The version printed by `--version` is the backing Git's version.
 
 ## Compatibility
 
@@ -136,7 +180,7 @@ The idea of fetching data on open comes from [VFS for Git](https://github.com/mi
 
 On Linux install a C++23 compiler, Make, Git, Python 3, curl, zlib, OpenSSL and libcurl development packages. Run the same build steps. For an architecture without an FTLC build or an emulator missing required CPU instructions, `make BUILD=build-portable FTLC=c++` builds both C++ programs with the host compiler.
 
-The offline suite ran on macOS ARM64, Ubuntu ARM64 with FTLC and Ubuntu x86-64 under Docker emulation with GCC. The Intel macOS binaries were cross-compiled with Clang. No Intel Mac runtime or non-Mac GitHub timings were available. See [the Linux test image](tests/linux/Dockerfile).
+The offline suite ran on Apple silicon and GitHub-hosted Ubuntu arm64 and x86-64 with FTLC. Linux builds use the system C++ compiler for the I/O helper. The Intel Mac binaries were cross-compiled with Clang and checked for valid signatures, but have not been run on Intel hardware. See [the Linux test image](tests/linux/Dockerfile) and [hosted build workflow](.github/workflows/build.yml).
 
 ## Verify and benchmark
 

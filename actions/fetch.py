@@ -12,9 +12,9 @@ import sys
 import tempfile
 
 GIT = "/usr/bin/git"
-RELEASE = "https://github.com/ashleyrudland/TachyonGit/releases/download/v0.1.0-rc.1"
+RELEASE = "https://github.com/ashleyrudland/TachyonGit/releases/download/v0.1.0"
 ASSET = "TachyonGit-Linux-x86_64.tar.gz"
-DIGEST = "c7775c4e870aa35c50cd74f6438b3af1291eb379320b2880076666e57ead3ad7"
+DIGEST = "c618ca64016f78f2165dc76e939c3c3a0752b21cc9ffd27bac1d7b8114f64870"
 PREFIX = ["-c", "protocol.version=2", "fetch", "--no-tags", "--prune", "--no-recurse-submodules"]
 TRANSPORT_ENV = {
     "GIT_ALLOW_PROTOCOL", "GIT_PROTOCOL_FROM_USER", "GIT_PROXY_COMMAND",
@@ -86,8 +86,10 @@ def fetch(args):
                "GIT_CEILING_DIRECTORIES": work, "GIT_TERMINAL_PROMPT": "0"}
         client = get_client(tmp, env)
         stage = tmp / "snapshot"
+        # A failed attempt is recoverable. Let the authenticated Git fetch
+        # report the final error, without a spurious runner annotation.
         subprocess.run([client, "clone", "-q", "--depth=1", "--no-tags", "--no-checkout",
-                        url + ".git", stage], cwd=tmp, check=True,
+                        url + ".git", stage], cwd=tmp, check=True, stderr=subprocess.PIPE,
                        env=dict(env, TACHYON_ACTION_SHA=sha, TACHYON_LANES="8"))
         source = stage / ".git"
         if (source / "HEAD").read_text().strip() != sha or (source / "shallow").read_text() != sha + "\n":

@@ -57,6 +57,7 @@ class ActionsReport(unittest.TestCase):
         self.assertEqual((obs["native"], obs["fallback"], obs["stock_first"]), (2, 1, 2))
         self.assertEqual(obs["seconds_saved"], 57)
         self.assertEqual(obs["median_speedup"], 1)
+        self.assertEqual(obs["ratio_of_medians"], 59 / 11)
         self.assertAlmostEqual(obs["geometric_mean_speedup"], math.pow(59*60/61, 1/3))
         self.assertAlmostEqual(obs["aggregate_speedup"], 130/73)
         self.assertEqual(data["private_scenario"]["minutes_saved"], -1)
