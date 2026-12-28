@@ -29,7 +29,11 @@ case "$1" in
       while test -f "$root/hold"; do sleep 0.02; done
       exec /usr/bin/git "$@" ;;
     esac
-    case " $* " in *" --unshallow "*) ;; *) exit 95 ;; esac
+    case " $* " in
+      *" --unshallow "*) test -f .git/shallow || exit 95 ;;
+      *" --no-update-shallow "*) test "${TEST_REFS_ONLY:-}" = 1 && test ! -e .git/shallow || exit 95 ;;
+      *) exit 95 ;;
+    esac
     case " $* " in *" origin "*) ;; *) exit 94 ;; esac
     while test -f "$root/hold"; do sleep 0.02; done
     if test -f "$root/fail"; then exit 93; fi
@@ -232,6 +236,7 @@ def retry(base, stock, background=False):
         result = run(repo, CLIENT, "log", "-1", code=128)
         assert not result.stdout and calls(repo) == (2 if background else 1)
         pending(repo, stock)
+        assert (repo / ".git/tachyon-history").read_text() == URL + "\n"
     finally:
         failure.unlink(missing_ok=True)
     if background:
@@ -240,6 +245,40 @@ def retry(base, stock, background=False):
         run(base, CLIENT, "-C", repo, "checkout", "-q", "feature/default")
     completed(repo, stock)
     assert calls(repo) == (3 if background else 2)
+
+
+def ref_transaction_retry(base, stock):
+    # A tag created locally can reject the atomic ref update *after* Git
+    # has removed .git/shallow. A retry must neither clobber it nor claim
+    # success until the missing branch and tags have been imported.
+    repo = start(base, "ref conflict")
+    git(repo, "tag", "side-release", "HEAD")
+    run(repo, CLIENT, "log", "-1", code=128)
+    assert not (repo / ".git/shallow").exists()
+    assert (repo / ".git/tachyon-history").exists() and calls(repo) == 1
+    retry_env = {"TEST_REFS_ONLY": "1"}
+    git(repo, "remote", "set-url", "origin", "https://github.com/fixture/changed.git")
+    run(repo, CLIENT, "log", "-1", env=retry_env, code=128)
+    assert calls(repo) == 1
+    git(repo, "remote", "set-url", "origin", URL)
+    run(repo, CLIENT, "log", "-1", env=retry_env, code=128)
+    assert calls(repo) == 2 and (repo / ".git/tachyon-history").exists()
+    assert git(repo, "rev-parse", "side-release") == git(repo, "rev-parse", "HEAD")
+    assert not git(repo, "for-each-ref", "refs/remotes/origin/other")
+    git(repo, "tag", "-d", "side-release")
+    run(base, CLIENT, "-C", repo, "log", "-1", env=retry_env)
+    assert calls(repo) == 3
+    completed(repo, stock)
+
+
+def manual_unshallow(base, stock):
+    repo = start(base, "manual unshallow")
+    git(repo, "-c", "protocol.allow=never", "-c", "protocol.file.allow=always",
+        "-c", f"url.{os.environ['TEST_URI']}.insteadOf={URL}", "fetch", "--unshallow", "--tags", "origin")
+    assert (repo / ".git/tachyon-history").exists() and not (repo / ".git/shallow").exists()
+    run(repo, CLIENT, "log", "-1")
+    assert calls(repo) == 0
+    completed(repo, stock)
 
 
 def parallel(base, stock):
@@ -323,7 +362,9 @@ def main():
         parallel(base, stock)
         retry(base, stock)
         retry(base, stock, background=True)
-    print("Offline worktree-first clones, local edits, shared fetch, background completion and retry passed.")
+        ref_transaction_retry(base, stock)
+        manual_unshallow(base, stock)
+    print("Offline history, local edits, shared fetch, manual unshallow and atomic ref retries passed.")
 
 
 if __name__ == "__main__":

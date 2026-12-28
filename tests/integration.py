@@ -246,6 +246,10 @@ def compatibility(base, source):
     for args in [("rebase", "--onto", "a b", "a^", "x"),
                  ("-C", "a b", "status", "--porcelain=v2", "-z"),
                  ("clone", "--bare", URL, "destination"), ("clone", "--depth=7", URL),
+                 ("clone", "https://gitlab.com/example/project.git", "local project"),
+                 ("clone", "https://bitbucket.org/example/project.git"),
+                 ("clone", "git@github.com:example/project.git"),
+                 ("clone", "https://git.example.invalid/group/project.git"),
                  ("cat-file", "--batch-check"), ("commit", "-m", "$(false) ; echo bad", ""),
                  ("push", "--atomic", "origin", "main")]:
         res = subprocess.run([CLIENT, *args], input=b"stdin", capture_output=True, cwd=base,

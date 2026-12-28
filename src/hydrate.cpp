@@ -3,7 +3,6 @@
 #include <cerrno>
 #include <cstdio>
 #include <cstdlib>
-#include <cstring>
 #include <string>
 #include <string_view>
 #include <filesystem>
@@ -31,14 +30,32 @@ bool success(pid_t child) {
     return rc == child && WIFEXITED(status) && !WEXITSTATUS(status);
 }
 
-// Read from the local config only. Never interpret marker data as a command
-// or a remote URL. If the user changes origin, leave that choice to them.
-bool same_origin(const char* git, int fd) {
-    std::array<char, 2048> saved{}, current{};
+// The original URL line is immutable. A trailing '+' means that Git was
+// asked to update refs and we have not observed a successful transaction.
+struct History {
+    std::string url_line;
+    bool fetching = false;
+};
+
+bool read_history(int fd, History& state) {
+    std::array<char, 2049> saved{};
     auto n = pread(fd, saved.data(), saved.size(), 0);
     if (n <= 0 || size_t(n) == saved.size()) return false;
     std::string_view url(saved.data(), n);
-    if (!url.starts_with("https://github.com/") || url.find('\n') != url.size()-1) return false;
+    state.fetching = url.ends_with("\n+");
+    if (state.fetching) url.remove_suffix(1);
+    if (!url.starts_with("https://github.com/") || url.find('\n') != url.size()-1 ||
+        url.size() >= 2048) return false;
+    state.url_line = url;
+    return true;
+}
+
+// Read from the local config only. Never interpret marker data as a command
+// or a remote URL. If the user changes origin, leave that choice to them.
+bool same_origin(const char* git, int fd) {
+    History saved;
+    if (!read_history(fd, saved)) return false;
+    std::array<char, 2048> current{};
     int p[2];
     if (pipe(p)) return false;
     auto child = fork();
@@ -58,7 +75,7 @@ bool same_origin(const char* git, int fd) {
         used += size_t(count);
     }
     close(p[0]);
-    return success(child) && used == url.size() && !std::memcmp(saved.data(), current.data(), used);
+    return success(child) && std::string_view(current.data(), used) == saved.url_line;
 }
 
 bool still_owner(int fd) {
@@ -165,17 +182,19 @@ bool import_history(const char* git, int fd, const char* client) {
 
 int finish(const char* git, int fd, const char* client = nullptr) {
     wait_for_maintenance();
+    History state;
+    if (!read_history(fd, state)) return 1;
     struct stat st{};
-    if (lstat(".git/shallow", &st)) {
-        // A manual unshallow by a different Git client is also sufficient.
-        return errno == ENOENT && still_owner(fd) && !unlink(marker) ? 0 : 1;
-    }
-    if (!S_ISREG(st.st_mode)) return 1;
+    const bool shallow = !lstat(".git/shallow", &st);
+    if (shallow ? !S_ISREG(st.st_mode) : errno != ENOENT) return 1;
+    // A manual unshallow is enough unless our own ref transaction failed.
+    if (!shallow && !state.fetching)
+        return still_owner(fd) && !unlink(marker) ? 0 : 1;
     if (!same_origin(git, fd)) {
         std::fprintf(stderr, "TachyonGit could not confirm the original remote. Complete history manually.\n");
         return 1;
     }
-    if (client) {
+    if (client && shallow) {
         try {
             if (import_history(git, fd, client)) return unlink(marker) == 0 ? 0 : 1;
         } catch (...) {}
@@ -183,16 +202,27 @@ int finish(const char* git, int fd, const char* client = nullptr) {
         if (!still_owner(fd) || !same_origin(git, fd)) return 1;
     }
     {
+        // Git can remove .git/shallow before an atomic ref update fails.
+        // Record the attempt under the existing flock before launching Git,
+        // so a retry can finish the refs without recreating a boundary.
+        if (!still_owner(fd) || (!state.fetching && pwrite(fd, "+", 1, state.url_line.size()) != 1))
+            return 1;
         auto pid = fork();
         if (pid == 0) {
             // Keep the original clone's destinations even if the user edits
             // remote.origin.fetch or enables pruning while the job is pending.
-            execl(git, git, "fetch", "--quiet", "--atomic", "--unshallow", "--tags",
+            execl(git, git, "fetch", "--quiet", "--atomic",
+                  shallow ? "--unshallow" : "--no-update-shallow", "--tags",
                   "--no-prune", "--refmap=", "--no-write-fetch-head", "--no-recurse-submodules",
                   "--no-auto-maintenance", "origin", "+refs/heads/*:refs/remotes/origin/*", nullptr);
             _exit(127);
         }
-        if (!success(pid)) return 1;
+        if (!success(pid)) {
+            // If the boundary is intact, a later manual unshallow still counts.
+            if (!lstat(".git/shallow", &st) && still_owner(fd))
+                (void)ftruncate(fd, state.url_line.size());
+            return 1;
+        }
     }
     if (!lstat(".git/shallow", &st) || errno != ENOENT || !still_owner(fd)) return 1;
     return unlink(marker) == 0 ? 0 : 1;
@@ -204,7 +234,7 @@ int hydrate(const char* git, const char* worktree, bool background, const char* 
     // The worker may outlive the original directory name. Bind every Git
     // invocation to this checkout so Git never walks into a parent repo.
     if (setenv("GIT_DIR", ".git", 1) || setenv("GIT_WORK_TREE", ".", 1)) return 1;
-    Descriptor lock{open(marker, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK)};
+    Descriptor lock{open(marker, O_RDWR | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK)};
     if (lock.value < 0) return errno == ENOENT ? 0 : 1;
     struct stat st{};
     if (fstat(lock.value, &st) || !S_ISREG(st.st_mode) || st.st_uid != geteuid()) return 1;
