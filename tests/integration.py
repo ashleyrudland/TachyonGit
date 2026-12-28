@@ -162,6 +162,18 @@ def check_pinned(base, source):
             assert (dest / "file with spaces").read_bytes() == b"changed revision 13\n"
             assert (b"native checkout" in result.stderr) == (name != "read-tree")
 
+    recovery = base / "interrupted pack"
+    env = dict(TACHYON_ACTION_SHA=pin, TEST_PIN_WANT=pin, TACHYON_LANES="4", TEST_INTERRUPT_PACK="once")
+    result = run(base, CLIENT, "clone", "-q", *opts, URL, recovery, env=env)
+    assert result.stderr.count(b"retrying interrupted pack") == 1
+    assert git(recovery, "rev-parse", "HEAD").decode().strip() == pin
+    git(recovery, "fsck", "--full")
+    failed = base / "repeated interruption"
+    env.update(TEST_INTERRUPT_PACK="always", TACHYON_LANES="2")
+    result = run(base, CLIENT, "clone", "-q", *opts, URL, failed, env=env, code=1)
+    assert b"retrying interrupted pack" in result.stderr and not failed.exists()
+    assert not list(base.glob(".tachyon-*"))
+
     blob = git(source, "rev-parse", "HEAD:README").decode().strip()
     tag = git(source, "rev-parse", "v1.13.0").decode().strip()
     tip = git(source, "rev-parse", "HEAD").decode().strip()

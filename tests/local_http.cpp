@@ -3,6 +3,7 @@
 #include "http.hpp"
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <cstdio>
 #include <cstdlib>
 #include <memory>
@@ -58,12 +59,18 @@ void upload_pack(const std::string& endpoint, const std::string& request, const 
     if (pid < 0 || waitpid(pid, &status, 0) != pid || status != 0)
         throw std::runtime_error("upload-pack fixture failed");
     rewind(out.get());
+    static std::atomic<bool> interrupted = false;
+    auto interrupt = std::getenv("TEST_INTERRUPT_PACK");
+    bool drop = interrupt && !body.contains("deepen ") &&
+                (std::string_view(interrupt) == "always" || !interrupted.exchange(true));
     // The first two packets split even the length prefix. The bulk of the
     // pack crosses a different boundary on almost every read.
     std::array<char, 373> chunk;
     size_t size = 1;
     while (auto n = fread(chunk.data(), 1, size, out.get())) {
         receive({chunk.data(), n});
+        if (drop && ftell(out.get()) >= 64)
+            throw InterruptedTransfer("simulated connection loss");
         if (size < chunk.size()) size = std::min(size + 7, chunk.size());
     }
 }

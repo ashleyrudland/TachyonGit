@@ -4,6 +4,7 @@
 #include "checkout.hpp"
 #include "fast_index.hpp"
 #include "history.hpp"
+#include "http.hpp"
 #include "hydrate.hpp"
 #include "transport.hpp"
 #include <algorithm>
@@ -222,7 +223,16 @@ void acquire(const string& git, const string& cwd, bool parallel, Download downl
         ~Temp() { close(fd); unlink(name.c_str()); }
     } tmp{fd, pattern};
     require(fcntl(fd, F_SETFD, FD_CLOEXEC) == 0, "cannot protect pack descriptor");
-    download(fd);
+    try {
+        download(fd);
+    } catch (const InterruptedTransfer&) {
+        // Only the incomplete temp file is touched. Recreate the packet
+        // parser and replay this pinned request once, before any indexing.
+        if (!std::getenv("TACHYON_ACTION_SHA") || ftruncate(fd, 0) || lseek(fd, 0, SEEK_SET) < 0)
+            throw;
+        trace("retrying interrupted pack");
+        download(fd);
+    }
     auto length = lseek(fd, 0, SEEK_END);
     char sum[20];
     require(length >= 32 && pread(fd, sum, 20, length - 20) == 20, "missing pack checksum");

@@ -119,7 +119,9 @@ void upload_pack(const std::string& target, const std::string& body, const Recei
     check(curl_easy_setopt(h, CURLOPT_NOSIGNAL, 1L));
     check(curl_easy_setopt(h, CURLOPT_CONNECTTIMEOUT, 15L));
     check(curl_easy_setopt(h, CURLOPT_LOW_SPEED_LIMIT, 1L));
-    check(curl_easy_setopt(h, CURLOPT_LOW_SPEED_TIME, 120L));
+    // A hosted checkout can retry one stalled pack without starting over.
+    const long stall_seconds = std::getenv("TACHYON_ACTION_SHA") ? 30L : 120L;
+    check(curl_easy_setopt(h, CURLOPT_LOW_SPEED_TIME, stall_seconds));
     check(curl_easy_setopt(h, CURLOPT_BUFFERSIZE, 256L * 1024));
     check(curl_easy_setopt(h, CURLOPT_FAILONERROR, 1L));
     check(curl_easy_setopt(h, CURLOPT_WRITEFUNCTION, &Delivery::write));
@@ -128,6 +130,8 @@ void upload_pack(const std::string& target, const std::string& body, const Recei
     const auto status = curl_easy_perform(h);
     if (reply.trace) trace.report(h, status, body.size());
     if (reply.error) std::rethrow_exception(reply.error);
+    if (status == CURLE_OPERATION_TIMEDOUT || status == CURLE_PARTIAL_FILE || status == CURLE_RECV_ERROR)
+        throw InterruptedTransfer(curl_easy_strerror(status));
     check(status);
     long code = 0;
     char* type = nullptr;
