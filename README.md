@@ -66,7 +66,7 @@ A dash means no measurement. † Stopped before completion. ‡ Ruby finished, b
 
 Keeps the inputs and outputs of `actions/checkout@v7`. On fresh GitHub-hosted Linux x64 runners, `tgit` can fetch a pinned public commit at depth one. Other configurations use the official checkout action.
 
-The benchmark candidate won **29 of 40** paired checkouts across 20 repos. The median speedup was **1.54×**. Total time fell from **725.7s to 675.2s**, including a slow Linux fallback. Public runner charges were **$0**.
+**1.64× median speedup** across 40 paired checkouts on 20 repos. `tgit` won 29 pairs and cut total checkout time by **23.2%**. Chromium went from **140.2s to 67.2s**. LLVM was slower.
 
 <details>
 <summary><strong>Compare all 20 repos on GitHub Actions</strong></summary>

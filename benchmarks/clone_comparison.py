@@ -11,7 +11,7 @@ TICK, TICK_WIDTH = 30, 84
 SERIES = (
     ("stock_seconds", "Git full clone", "#9cacc7", "#d2dceb"),
     ("worker_ready", "tgit ready to edit", "#27dfbe", "#51f0ce"),
-    ("worker_total", "tgit full clone", "#9363ff", "#b89aff"),
+    ("worker_total", "tgit finish", "#9363ff", "#b89aff"),
 )
 
 

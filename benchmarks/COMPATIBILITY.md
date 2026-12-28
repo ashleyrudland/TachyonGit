@@ -49,6 +49,10 @@ All six affected scripts were repeated with one job per binary. The three GUI an
 
 The 48 whole-script skips in the main run include 37 Perforce scripts, three Windows-only scripts, two permission-sensitive scripts, three filesystem or monitor scripts, and one each for JGit, Rust-enabled Git and a different Subversion version. The two permission-sensitive scripts and three filesystem or monitor scripts were run separately where their prerequisites were available. The JSON records the complete skip list. The test matrix does not cover every build option, platform, external service or optional dependency.
 
+### Release verification on macOS
+
+We reran all 22 clone scripts in the t5600–t5621 group against the [published v0.1.0 installer](https://github.com/ashleyrudland/TachyonGit/releases/tag/v0.1.0) and Apple Git 2.54.0. Both had 434 passes, two individual skips, one known breakage and no unexpected failures. The HTTP-only script skipped on both. The two 2 GiB clone cases passed. This repeat covers the clone group. The full Linux shell and unit results above are from the earlier development build.
+
 ## What was actually tested?
 
 The Linux test image used Ubuntu 24.04.5 ARM64, libcurl 8.5.0-2ubuntu10.18 and the same upstream Git 2.54.0 build for the control and backing executable. Each binary had its own container with loopback networking only. Six scripts per container ran concurrently. HTTP, git-daemon, svnserve, long tests and the optional 2 GiB clone were enabled. The original image exposed a second Git version when Apache cleared the environment. We aligned both paths to 2.54.0 in the containers and restarted the entire comparison. The host Git installation was untouched.

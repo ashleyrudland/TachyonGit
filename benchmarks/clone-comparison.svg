@@ -14,7 +14,7 @@
 <rect x="171" y="87" width="17" height="10" rx="2" fill="#27dfbe"/>
 <text x="195" y="97" fill="#f6f8fc" font-size="14" font-weight="600">tgit ready to edit</text>
 <rect x="342" y="87" width="17" height="10" rx="2" fill="#9363ff"/>
-<text x="366" y="97" fill="#f6f8fc" font-size="14" font-weight="600">tgit full clone</text>
+<text x="366" y="97" fill="#f6f8fc" font-size="14" font-weight="600">tgit finish</text>
 <text x="795" y="97" fill="#d5ceef" font-size="14" font-weight="500" text-anchor="end">Speedup = Git full clone ÷ tgit time</text>
 <text x="26" y="139" fill="#aebad2" font-size="13" font-weight="600">Repository</text>
 <path d="M178 152L178 712" stroke="#505a70" fill="none"/>
@@ -39,7 +39,7 @@
 <text class="value" x="682.608" y="173.8" fill="#d2dceb" font-size="14" font-weight="500">177.36s</text>
 <rect x="178" y="182" width="53.887" height="10" rx="2" fill="#27dfbe"><title>denoland/deno · tgit ready to edit · 19.25s 9.22×</title></rect>
 <text class="value" x="239.887" y="191.8" fill="#51f0ce" font-size="14" font-weight="500">19.25s<tspan dx="9" fill="#51f0ce" font-weight="700">9.22×</tspan></text>
-<rect x="178" y="200" width="508.495" height="10" rx="2" fill="#9363ff"><title>denoland/deno · tgit full clone · 181.61s 0.98×</title></rect>
+<rect x="178" y="200" width="508.495" height="10" rx="2" fill="#9363ff"><title>denoland/deno · tgit finish · 181.61s 0.98×</title></rect>
 <text class="value" x="694.495" y="209.8" fill="#b89aff" font-size="14" font-weight="500">181.61s<tspan dx="9" fill="#b89aff" font-weight="700">0.98×</tspan></text>
 </g>
 <path d="M25 222L795 222" stroke="#293046" fill="none"/>
@@ -50,7 +50,7 @@
 <text class="value" x="663.173" y="243.8" fill="#d2dceb" font-size="14" font-weight="500">170.42s</text>
 <rect x="178" y="252" width="18.763" height="10" rx="2" fill="#27dfbe"><title>redis/redis · tgit ready to edit · 6.70s 25.43×</title></rect>
 <text class="value" x="204.763" y="261.8" fill="#51f0ce" font-size="14" font-weight="500">6.70s<tspan dx="9" fill="#51f0ce" font-weight="700">25.43×</tspan></text>
-<rect x="178" y="270" width="204.582" height="10" rx="2" fill="#9363ff"><title>redis/redis · tgit full clone · 73.06s 2.33×</title></rect>
+<rect x="178" y="270" width="204.582" height="10" rx="2" fill="#9363ff"><title>redis/redis · tgit finish · 73.06s 2.33×</title></rect>
 <text class="value" x="390.582" y="279.8" fill="#b89aff" font-size="14" font-weight="500">73.06s<tspan dx="9" fill="#b89aff" font-weight="700">2.33×</tspan></text>
 </g>
 <path d="M25 292L795 292" stroke="#293046" fill="none"/>
@@ -61,7 +61,7 @@
 <text class="value" x="536.052" y="313.8" fill="#d2dceb" font-size="14" font-weight="500">125.02s</text>
 <rect x="178" y="322" width="30.870" height="10" rx="2" fill="#27dfbe"><title>golang/go · tgit ready to edit · 11.03s 11.34×</title></rect>
 <text class="value" x="216.870" y="331.8" fill="#51f0ce" font-size="14" font-weight="500">11.03s<tspan dx="9" fill="#51f0ce" font-weight="700">11.34×</tspan></text>
-<rect x="178" y="340" width="243.534" height="10" rx="2" fill="#9363ff"><title>golang/go · tgit full clone · 86.98s 1.44×</title></rect>
+<rect x="178" y="340" width="243.534" height="10" rx="2" fill="#9363ff"><title>golang/go · tgit finish · 86.98s 1.44×</title></rect>
 <text class="value" x="429.534" y="349.8" fill="#b89aff" font-size="14" font-weight="500">86.98s<tspan dx="9" fill="#b89aff" font-weight="700">1.44×</tspan></text>
 </g>
 <path d="M25 362L795 362" stroke="#293046" fill="none"/>
@@ -72,7 +72,7 @@
 <text class="value" x="426.221" y="383.8" fill="#d2dceb" font-size="14" font-weight="500">85.79s</text>
 <rect x="178" y="392" width="9.810" height="10" rx="2" fill="#27dfbe"><title>git/git · tgit ready to edit · 3.50s 24.49×</title></rect>
 <text class="value" x="195.810" y="401.8" fill="#51f0ce" font-size="14" font-weight="500">3.50s<tspan dx="9" fill="#51f0ce" font-weight="700">24.49×</tspan></text>
-<rect x="178" y="410" width="128.712" height="10" rx="2" fill="#9363ff"><title>git/git · tgit full clone · 45.97s 1.87×</title></rect>
+<rect x="178" y="410" width="128.712" height="10" rx="2" fill="#9363ff"><title>git/git · tgit finish · 45.97s 1.87×</title></rect>
 <text class="value" x="314.712" y="419.8" fill="#b89aff" font-size="14" font-weight="500">45.97s<tspan dx="9" fill="#b89aff" font-weight="700">1.87×</tspan></text>
 </g>
 <path d="M25 432L795 432" stroke="#293046" fill="none"/>
@@ -83,7 +83,7 @@
 <text class="value" x="411.987" y="453.8" fill="#d2dceb" font-size="14" font-weight="500">80.71s</text>
 <rect x="178" y="462" width="10.204" height="10" rx="2" fill="#27dfbe"><title>Homebrew/brew · tgit ready to edit · 3.64s 22.15×</title></rect>
 <text class="value" x="196.204" y="471.8" fill="#51f0ce" font-size="14" font-weight="500">3.64s<tspan dx="9" fill="#51f0ce" font-weight="700">22.15×</tspan></text>
-<rect x="178" y="480" width="114.794" height="10" rx="2" fill="#9363ff"><title>Homebrew/brew · tgit full clone · 41.00s 1.97×</title></rect>
+<rect x="178" y="480" width="114.794" height="10" rx="2" fill="#9363ff"><title>Homebrew/brew · tgit finish · 41.00s 1.97×</title></rect>
 <text class="value" x="300.794" y="489.8" fill="#b89aff" font-size="14" font-weight="500">41.00s<tspan dx="9" fill="#b89aff" font-weight="700">1.97×</tspan></text>
 </g>
 <path d="M25 502L795 502" stroke="#293046" fill="none"/>
@@ -94,7 +94,7 @@
 <text class="value" x="314.081" y="523.8" fill="#d2dceb" font-size="14" font-weight="500">45.74s</text>
 <rect x="178" y="532" width="5.202" height="10" rx="2" fill="#27dfbe"><title>nginx/nginx · tgit ready to edit · 1.86s 24.62×</title></rect>
 <text class="value" x="191.202" y="541.8" fill="#51f0ce" font-size="14" font-weight="500">1.86s<tspan dx="9" fill="#51f0ce" font-weight="700">24.62×</tspan></text>
-<rect x="178" y="550" width="48.952" height="10" rx="2" fill="#9363ff"><title>nginx/nginx · tgit full clone · 17.48s 2.62×</title></rect>
+<rect x="178" y="550" width="48.952" height="10" rx="2" fill="#9363ff"><title>nginx/nginx · tgit finish · 17.48s 2.62×</title></rect>
 <text class="value" x="234.952" y="559.8" fill="#b89aff" font-size="14" font-weight="500">17.48s<tspan dx="9" fill="#b89aff" font-weight="700">2.62×</tspan></text>
 </g>
 <path d="M25 572L795 572" stroke="#293046" fill="none"/>
@@ -105,7 +105,7 @@
 <text class="value" x="272.423" y="593.8" fill="#d2dceb" font-size="14" font-weight="500">30.87s</text>
 <rect x="178" y="602" width="7.737" height="10" rx="2" fill="#27dfbe"><title>curl/curl · tgit ready to edit · 2.76s 11.17×</title></rect>
 <text class="value" x="193.737" y="611.8" fill="#51f0ce" font-size="14" font-weight="500">2.76s<tspan dx="9" fill="#51f0ce" font-weight="700">11.17×</tspan></text>
-<rect x="178" y="620" width="74.131" height="10" rx="2" fill="#9363ff"><title>curl/curl · tgit full clone · 26.48s 1.17×</title></rect>
+<rect x="178" y="620" width="74.131" height="10" rx="2" fill="#9363ff"><title>curl/curl · tgit finish · 26.48s 1.17×</title></rect>
 <text class="value" x="260.131" y="629.8" fill="#b89aff" font-size="14" font-weight="500">26.48s<tspan dx="9" fill="#b89aff" font-weight="700">1.17×</tspan></text>
 </g>
 <path d="M25 642L795 642" stroke="#293046" fill="none"/>
@@ -116,7 +116,7 @@
 <text class="value" x="213.615" y="663.8" fill="#d2dceb" font-size="14" font-weight="500">9.86s</text>
 <rect x="178" y="672" width="13.179" height="10" rx="2" fill="#27dfbe"><title>vuejs/core · tgit ready to edit · 4.71s 2.10×</title></rect>
 <text class="value" x="199.179" y="681.8" fill="#51f0ce" font-size="14" font-weight="500">4.71s<tspan dx="9" fill="#51f0ce" font-weight="700">2.10×</tspan></text>
-<rect x="178" y="690" width="70.120" height="10" rx="2" fill="#9363ff"><title>vuejs/core · tgit full clone · 25.04s 0.39×</title></rect>
+<rect x="178" y="690" width="70.120" height="10" rx="2" fill="#9363ff"><title>vuejs/core · tgit finish · 25.04s 0.39×</title></rect>
 <text class="value" x="256.120" y="699.8" fill="#b89aff" font-size="14" font-weight="500">25.04s<tspan dx="9" fill="#b89aff" font-weight="700">0.39×</tspan></text>
 </g>
 <path d="M25 712L795 712" stroke="#293046" fill="none"/>

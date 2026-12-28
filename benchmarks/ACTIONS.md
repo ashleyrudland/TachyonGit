@@ -1,6 +1,6 @@
 # GitHub Actions checkout comparison
 
-[Complete run](https://github.com/ashleyrudland/TachyonGit/actions/runs/52405466637) · [Sanitized trial data](actions-results.json) · [Reproduce](../GUIDE.md#github-actions)
+[Tagged v0.1.0 run](https://github.com/ashleyrudland/TachyonGit/actions/runs/52407121262) · [Sanitized trial data](actions-results.json) · [Reproduce](../GUIDE.md#github-actions)
 
 **40 of 40 pairs verified** across 20 of 20 projects on `ubuntu-24.04` x64.
 
@@ -10,22 +10,24 @@ Each pair compares `actions/checkout` v7.0.1 with the local TachyonGit action on
 
 | Across verified pairs | Stock Git | TachyonGit |
 | --- | ---: | ---: |
-| Sum of checkout times | 725.735 s | 675.183 s |
-| Median checkout | 6.418 s | 3.986 s |
+| Sum of checkout times | 758.312 s | 582.751 s |
+| Median checkout | 6.752 s | 3.717 s |
 
-Stock time divided by TachyonGit time was **1.075×** across the sums. The paired ratios had a **1.540× median** and **1.251× geometric mean**. TachyonGit took 50.552 s less in total.
+TachyonGit saved **175.56 seconds** of checkout time across these trials, a **23.2% reduction** (1.30× overall). The median of the 40 paired speedups was **1.64×** and their geometric mean was **1.43×**.
 
-**29 faster · 11 slower · 0 tied.** TachyonGit used its native fetch in 39 pairs and the Git fallback in 1. Both modes count. Stock ran first in 20 pairs.
+**29 faster · 11 slower · 0 tied.** All 40 TachyonGit checkouts used the native fetch. Stock ran first in 20 pairs.
+
+Chromium saved the most time, averaging **73.0 seconds** per checkout. LLVM had the largest swing. TachyonGit finished in 30.21s in [one trial](https://github.com/ashleyrudland/TachyonGit/actions/runs/52407121262/job/162109879693) and 226.99s in [the other](https://github.com/ashleyrudland/TachyonGit/actions/runs/52407121262/job/162109884702). Both passed verification and both count. Two observations per project are too few to predict the next run.
 
 The median and geometric mean give each pair equal weight. Longer checkouts contribute more to the ratio of sums. Both actions produced clean shallow checkouts at the requested commit, with identical tree IDs, index digests and file counts. Successful integrity checks were recorded for 80 of 80 checkouts. Each timer spans adjacent steps around the checkout action, including runtime setup, any TachyonGit binary download and runner step transitions. Offline verification, directory removal and post-job hooks are excluded. Timing sums do not represent pipeline wall time. Network conditions and run order can affect these observations.
 
-### What happened on Linux?
+### How the release differs from the candidate
 
-The [second Linux pair](https://github.com/ashleyrudland/TachyonGit/actions/runs/52405466637/job/162104266500) took 178.18s with TachyonGit and 36.30s with checkout v7. The native attempt failed after about 135s. The Git fallback finished successfully. The full delay counts toward every summary above. The log does not establish why that request failed.
+The [candidate comparison](https://github.com/ashleyrudland/TachyonGit/blob/v0.1.0/benchmarks/ACTIONS.md) verified 40 pairs. Its checkout times totaled 725.74s for checkout v7 and 675.18s for TachyonGit. One Linux download failed after about 135s, then fell back to Git. The full 178.18s counted in that run.
 
-These trials used the [benchmark candidate](https://github.com/ashleyrudland/TachyonGit/releases/tag/v0.1.0-rc.1). The release subsequently reduced the low-speed timeout for pinned requests from 120s to 30s and added a single retry for interrupted packs. No timings were substituted. The CLI’s ordinary clone timeout is unchanged.
+For v0.1.0, we reduced the low-speed timeout on pinned requests from 120s to 30s and added one retry for a timeout, partial file or receive error. The figures on this page come from a fresh run of all 40 pairs at the release tag. Server load, runner placement and upstream commits can change between runs. The difference between runs cannot be attributed to the retry alone.
 
-An [earlier run](https://github.com/ashleyrudland/TachyonGit/actions/runs/52404996828) verified 38 pairs across 19 projects, totaling 615.44s for checkout v7 and 329.12s for TachyonGit. The original planner could not distinguish LLVM’s HEAD from another ref ending in HEAD. After fixing the planner we repeated the entire suite. The two runs are reported separately.
+The benchmark uses the local action from the tag so that both sides share the same workspace setup. It includes the runtime package download. The runner's download of action source code during job preparation is outside the measured steps. A [separate test](https://github.com/ashleyrudland/TachyonGit/actions/runs/52407117738) uses the public action by tag and checks both the default checkout and full-history fallback.
 
 ## Results by repository
 
@@ -33,40 +35,40 @@ Times are medians. The ratio column divides the stock median by the TachyonGit m
 
 | Repository | Pairs | Stock | TachyonGit | Ratio | Native / fallback | Slower pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [`Homebrew/brew`](https://github.com/Homebrew/brew) | 2 | 1.948 s | 2.102 s | 0.927× | 2 / 0 | 2 |
-| [`chromium/chromium`](https://github.com/chromium/chromium) | 2 | 138.802 s | 74.157 s | 1.872× | 2 / 0 | 0 |
-| [`curl/curl`](https://github.com/curl/curl) | 2 | 2.780 s | 1.971 s | 1.410× | 2 / 0 | 0 |
-| [`denoland/deno`](https://github.com/denoland/deno) | 2 | 2.242 s | 2.341 s | 0.958× | 2 / 0 | 2 |
-| [`git/git`](https://github.com/git/git) | 2 | 3.965 s | 2.475 s | 1.602× | 2 / 0 | 0 |
-| [`golang/go`](https://github.com/golang/go) | 2 | 6.013 s | 37.750 s | 0.159× | 2 / 0 | 1 |
-| [`kubernetes/kubernetes`](https://github.com/kubernetes/kubernetes) | 2 | 12.080 s | 5.415 s | 2.231× | 2 / 0 | 0 |
-| [`llvm/llvm-project`](https://github.com/llvm/llvm-project) | 2 | 70.452 s | 30.836 s | 2.285× | 2 / 0 | 0 |
-| [`microsoft/TypeScript`](https://github.com/microsoft/TypeScript) | 2 | 6.735 s | 6.412 s | 1.050× | 2 / 0 | 0 |
-| [`microsoft/vscode`](https://github.com/microsoft/vscode) | 2 | 14.342 s | 38.540 s | 0.372× | 2 / 0 | 1 |
-| [`nginx/nginx`](https://github.com/nginx/nginx) | 2 | 1.223 s | 1.473 s | 0.830× | 2 / 0 | 2 |
-| [`nodejs/node`](https://github.com/nodejs/node) | 2 | 19.006 s | 8.397 s | 2.264× | 2 / 0 | 0 |
-| [`oven-sh/bun`](https://github.com/oven-sh/bun) | 2 | 19.152 s | 8.990 s | 2.130× | 2 / 0 | 0 |
-| [`python/cpython`](https://github.com/python/cpython) | 2 | 7.745 s | 3.346 s | 2.315× | 2 / 0 | 0 |
-| [`react/react`](https://github.com/react/react) | 2 | 2.679 s | 2.012 s | 1.331× | 2 / 0 | 0 |
-| [`redis/redis`](https://github.com/redis/redis) | 2 | 1.746 s | 1.413 s | 1.236× | 2 / 0 | 0 |
-| [`ruby/ruby`](https://github.com/ruby/ruby) | 2 | 4.255 s | 2.533 s | 1.680× | 2 / 0 | 0 |
-| [`rust-lang/rust`](https://github.com/rust-lang/rust) | 2 | 12.152 s | 6.330 s | 1.920× | 2 / 0 | 0 |
-| [`torvalds/linux`](https://github.com/torvalds/linux) | 2 | 34.309 s | 99.296 s | 0.346× | 1 / 1 | 1 |
-| [`vuejs/core`](https://github.com/vuejs/core) | 2 | 1.241 s | 1.803 s | 0.688× | 2 / 0 | 2 |
+| [`Homebrew/brew`](https://github.com/Homebrew/brew) | 2 | 1.976 s | 2.082 s | 0.949× | 2 / 0 | 1 |
+| [`chromium/chromium`](https://github.com/chromium/chromium) | 2 | 140.215 s | 67.224 s | 2.086× | 2 / 0 | 0 |
+| [`curl/curl`](https://github.com/curl/curl) | 2 | 1.888 s | 2.159 s | 0.875× | 2 / 0 | 2 |
+| [`denoland/deno`](https://github.com/denoland/deno) | 2 | 3.048 s | 3.099 s | 0.984× | 2 / 0 | 1 |
+| [`git/git`](https://github.com/git/git) | 2 | 4.669 s | 2.325 s | 2.009× | 2 / 0 | 0 |
+| [`golang/go`](https://github.com/golang/go) | 2 | 8.057 s | 4.365 s | 1.846× | 2 / 0 | 0 |
+| [`kubernetes/kubernetes`](https://github.com/kubernetes/kubernetes) | 2 | 11.774 s | 4.937 s | 2.385× | 2 / 0 | 0 |
+| [`llvm/llvm-project`](https://github.com/llvm/llvm-project) | 2 | 69.035 s | 128.600 s | 0.537× | 2 / 0 | 1 |
+| [`microsoft/TypeScript`](https://github.com/microsoft/TypeScript) | 2 | 6.890 s | 6.716 s | 1.026× | 2 / 0 | 0 |
+| [`microsoft/vscode`](https://github.com/microsoft/vscode) | 2 | 14.011 s | 5.403 s | 2.593× | 2 / 0 | 0 |
+| [`nginx/nginx`](https://github.com/nginx/nginx) | 2 | 1.068 s | 1.487 s | 0.718× | 2 / 0 | 2 |
+| [`nodejs/node`](https://github.com/nodejs/node) | 2 | 19.783 s | 9.080 s | 2.179× | 2 / 0 | 0 |
+| [`oven-sh/bun`](https://github.com/oven-sh/bun) | 2 | 28.320 s | 11.972 s | 2.366× | 2 / 0 | 0 |
+| [`python/cpython`](https://github.com/python/cpython) | 2 | 6.940 s | 3.189 s | 2.176× | 2 / 0 | 0 |
+| [`react/react`](https://github.com/react/react) | 2 | 2.803 s | 2.085 s | 1.344× | 2 / 0 | 0 |
+| [`redis/redis`](https://github.com/redis/redis) | 2 | 1.819 s | 1.915 s | 0.950× | 2 / 0 | 2 |
+| [`ruby/ruby`](https://github.com/ruby/ruby) | 2 | 5.066 s | 2.743 s | 1.847× | 2 / 0 | 0 |
+| [`rust-lang/rust`](https://github.com/rust-lang/rust) | 2 | 11.482 s | 6.474 s | 1.774× | 2 / 0 | 0 |
+| [`torvalds/linux`](https://github.com/torvalds/linux) | 2 | 39.036 s | 23.700 s | 1.647× | 2 / 0 | 0 |
+| [`vuejs/core`](https://github.com/vuejs/core) | 2 | 1.276 s | 1.821 s | 0.701× | 2 / 0 | 2 |
 
 ### Slower trials
 
-- `Homebrew/brew` sample 1 (native) took 0.277 s longer (0.882×).
-- `Homebrew/brew` sample 2 (native) took 0.031 s longer (0.983×).
-- `denoland/deno` sample 1 (native) took 0.061 s longer (0.973×).
-- `denoland/deno` sample 2 (native) took 0.137 s longer (0.943×).
-- `golang/go` sample 2 (native) took 65.421 s longer (0.079×).
-- `microsoft/vscode` sample 2 (native) took 56.535 s longer (0.203×).
-- `nginx/nginx` sample 1 (native) took 0.324 s longer (0.805×).
-- `nginx/nginx` sample 2 (native) took 0.176 s longer (0.863×).
-- `torvalds/linux` sample 2 (fallback) took 141.878 s longer (0.204×).
-- `vuejs/core` sample 1 (native) took 0.663 s longer (0.645×).
-- `vuejs/core` sample 2 (native) took 0.463 s longer (0.734×).
+- `Homebrew/brew` sample 1 (native) took 0.267 s longer (0.889×).
+- `curl/curl` sample 1 (native) took 0.324 s longer (0.871×).
+- `curl/curl` sample 2 (native) took 0.216 s longer (0.880×).
+- `denoland/deno` sample 2 (native) took 0.133 s longer (0.958×).
+- `llvm/llvm-project` sample 2 (native) took 157.344 s longer (0.307×).
+- `nginx/nginx` sample 1 (native) took 0.617 s longer (0.632×).
+- `nginx/nginx` sample 2 (native) took 0.221 s longer (0.830×).
+- `redis/redis` sample 1 (native) took 0.029 s longer (0.985×).
+- `redis/redis` sample 2 (native) took 0.163 s longer (0.916×).
+- `vuejs/core` sample 1 (native) took 0.551 s longer (0.681×).
+- `vuejs/core` sample 2 (native) took 0.539 s longer (0.719×).
 
 ## Runner cost
 
@@ -80,11 +82,11 @@ Each column models 40 alternative jobs. Incremental minutes subtract the two min
 
 | Modeled amount | Stock Git | TachyonGit |
 | --- | ---: | ---: |
-| Total job time | 5525.735 s | 5475.183 s |
-| Whole job minutes | 126 | 126 |
-| Minutes added by checkout | 46 | 46 |
-| Total job cost | $0.756 | $0.756 |
-| Cost added by checkout | $0.276 | $0.276 |
-| Checkout cost per 1,000 jobs at this mix | $6.90 | $6.90 |
+| Total job time | 5558.312 s | 5382.751 s |
+| Whole job minutes | 126 | 125 |
+| Minutes added by checkout | 46 | 45 |
+| Total job cost | $0.756 | $0.750 |
+| Cost added by checkout | $0.276 | $0.270 |
+| Checkout cost per 1,000 jobs at this mix | $6.90 | $6.75 |
 
-Both alternatives use the same number of rounded minutes. Modeled savings are $0.
+Modeled TachyonGit charges are **$0.006 lower** (1 minute), or **$0.15 lower per 1,000 jobs** with the same mix of observations.
