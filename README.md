@@ -1,24 +1,32 @@
-# TachyonGit
+<h1 align="center">⚡ TachyonGit</h1>
 
-*A tachyon is a hypothetical particle that travels faster than light.*
+<p align="center"><em>A tachyon is a hypothetical particle that travels faster than light.</em></p>
 
-**Start editing while Git history downloads.** In a v0.2.0 test on an Apple M2 Pro, Git cloned [its own repository](https://github.com/git/git) in **112.70s**. With background history, `tgit` made the files editable in **5.06s** (**22.26× sooner**) and finished in **50.20s**.
+<h3 align="center">Start editing 22.5× sooner than with <code>git clone</code>.</h3>
 
-[`tgit` v0.3.0](https://github.com/ashleyrudland/TachyonGit/releases/tag/v0.3.0) writes files as Git packets arrive for eligible depth-one clones. It’s built in C++23 with [FTLC](https://github.com/rysana-os/ftlc) on Apple silicon and Linux, and Apple Clang on Intel Mac. It accelerates public GitHub HTTPS clones. Your installed Git handles private repos, SSH, GitLab, Bitbucket and most other commands.
+<p align="center">
+  Median speedup across <a href="benchmarks/LARGE.md">eight public repositories on an Apple M2 Pro</a>,<br>
+  with history fetched in the background or on demand.
+</p>
 
-## Install
+With the setup below, `git clone` downloads the current files in parallel. You can edit, build and commit while history downloads in the background. On [Git’s own repository](#cloning-on-a-mac), that meant **5.06s to start editing** with TachyonGit versus **112.70s** with Git.
+
+## Quick start
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/ashleyrudland/TachyonGit/v0.3.0/install.sh | sh -s -- --git
 export PATH="$HOME/.local/bin:$PATH"
-git clone --depth=1 https://github.com/git/git.git
+export TACHYON_WORKTREE_FIRST=parallel
+git clone https://github.com/git/git.git
 ```
 
-On [macOS and Linux](GUIDE.md#install-a-release), `--git` adds a `git` link alongside `tgit` without replacing system Git. Use `| sh` for `tgit` alone. Save the PATH line in your shell profile to keep it.
+Save both `export` lines in your shell profile to make this your default. Omit the second to wait for full history. While history downloads, other tools see a shallow repo and [commands like `git log` wait](GUIDE.md#start-working-before-history-finishes).
 
-Plain `git clone` still waits for full history. To start editing while history downloads, use `TACHYON_WORKTREE_FIRST=parallel git clone <url>`. You can edit and commit right away. `tgit log` waits for the download. Other tools see a shallow repo until it finishes.
+The [installer](GUIDE.md#install-a-release) adds `tgit` and a `git` link, leaving system Git in place. TachyonGit accelerates public GitHub HTTPS clones. Your installed Git handles private repos, SSH, other hosts and most commands. The C++23 client uses [FTLC](https://github.com/rysana-os/ftlc) on Apple silicon and Linux, and Apple Clang on Intel Macs.
 
 ## GitHub Actions
+
+**Node.js checked out in 7.96s, down from 20.81s.** Across [six v0.3.0 trials](https://github.com/ashleyrudland/TachyonGit/releases/tag/v0.3.0), checkout took **34% less time overall** than `actions/checkout@v7`. Git and nginx were slower on average.
 
 ```yaml
 - uses: ashleyrudland/TachyonGit@v0.3.0
