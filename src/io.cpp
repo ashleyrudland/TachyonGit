@@ -342,7 +342,8 @@ struct Subtree {
     bool shared = false, covered = false;
 };
 
-List blobs(const fs::path& dir, const string& head, bool only_root, std::vector<Subtree>* trees) {
+List blobs(const fs::path& dir, const string& head, bool only_root,
+           std::vector<Subtree>* trees, std::set<string>* attributes) {
     auto commit = read_object(dir, head);
     require(commit.type == "commit" && commit.data.starts_with("tree ") &&
             commit.data.size() > 45 && commit.data[45] == '\n', "invalid commit");
@@ -371,6 +372,9 @@ List blobs(const fs::path& dir, const string& head, bool only_root, std::vector<
                 require(space < nul && nul < rest.size() && rest.size() - nul >= 21, "invalid tree entry");
                 auto mode = rest.substr(0, space);
                 auto id = rest.substr(nul + 1, 20);
+                if (attributes && mode != "40000" && mode != "160000" &&
+                    rest.substr(space + 1, nul - space - 1) == ".gitattributes")
+                    attributes->insert(hex(id));
                 rest.remove_prefix(nul + 21);
                 // Keep exact binary IDs for deduplication. Only format an ID
                 // once it needs to cross the reader or wire boundary.
@@ -498,8 +502,17 @@ void receive(const string& git, const string& cwd, const string& url, bool shall
         }
         if (separate) {
             std::vector<Subtree> trees;
-            const bool use_trees = !pin.empty() && enabled("TACHYON_ACTION_FRONTIER");
-            auto needed = blobs(dir, remote.head, !filter.empty(), use_trees ? &trees : nullptr);
+            std::set<string> attributes;
+            const bool stream = !pin.empty() && enabled("TACHYON_ACTION_STREAM");
+            const bool use_trees = !stream && !pin.empty() && enabled("TACHYON_ACTION_FRONTIER");
+            auto needed = blobs(dir, remote.head, !filter.empty(), use_trees ? &trees : nullptr,
+                                stream ? &attributes : nullptr);
+            // checkout-index can cache missing conversion rules. Request them
+            // first, even if the same content also appears under another name.
+            if (!attributes.empty() && attributes.size() <= 8000)
+                std::erase_if(needed, [&](const string& id) { return attributes.contains(id); });
+            else
+                attributes.clear();
             if (use_trees && needed.size() >= 4096) groups = frontier(needed, trees, lanes);
             if (groups.empty() && !needed.empty()) {
                 constexpr size_t max_wants = 8000;
@@ -521,6 +534,8 @@ void receive(const string& git, const string& cwd, const string& url, bool shall
                 for (size_t i = 0; i < needed.size(); ++i)
                     groups[(i / stripe) % groups.size()].wants.push_back(std::move(needed[i]));
             }
+            if (!attributes.empty())
+                groups.insert(groups.begin(), Batch{List(attributes.begin(), attributes.end()), {}});
         }
     }
     if (!groups.empty()) {

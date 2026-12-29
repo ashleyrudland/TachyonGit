@@ -16,5 +16,5 @@ constexpr long tg_mkdirat = 258;
 #endif
 constexpr unsigned RENAME_NOREPLACE = 1;
 inline int mkdirat(int dir, const char* path, unsigned mode) {
-    return static_cast<int>(syscall(tg_mkdirat, dir, path, mode));
+    return static_cast<int>(syscall(tg_mkdirat, static_cast<long>(dir), path, static_cast<long>(mode)));
 }

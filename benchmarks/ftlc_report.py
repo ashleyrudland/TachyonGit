@@ -1,0 +1,66 @@
+"""Validate hosted pinned trials and retain only measurements and public revisions."""
+import argparse
+import json
+import math
+from pathlib import Path
+from statistics import median
+
+from actions_report import require, summarize
+from large import REPOS
+
+METRICS = ("init", "fetch-and-index", "refs", "connectivity", "checkout", "publish",
+           "requests", "bytes", "native_checkout", "index_replays", "retries",
+           "tree_wants", "blobs", "after_last_response", "longest_http", "overlap",
+           "plan-ready", "verify-and-publish")
+
+
+def report(folder, run_id, samples):
+    url = f"https://github.com/ashleyrudland/TachyonGit/actions/runs/{run_id}"
+    result = summarize(folder, REPOS, samples, url)
+    require(not result["exclusions"] and result["valid_pairs"] == len(REPOS) * samples,
+            f"Incomplete run or rejected pair: {result['exclusions']}")
+    trials = {(r["repo"], r["sample"]): r for r in result["measurements"]}
+    for name in REPOS:
+        rows = [trials[name, i + 1] for i in range(samples)]
+        require(len({r["sha"] for r in rows}) == 1, "target changed between samples")
+        if samples == 2:
+            require(rows[0]["order"] == rows[1]["order"][::-1], "unbalanced order")
+    for path in folder.rglob("pair*.json"):
+        raw = json.loads(path.read_text())
+        row = trials[raw["repo"], raw["sample"]]
+        require(row["mode"] == "native" and row["fsck_checks"] == 2, "missing verified native pair")
+        phase = {k: raw["phases"][k] for k in METRICS if k in raw["phases"]}
+        build = {k: raw["build"][k] for k in ("compile", "bootstrap")}
+        for key, value in {**build, **phase}.items():
+            if key == "native_checkout":
+                require(type(value) is bool, "invalid checkout method")
+            else:
+                require(type(value) in (int, float) and math.isfinite(value) and value >= 0,
+                        "invalid phase measurement")
+        require(phase["fetch-and-index"] + phase["checkout"] <= row["tgit_seconds"] + 0.001,
+                "overlapping phases must be counted only once")
+        row.update(phases=phase, build=build)
+    s = result["observed"]
+    for key in ("fetch-and-index", "checkout", "bootstrap", "compile"):
+        group = "build" if key in ("bootstrap", "compile") else "phases"
+        s[key] = math.fsum(r[group][key] for r in trials.values())
+    s["other"] = s["tgit_seconds"] - s["fetch-and-index"] - s["checkout"]
+    s["including_build"] = s["tgit_seconds"] + s["compile"] + s["bootstrap"]
+    s["median_with_build"] = median(r["stock_seconds"] / (r["tgit_seconds"] + sum(r["build"].values()))
+                                    for r in trials.values())
+    s["tenfold"] = sum(r["speedup"] >= 10 for r in trials.values())
+    # These are bundled-client experiments. Avoid applying release pricing.
+    result.pop("private_scenario")
+    return result
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("pairs", type=Path)
+    cli.add_argument("--run-id", type=int, required=True)
+    cli.add_argument("--samples", type=int, choices=(1, 2), default=2)
+    cli.add_argument("--output", type=Path, required=True)
+    args = cli.parse_args()
+    data = report(args.pairs, args.run_id, args.samples)
+    args.output.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
+    print(json.dumps(data["observed"], indent=2))

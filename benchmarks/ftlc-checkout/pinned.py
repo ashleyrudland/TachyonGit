@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import tempfile
 
@@ -22,37 +23,41 @@ with tempfile.TemporaryDirectory(dir=env["RUNNER_TEMP"]) as home:
     child = dict(PATH="/usr/bin:/bin", HOME=home, GIT_CONFIG_NOSYSTEM="1",
                  GIT_TERMINAL_PROMPT="0", GIT_CEILING_DIRECTORIES=str(Path.cwd()),
                  TACHYON_ACTION_SHA=sha, TACHYON_LANES="8", TACHYON_TRACE="1",
-                 TACHYON_ACTION_TUNE="1", TACHYON_ACTION_FRONTIER="1")
-    result = subprocess.run([binary, "clone", "-q", "--depth=1", "--no-tags", url + ".git", "trial"],
-                            env=child, stderr=subprocess.PIPE, text=True)
-    if result.returncode or "tachyon: clone complete" not in result.stderr:
-        raise SystemExit("Native pinned checkout failed")
-    # Match checkout v7's origin, future tag policy and detached FETCH_HEAD.
-    db = Path("trial/.git")
-    if (db/"HEAD").read_text().strip() != sha or (db/"shallow").read_text() != sha + "\n":
-        raise SystemExit("Pinned HEAD or boundary changed")
-    git = ["/usr/bin/git", "-C", "trial", "config"]
-    subprocess.run([*git, "remote.origin.url", url], env=child, check=True)
-    subprocess.run([*git, "--unset", "remote.origin.tagOpt"], env=child, check=True)
-    with (db/"FETCH_HEAD").open("x") as dest:
-        dest.write(f"{sha}\t\t'{sha}' of {url}\n")
+                 TACHYON_ACTION_TUNE="1", TACHYON_ACTION_FRONTIER=env.get("TG_FRONTIER", "0"))
+    if env.get("TG_PIPELINE") == "1":
+        stream = runpy.run_path(str(binary.with_name("stream.py")))["stream"]
+        profile = stream(binary, url, sha, child)
+    else:
+        result = subprocess.run([binary, "clone", "-q", "--depth=1", "--no-tags", url + ".git", "trial"],
+                                env=child, stderr=subprocess.PIPE, text=True)
+        if result.returncode or "tachyon: clone complete" not in result.stderr:
+            raise SystemExit("Native pinned checkout failed")
+        # Match checkout v7's origin, future tag policy and detached FETCH_HEAD.
+        db = Path("trial/.git")
+        if (db/"HEAD").read_text().strip() != sha or (db/"shallow").read_text() != sha + "\n":
+            raise SystemExit("Pinned HEAD or boundary changed")
+        git = ["/usr/bin/git", "-C", "trial", "config"]
+        subprocess.run([*git, "remote.origin.url", url], env=child, check=True)
+        subprocess.run([*git, "--unset", "remote.origin.tagOpt"], env=child, check=True)
+        with (db/"FETCH_HEAD").open("x") as dest:
+            dest.write(f"{sha}\t\t'{sha}' of {url}\n")
 
-# Publish only numeric measures from the client. Timings include all HTTP
-# requests and retries. Concurrent transfer durations must not be summed.
-profile = {key: float(value) for key, value in re.findall(
-    r"^tachyon: phase ([a-z-]+) ([0-9.]+)s elapsed ", result.stderr, re.M)}
-requests = [json.loads(s) for s in result.stderr.splitlines() if s.startswith('{"event":"tachyon_http"')]
-profile.update(requests=len(requests), bytes=sum(x["response_bytes"] for x in requests),
-               native_checkout="native checkout" in result.stderr,
-               index_replays=result.stderr.count("replaying pack"),
-               retries=result.stderr.count("retrying interrupted pack"))
-frontier = re.search(r"frontier (\d+) wants for (\d+) blobs", result.stderr)
-if frontier:
-    profile["tree_wants"], profile["blobs"] = map(int, frontier.groups())
-if requests:
-    end = max(x["elapsed_s"] for x in requests)
-    profile["after_last_response"] = max(0, profile["fetch-and-index"] - end)
-    profile["longest_http"] = max(x["total_s"] for x in requests)
+        # Publish only numeric measures from the client. Timings include all HTTP
+        # requests and retries. Concurrent transfer durations must not be summed.
+        profile = {key: float(value) for key, value in re.findall(
+            r"^tachyon: phase ([a-z-]+) ([0-9.]+)s elapsed ", result.stderr, re.M)}
+        requests = [json.loads(s) for s in result.stderr.splitlines() if s.startswith('{"event":"tachyon_http"')]
+        profile.update(requests=len(requests), bytes=sum(x["response_bytes"] for x in requests),
+                       native_checkout="native checkout" in result.stderr,
+                       index_replays=result.stderr.count("replaying pack"),
+                       retries=result.stderr.count("retrying interrupted pack"))
+        frontier = re.search(r"frontier (\d+) wants for (\d+) blobs", result.stderr)
+        if frontier:
+            profile["tree_wants"], profile["blobs"] = map(int, frontier.groups())
+        if requests:
+            end = max(x["elapsed_s"] for x in requests)
+            profile["after_last_response"] = max(0, profile["fetch-and-index"] - end)
+            profile["longest_http"] = max(x["total_s"] for x in requests)
 print("FTLC phases", json.dumps(profile))
 (Path(env["RUNNER_TEMP"])/"ftlc-phases.json").write_text(json.dumps(profile))
 with open(env["GITHUB_OUTPUT"], "a") as output:

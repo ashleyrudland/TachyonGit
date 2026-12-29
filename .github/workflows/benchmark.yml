@@ -48,6 +48,7 @@ jobs:
       max-parallel: 8
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
+      TG_PIPELINE: '1'
       TRIAL_REPO: ${{ matrix.repo }}
       TRIAL_SHA: ${{ matrix.sha }}
       TRIAL_SAMPLE: ${{ matrix.sample }}
