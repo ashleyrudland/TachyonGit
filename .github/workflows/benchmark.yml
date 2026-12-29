@@ -58,6 +58,26 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Build the bundled static candidate and measure setup separately
+        env:
+          ENGINE: ftlc
+        run: |
+          python3 - <<'PYTHON'
+          import json, os, pathlib, subprocess, time
+          start = time.monotonic()
+          subprocess.run(["make", "bootstrap"], check=True)
+          compiler = time.monotonic()
+          subprocess.run(["make", "-j2"], check=True)
+          end = time.monotonic()
+          pathlib.Path(os.environ["RUNNER_TEMP"], "ftlc-build.json").write_text(json.dumps(
+              dict(bootstrap=compiler-start, compile=end-compiler)))
+          PYTHON
+          for bin in tachyon tachyon-io; do
+            if readelf -d "build/$bin" | grep -q NEEDED; then exit 1; fi
+            install -m 755 "build/$bin" benchmarks/ftlc-checkout/
+          done
+          ln -s tachyon benchmarks/ftlc-checkout/tgit
+
       # Bracket each uses step directly. Runner step transitions and the action's
       # own setup count. Offline verification, cleanup and post-job hooks do not.
       - if: matrix.first == 'stock'
@@ -82,7 +102,7 @@ jobs:
       - id: before_tgit
         run: python3 benchmarks/actions_trial.py start tgit
       - id: tgit
-        uses: ./
+        uses: ./benchmarks/ftlc-checkout
         with: *checkout
       - if: "!cancelled() && steps.before_tgit.outcome == 'success'"
         env:

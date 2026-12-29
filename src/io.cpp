@@ -409,7 +409,7 @@ void receive(const string& git, const string& cwd, const string& url, bool shall
     const fs::path dir = fs::path(cwd) / ".git";
     const auto packs = dir / "objects/pack";
     require(fs::is_directory(packs) && !fs::is_symlink(packs), "unsupported Git object database");
-    const size_t lanes = limit("TACHYON_LANES", shallow ? 4 : 8, 8);
+    size_t lanes = limit("TACHYON_LANES", shallow ? 4 : 8, 8);
     std::vector<Batch> groups;
     if (!single && lanes > 1) groups = history(remote, limit("TACHYON_RANGES", 2 * lanes, 32));
     std::optional<PackGraph> graph;
@@ -431,10 +431,24 @@ void receive(const string& git, const string& cwd, const string& url, bool shall
         if (separate) {
             auto needed = blobs(dir, remote.head, !filter.empty());
             if (!needed.empty()) {
-                auto count = std::max(lanes, (needed.size() + 7999) / 8000);
+                constexpr size_t max_wants = 8000;
+                size_t stripe = 1;
+                size_t count = (needed.size() + max_wants - 1) / max_wants;
+                if (!pin.empty() && enabled("TACHYON_ACTION_TUNE")) {
+                    // A tiny snapshot rarely pays for eight new TLS connections.
+                    // Count unique blobs, not paths or the size of the history.
+                    lanes = std::min(lanes, (needed.size() + 511) / 512);
+                    if (needed.size() >= 4096) {
+                        // Keep neighboring files together for server-side deltas.
+                        // Fill the final wave evenly instead of stranding one lane.
+                        stripe = 32;
+                        count = (count + lanes - 1) / lanes * lanes;
+                    }
+                }
+                count = std::max(count, lanes);
                 groups.resize(std::min(count, needed.size()));
                 for (size_t i = 0; i < needed.size(); ++i)
-                    groups[i % groups.size()].wants.push_back(std::move(needed[i]));
+                    groups[(i / stripe) % groups.size()].wants.push_back(std::move(needed[i]));
             }
         }
     }

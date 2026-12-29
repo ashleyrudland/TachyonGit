@@ -1,0 +1,41 @@
+name: FTLC pinned checkout experiment
+description: Compare a bundled Linux client on the public depth-one benchmark only.
+inputs:
+  repository:
+    required: true
+    description: Public benchmark repository.
+  ref:
+    required: true
+    description: Immutable commit ID.
+  path:
+    required: true
+    description: New directory in the benchmark workspace.
+  persist-credentials:
+    required: true
+    description: Must be false.
+  fetch-depth:
+    required: true
+    description: Must be 1.
+  show-progress:
+    required: true
+    description: Must be false.
+outputs:
+  commit:
+    description: Verified checkout SHA.
+    value: ${{ steps.trial.outputs.commit }}
+  mode:
+    description: Reject fallback in this experiment.
+    value: ${{ steps.trial.outputs.mode }}
+runs:
+  using: composite
+  steps:
+    - id: trial
+      shell: bash
+      env:
+        PROJECT: ${{ inputs.repository }}
+        PIN: ${{ inputs.ref }}
+        DEST: ${{ inputs.path }}
+        DEPTH: ${{ inputs.fetch-depth }}
+        PERSIST: ${{ inputs.persist-credentials }}
+        PROGRESS: ${{ inputs.show-progress }}
+      run: python3 -I "$GITHUB_ACTION_PATH/pinned.py"

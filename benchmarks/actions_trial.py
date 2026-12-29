@@ -144,6 +144,10 @@ def trial(command, client):
             mode = os.environ.get("TRIAL_MODE")
             check(mode in ("native", "fallback"), "missing execution mode")
             state["mode"] = mode
+            if (temp / "ftlc-build.json").exists():
+                raw["build"] = json.loads((temp / "ftlc-build.json").read_text())
+                raw["phases"] = json.loads((temp / "ftlc-phases.json").read_text())
+                raw["timing"] = "bundled client, bootstrap and compilation recorded separately"
         state["seconds"] = (STOP_NS - int(start_ns)) / 1e9
         check(state["seconds"] > 0, "invalid elapsed interval")
         raw[client] = state
