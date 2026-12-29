@@ -10,7 +10,7 @@ on:
       variant:
         description: Released Action or experimental bundled Linux client
         type: choice
-        options: [release, adaptive, subtrees, stream]
+        options: [release, adaptive, subtrees, stream, profile]
         default: release
       project:
         description: Optional owner/name to rerun one project from the suite
@@ -41,7 +41,11 @@ jobs:
           SUITE: ${{ inputs.suite }}
           SAMPLES: ${{ inputs.samples }}
           PROJECT: ${{ inputs.project }}
-        run: python3 benchmarks/actions_trial.py plan "$SUITE" "$SAMPLES" --project "$PROJECT" >> "$GITHUB_OUTPUT"
+        run: |
+          if [[ "${{ inputs.variant == 'profile' }}" == true ]]; then
+            [[ "$SUITE" == all && "$SAMPLES" == 1 && "$PROJECT" =~ ^(torvalds/linux|llvm/llvm-project)$ ]]
+          fi
+          python3 benchmarks/actions_trial.py plan "$SUITE" "$SAMPLES" --project "$PROJECT" >> "$GITHUB_OUTPUT"
 
   compare:
     name: ${{ matrix.repo }} · sample ${{ matrix.sample }} · ${{ matrix.first }} first
@@ -121,6 +125,7 @@ jobs:
         env:
           TRIAL_OUTCOME: ${{ inputs.variant == 'release' && steps.tgit.outcome || steps.experiment.outcome }}
           TRIAL_COMMIT: ${{ steps.tgit.outputs.commit || steps.experiment.outputs.commit }}
+          TRIAL_STORAGE: ${{ inputs.variant == 'profile' && '1' || '0' }}
           TRIAL_MODE: ${{ steps.tgit.outputs.mode || steps.experiment.outputs.mode }}
         run: python3 benchmarks/actions_trial.py finish tgit
 

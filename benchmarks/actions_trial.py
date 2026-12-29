@@ -154,6 +154,9 @@ def trial(command, client):
         raw["verified"] = client != first
         save()
         print(f"{client} checkout took {state['seconds']:.3f} seconds")
+        if client == "tgit" and os.getenv("TRIAL_STORAGE") == "1":
+            from checkout_storage import profile
+            profile(dest, repo)
     finally:
         # Only a successful start on this runner can authorize removing trial.
         if dest.is_dir() and not dest.is_symlink():
