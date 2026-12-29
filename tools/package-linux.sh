@@ -12,7 +12,7 @@ if test -z "$compiler"; then
     compiler=$build/toolchain/ftlc
     if ! test -x "$compiler"; then compiler=ftlc; fi
     if ! "$compiler" --version >/dev/null 2>&1; then
-        if test "$arch" = arm64; then
+        if test "$arch" = arm64 || test "${ENGINE:-}" = ftlc; then
             echo 'Run make bootstrap first or specify FTLC explicitly.' >&2
             exit 1
         fi
@@ -21,7 +21,7 @@ if test -z "$compiler"; then
     fi
 fi
 out="$build/linux-$arch"
-make -j2 BUILD="$out" FTLC="$compiler"
+make -j2 BUILD="$out" TOOLCHAIN="$build/toolchain" FTLC="$compiler"
 "$out/tgit" --version
 "$out/tachyon-io" read /usr/bin/git --version
 sh tools/package-release.sh "$out" "Linux-$arch" "$build"

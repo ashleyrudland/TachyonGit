@@ -21,7 +21,12 @@ install -m 644 third_party/sha1dc/LICENSE.txt "$dest/SHA1DC-LICENSE.txt"
         macOS-universal)
             echo 'TachyonGit for macOS 14 or newer. Ad-hoc signed, without Apple notarization.' ;;
         Linux-*)
-            echo 'TachyonGit for Linux. Requires compatible glibc, libstdc++, libcurl, zlib and OpenSSL 3.' ;;
+            if test "${ENGINE:-}" = ftlc; then
+                echo 'Static Linux FTLC build. Requires Git and /usr/bin/curl for HTTPS.'
+                echo 'Includes zlib 1.4 by Jean-loup Gailly and Mark Adler.'
+            else
+                echo 'TachyonGit for Linux. Requires compatible glibc, libstdc++, libcurl, zlib and OpenSSL 3.'
+            fi ;;
         *) echo 'Unexpected release platform' >&2; exit 1 ;;
     esac
     cat <<'TEXT'

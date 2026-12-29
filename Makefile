@@ -6,16 +6,26 @@ STD := -std=c++23
 OPT ?= -O3
 WARN := -Wall -Wextra -Wpedantic
 HOST := $(shell uname -s)-$(shell uname -m)
-# Only FTLC's Darwin arm64 backend supports these native library imports.
+HTTP := src/http.cpp
+TOOLCHAIN ?= $(BUILD)/toolchain
+# Opt into the static Linux build with ENGINE=ftlc.
 ENGINE ?= $(if $(and $(filter Darwin-arm64,$(HOST)),$(filter ftlc,$(notdir $(firstword $(FTLC))))),ftlc,system)
 ifeq ($(ENGINE),ftlc)
-ifneq ($(HOST),Darwin-arm64)
-$(error ENGINE=ftlc requires an Apple Silicon Mac)
-endif
 IO_CC := $(FTLC) -std=c23
 IO_CXX := $(FTLC)
+ifeq ($(HOST),Darwin-arm64)
 IO_FLAGS := -Isrc/ftlc-macos -include src/ftlc-macos/darwin.h
 IO_HEADERS := $(wildcard src/ftlc-macos/*.h src/ftlc-macos/*/*.h)
+else ifneq ($(filter Linux-x86_64 Linux-aarch64 Linux-arm64,$(HOST)),)
+HTTP := src/ftlc-linux/http.cpp
+ZLIB := $(TOOLCHAIN)/zlib-1.4
+IO_FLAGS := -I$(ZLIB) -include src/ftlc-linux/linux.hpp
+IO_HEADERS := src/ftlc-linux/linux.hpp $(ZLIB)/zlib.h
+Z_OBJECTS := $(addprefix $(BUILD)/zlib-,adler32.o crc32.o inffast.o inflate.o inftrees.o zutil.o)
+HTTP_TEST_FLAGS := -DTACHYON_HTTP_LOOPBACK
+else
+$(error ENGINE=ftlc requires Linux arm64/x86-64 or an Apple Silicon Mac)
+endif
 else ifeq ($(ENGINE),system)
 IO_CC := $(CC)
 IO_CXX := $(CXX)
@@ -29,13 +39,19 @@ $(error ENGINE must be ftlc or system)
 endif
 
 IO_SOURCES := src/io.cpp src/history.cpp src/hydrate.cpp src/objects.cpp src/transport.cpp src/fast_index.cpp src/checkout.cpp
-VERIFY := $(BUILD)/$(ENGINE)-sha1.o $(BUILD)/$(ENGINE)-ubc_check.o
+VERIFY := $(BUILD)/$(ENGINE)-sha1.o $(BUILD)/$(ENGINE)-ubc_check.o $(Z_OBJECTS)
 HEADERS := $(wildcard src/*.hpp) $(IO_HEADERS) $(BUILD)/.engine
 .PHONY: all test test-http install bootstrap FORCE
 all: $(BUILD)/tachyon $(BUILD)/tachyon-io $(BUILD)/tgit $(BUILD)/git $(BUILD)/fast/git
 
 bootstrap:
-	sh tools/bootstrap-ftlc.sh "$(BUILD)/toolchain"
+	sh tools/bootstrap-ftlc.sh "$(TOOLCHAIN)"
+ifneq ($(ZLIB),)
+	sh tools/bootstrap-zlib.sh "$(TOOLCHAIN)"
+
+$(BUILD)/zlib-%.o: $(ZLIB)/%.c $(wildcard $(ZLIB)/*.h) | $(BUILD)
+	$(IO_CC) $(OPT) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+endif
 
 $(BUILD):
 	mkdir -p $@
@@ -50,8 +66,8 @@ $(BUILD)/$(ENGINE)-%.o: third_party/sha1dc/%.c third_party/sha1dc/sha1.h third_p
 $(BUILD)/tachyon: src/main.cpp | $(BUILD)
 	$(FTLC) $(STD) $(OPT) $< -o $@
 
-$(BUILD)/tachyon-io: $(IO_SOURCES) src/http.cpp $(HEADERS) $(VERIFY) | $(BUILD)
-	$(IO_CXX) $(STD) $(OPT) $(IO_FLAGS) $(CPPFLAGS) $(CXXFLAGS) $(IO_SOURCES) src/http.cpp $(VERIFY) $(LDFLAGS) $(LDLIBS) -o $@
+$(BUILD)/tachyon-io: $(IO_SOURCES) $(HTTP) $(HEADERS) $(VERIFY) | $(BUILD)
+	$(IO_CXX) $(STD) $(OPT) $(IO_FLAGS) $(CPPFLAGS) $(CXXFLAGS) $(IO_SOURCES) $(HTTP) $(VERIFY) $(LDFLAGS) $(LDLIBS) -o $@
 
 $(BUILD)/tgit $(BUILD)/git: $(BUILD)/tachyon
 	ln -sf tachyon $@
@@ -64,14 +80,14 @@ $(BUILD)/fixture/tachyon-io: $(IO_SOURCES) tests/local_http.cpp $(HEADERS) $(VER
 	mkdir -p $(BUILD)/fixture
 	$(IO_CXX) $(STD) -O1 $(IO_FLAGS) $(CPPFLAGS) $(CXXFLAGS) -Isrc $(IO_SOURCES) tests/local_http.cpp $(VERIFY) $(LDFLAGS) $(LDLIBS) -o $@
 
-$(BUILD)/checkout-driver: tests/checkout_driver.cpp src/checkout.cpp src/objects.cpp $(HEADERS) | $(BUILD)
-	$(IO_CXX) $(STD) -O2 $(IO_FLAGS) $(CPPFLAGS) $(CXXFLAGS) -Isrc $(filter %.cpp,$^) $(LDFLAGS) $(LDLIBS) -o $@
+$(BUILD)/checkout-driver: tests/checkout_driver.cpp src/checkout.cpp src/objects.cpp $(HEADERS) $(VERIFY) | $(BUILD)
+	$(IO_CXX) $(STD) -O2 $(IO_FLAGS) $(CPPFLAGS) $(CXXFLAGS) -Isrc $(filter %.cpp,$^) $(VERIFY) $(LDFLAGS) $(LDLIBS) -o $@
 
 $(BUILD)/graph-driver: tests/graph_driver.cpp src/fast_index.cpp $(HEADERS) $(VERIFY) | $(BUILD)
 	$(IO_CXX) $(STD) -O2 $(IO_FLAGS) $(CPPFLAGS) $(CXXFLAGS) -Isrc $(filter %.cpp,$^) $(VERIFY) $(LDFLAGS) $(LDLIBS) -o $@
 
-$(BUILD)/http-driver: tests/http_driver.cpp src/http.cpp $(HEADERS) | $(BUILD)
-	$(IO_CXX) $(STD) $(OPT) $(IO_FLAGS) $(CPPFLAGS) $(CXXFLAGS) -Isrc $(filter %.cpp,$^) $(LDFLAGS) $(LDLIBS) -o $@
+$(BUILD)/http-driver: tests/http_driver.cpp $(HTTP) $(HEADERS) | $(BUILD)
+	$(IO_CXX) $(STD) $(OPT) $(IO_FLAGS) $(HTTP_TEST_FLAGS) $(CPPFLAGS) $(CXXFLAGS) -Isrc $(filter %.cpp,$^) $(LDFLAGS) $(LDLIBS) -o $@
 
 # Separate so that the offline suite still works in sandboxes that forbid bind().
 test-http: $(BUILD)/http-driver

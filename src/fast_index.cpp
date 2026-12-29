@@ -24,11 +24,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #include <zlib.h>
-#ifdef __APPLE__
-#include <CommonCrypto/CommonDigest.h>
-#else
-#include <openssl/sha.h>
-#endif
+#include "digest.hpp"
 
 namespace tachyon {
 namespace {
@@ -74,11 +70,7 @@ public:
 
 Digest digest(Bytes data) {
     Digest result;
-#ifdef __APPLE__
-    require(CC_SHA1(data.data(), static_cast<CC_LONG>(data.size()), result.data()));
-#else
-    require(SHA1(data.data(), data.size(), result.data()));
-#endif
+    require(git_digest(data.data(), data.size(), result.data()));
     return result;
 }
 

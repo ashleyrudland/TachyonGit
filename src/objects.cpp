@@ -17,11 +17,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #include <zlib.h>
-#ifdef __APPLE__
-#include <CommonCrypto/CommonDigest.h>
-#else
-#include <openssl/sha.h>
-#endif
+#include "digest.hpp"
 
 namespace tachyon {
 namespace {
@@ -140,11 +136,7 @@ struct Object {
     void verify(Bytes oid) const {
         auto encoded = std::string(kind) + " " + std::to_string(body.size()) + '\0' + body;
         std::array<unsigned char, oid_size> digest;
-#ifdef __APPLE__
-        CC_SHA1(encoded.data(), static_cast<CC_LONG>(encoded.size()), digest.data());
-#else
-        SHA1(reinterpret_cast<const unsigned char*>(encoded.data()), encoded.size(), digest.data());
-#endif
+        require(git_digest(encoded.data(), encoded.size(), digest.data()));
         require(oid == Bytes(reinterpret_cast<const char*>(digest.data()), digest.size()));
     }
 };

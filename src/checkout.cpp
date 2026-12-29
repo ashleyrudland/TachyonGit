@@ -20,12 +20,10 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include "digest.hpp"
 #ifdef __APPLE__
-#include <CommonCrypto/CommonDigest.h>
 #include <sys/clonefile.h>
 #include <sys/mount.h>
-#else
-#include <openssl/sha.h>
 #endif
 
 namespace tachyon {
@@ -444,11 +442,7 @@ std::string encode_index(const Plan& plan) {
         bytes.append(8 - (bytes.size() - start) % 8, '\0');
     }
     std::array<unsigned char, 20> digest;
-#ifdef __APPLE__
-    CC_SHA1(bytes.data(), static_cast<CC_LONG>(bytes.size()), digest.data());
-#else
-    SHA1(reinterpret_cast<const unsigned char*>(bytes.data()), bytes.size(), digest.data());
-#endif
+    check(git_digest(bytes.data(), bytes.size(), digest.data()));
     bytes.append(reinterpret_cast<const char*>(digest.data()), digest.size());
     return bytes;
 }

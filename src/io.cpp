@@ -37,7 +37,7 @@
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <unistd.h>
-#ifdef __linux__
+#if defined(__linux__) && !defined(__FTLC__)
 #include <linux/fs.h>
 #include <sys/syscall.h>
 #endif
