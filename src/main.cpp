@@ -376,7 +376,7 @@ void clone(const Clone& spec, const string& git, const string& io) {
     const bool initial_tags = spec.tags && !spec.deferred;
     const bool pinned = !spec.action_sha.empty();
     const bool native = !spec.no_checkout && !spec.sparse && env("TACHYON_GIT_CHECKOUT").empty();
-    const bool fuse = native && spec.shallow && spec.filter.empty() && env("TACHYON_FUSED") == "1" &&
+    const bool fuse = native && spec.shallow && spec.filter.empty() && env("TACHYON_FUSED") != "0" &&
         access((stage.path + "/.git/hooks/reference-transaction").c_str(), X_OK) != 0;
     auto records = pinned ? run({io, fuse ? "fetch-pin-fused" : "fetch-pin", git, stage.path, spec.url, spec.action_sha})
         : run({io, fuse ? "fetch-fused" : "fetch", git, stage.path, spec.url, spec.shallow ? "1" : "0",

@@ -228,7 +228,8 @@ string hex(string_view id) {
 // same bytes through Git's indexer without another GitHub request.
 template<class Download>
 bool acquire(const string& git, const string& cwd, bool parallel, Download download,
-             PackGraph* graph = nullptr, const std::shared_future<void>& bases = {}, BlobSink* sink = nullptr) {
+             PackGraph* graph = nullptr, const std::shared_future<void>& bases = {},
+             BlobSink* sink = nullptr, bool pipeline = false) {
     if (enabled("TACHYON_GIT_INDEX") && !bases.valid()) {
         if (graph) graph->invalidate();
         Indexer index(git, cwd, parallel);
@@ -248,7 +249,7 @@ bool acquire(const string& git, const string& cwd, bool parallel, Download downl
     require(fcntl(fd, F_SETFD, FD_CLOEXEC) == 0, "cannot protect pack descriptor");
     std::unique_ptr<PacketIndex> packets;
     auto transfer = [&] {
-        if (sink && enabled("TACHYON_PACKETS")) packets = std::make_unique<PacketIndex>(fd, *sink);
+        if (sink && pipeline) packets = std::make_unique<PacketIndex>(fd, *sink);
         download(fd, packets.get());
     };
     try {
@@ -586,7 +587,8 @@ void receive(const string& git, const string& cwd, const string& url, bool shall
         std::vector<std::shared_future<void>> ready;
         for (auto& promise : completed) ready.push_back(promise.get_future().share());
         std::atomic<size_t> next{0};
-        const bool pipeline = writer && enabled("TACHYON_PACKETS");
+        const auto setting = std::getenv("TACHYON_PACKETS");
+        const bool pipeline = writer && (!setting || string_view(setting) != "0");
         // A lane becomes available as soon as the response ends. At most
         // one extra wave can still be finishing checksums, deltas and writes.
         std::counting_semaphore<8> downloads(lanes);
@@ -610,7 +612,7 @@ void receive(const string& git, const string& cwd, const string& url, bool shall
                         std::function<void(size_t)> progress;
                         if (packets) progress = [packets](size_t bytes) { packets->advance(bytes); };
                         fetch_objects(url, task.wants, fd, task.haves, thin, progress);
-                    }, proof, bases, native_packs ? writer.get() : nullptr);
+                    }, proof, bases, native_packs ? writer.get() : nullptr, pipeline);
                     if (!native && writer) {
                         native_packs = false;
                         writer->cancel();

@@ -58,8 +58,12 @@ def exercise(base):
         assert not os.path.samefile(dest / "regular", dest / "sub/copy")
         return result.stderr
 
-    assert marker in check("pinned")
-    assert marker in check("ordinary", None)
+    for log in (check("pinned"), check("ordinary", None)):
+        assert marker in log and b"packet index" in log, log
+    whole = check("whole pack", TACHYON_PACKETS="0")
+    assert marker in whole and b"packet index" not in whole, whole
+    separate = check("separate checkout", TACHYON_FUSED="0", TACHYON_PACKETS="1")
+    assert marker not in separate and b"packet index" not in separate and b"native checkout" in separate, separate
     assert marker not in check("no worktree", pin, "--no-checkout")
     assert marker not in check("Git indexer", TACHYON_GIT_INDEX="1")
     assert marker not in check("Git checkout", TACHYON_GIT_CHECKOUT="1")
@@ -111,7 +115,7 @@ def exercise(base):
     for name, faults in [("packets", {}), ("packet retry", {"TEST_INTERRUPT_PACK": "once"}),
                          ("packet corruption", {"TEST_BAD_TRAILER": "1"})]:
         dest, release = base / name, base / (name + ".release")
-        env = dict(TACHYON_PACKETS="1", TEST_PACKET_RELEASE=str(release), **faults)
+        env = dict(TEST_PACKET_RELEASE=str(release), **faults)
         corrupt = "TEST_BAD_TRAILER" in faults
         with ThreadPoolExecutor(max_workers=1) as pool:
             if corrupt:
@@ -156,6 +160,5 @@ if __name__ == "__main__":
                           GIT_AUTHOR_NAME="Test", GIT_AUTHOR_EMAIL="test@example.invalid",
                           GIT_COMMITTER_NAME="Test", GIT_COMMITTER_EMAIL="test@example.invalid",
                           GIT_PROTOCOL="version=2", GIT_NO_LAZY_FETCH="1", TACHYON_GIT=str(guard),
-                          TEST_ORIGIN=str(root / "source"), TACHYON_TRACE="1", TACHYON_LANES="4",
-                          TACHYON_FUSED="1")
+                          TEST_ORIGIN=str(root / "source"), TACHYON_TRACE="1")
         exercise(root)

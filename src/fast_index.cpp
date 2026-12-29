@@ -329,8 +329,18 @@ struct GraphWriter {
 
     void object(const Digest& id, unsigned type, const Byte* data, size_t length) noexcept {
         std::string_view body(reinterpret_cast<const char*>(data), length);
-        if (sink && type == 3)
+        if (sink && type == 3) {
+#ifdef __APPLE__
+            // Bound APFS directory contention in both packet and whole-pack
+            // scans. Never hold a writer slot while waiting for network data.
+            static std::counting_semaphore<4> writers(4);
+            writers.acquire();
+#endif
             sink->accept({reinterpret_cast<const char*>(id.data()), id.size()}, body);
+#ifdef __APPLE__
+            writers.release();
+#endif
+        }
         if (!graph || !graph->valid.load(std::memory_order_relaxed)) return;
         try {
             graph->record(id.data(), type, true);
@@ -755,11 +765,6 @@ bool PackGraph::complete() const noexcept {
 }
 
 bool index_pack(const fs::path& path, const fs::path& idx, PackGraph* graph, BlobSink* sink) {
-#ifdef __APPLE__
-    // Bound APFS directory contention without reducing concurrent downloads.
-    static std::counting_semaphore<4> writers(4);
-    if (sink) writers.acquire();
-#endif
     Closure* state = graph ? graph->state_.get() : nullptr;
     if (state) ++state->active;
     bool ok = false;
@@ -813,9 +818,6 @@ bool index_pack(const fs::path& path, const fs::path& idx, PackGraph* graph, Blo
     }
     if (!ok && graph) graph->invalidate();
     if (state) --state->active;
-#ifdef __APPLE__
-    if (sink) writers.release();
-#endif
     return ok;
 }
 

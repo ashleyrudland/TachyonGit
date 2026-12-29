@@ -24,7 +24,7 @@ with tempfile.TemporaryDirectory(dir=env["RUNNER_TEMP"]) as home:
                  GIT_TERMINAL_PROMPT="0", GIT_CEILING_DIRECTORIES=str(Path.cwd()),
                  TACHYON_ACTION_SHA=sha, TACHYON_LANES="8", TACHYON_TRACE="1",
                  TACHYON_ACTION_TUNE="1", TACHYON_ACTION_FRONTIER=env.get("TG_FRONTIER", "0"),
-                 TACHYON_FUSED=env.get("TG_FUSED", "0"))
+                 TACHYON_FUSED=env.get("TG_FUSED", "0"), TACHYON_PACKETS="0")
     packet_mode = env.get("TG_PACKETS") == "1"
     single_pack = False
     if packet_mode:

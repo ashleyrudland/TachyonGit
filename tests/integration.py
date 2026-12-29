@@ -67,6 +67,7 @@ def check_clones(base, source):
     for lanes in (1, 2):
         dest, trace = clone(base, f"full {lanes}", TACHYON_LANES=str(lanes), TEST_FULL_ONLY="1")
         assert b"native index" in trace and b"native checkout" in trace, trace
+        assert b"packet index" not in trace and b"fused checkout" not in trace, trace
         assert b"verified graph during indexing" in trace, trace
         assert (b"fetching 2 batches" in trace) == (lanes == 2), trace
         assert git(dest, "rev-parse", "HEAD") == head
@@ -103,11 +104,13 @@ def check_clones(base, source):
         git(dest, "fsck", "--full")
     shallow, trace = clone(base, "short", "--depth", "1", TACHYON_LANES="3")
     assert b"fetching 3 batches" in trace, trace
+    assert b"packet index" in trace and b"fused checkout" in trace, trace
     assert git(shallow, "rev-list", "--count", "HEAD") == b"1\n"
     assert git(shallow, "tag", "--list").splitlines() == [b"lightweight", b"v1.17.0"]
     assert git(shallow, "ls-files", "-s", "-z") == git(source, "ls-files", "-s", "-z")
     assert not git(shallow, "status", "--porcelain")
-    sparse, _ = clone(base, "sparse", "--sparse", "--depth=1", "--filter=tree:0")
+    sparse, trace = clone(base, "sparse", "--sparse", "--depth=1", "--filter=tree:0")
+    assert b"packet index" not in trace and b"fused checkout" not in trace, trace
     assert not (sparse / "sub").exists()
     assert (sparse / "README").read_bytes() == b"hello\n"
     assert git(sparse, "ls-files", "-s", "-z") == git(source, "ls-files", "-s", "-z")
@@ -149,6 +152,8 @@ def check_pinned(base, source):
             env.update(TACHYON_GIT_INDEX="1", TACHYON_GIT_CHECKOUT="1")
         result = run(base, CLIENT, "clone", "-q", *opts, *extra, URL, dest, env=env)
         assert b"fetching pinned commit" in result.stderr and b"clone complete" in result.stderr
+        assert (b"packet index" in result.stderr) == (name == "parallel"), result.stderr
+        assert (b"fused checkout" in result.stderr) == (name == "parallel"), result.stderr
         assert git(dest, "rev-parse", "HEAD").decode().strip() == pin
         assert git(dest, "rev-list", "--count", "HEAD") == b"1\n"
         assert git(dest, "rev-parse", "--is-shallow-repository") == b"true\n"
@@ -162,7 +167,7 @@ def check_pinned(base, source):
             assert git(dest, "write-tree") == git(source, "rev-parse", pin + "^{tree}")
             assert not git(dest, "status", "--porcelain")
             assert (dest / "file with spaces").read_bytes() == b"changed revision 13\n"
-            assert (b"native checkout" in result.stderr) == (name != "read-tree")
+            assert (b"native checkout" in result.stderr) == (name == "direct"), result.stderr
 
     recovery = base / "interrupted pack"
     env = dict(TACHYON_ACTION_SHA=pin, TEST_PIN_WANT=pin, TACHYON_LANES="4", TEST_INTERRUPT_PACK="once")

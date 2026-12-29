@@ -37,11 +37,16 @@ TACHYON_GIT to an absolute path to a different Git executable.
 From this directory, try
 
     ./tgit --version
-    ./tgit clone https://github.com/git/git.git my-repo
+    ./tgit clone --depth=1 https://github.com/git/git.git my-repo
     ./tgit -C my-repo status
 
-Both ./tgit and ./git wait for the requested history by default. To start
-working as soon as the current files are available, try
+Eligible depth-one GitHub clones now write files as pack data arrives.
+No extra flags are required. The destination appears after verification.
+Set TACHYON_PACKETS=0 to wait for complete packs before indexing, or
+TACHYON_FUSED=0 to run checkout separately.
+
+Without --depth=1, ./tgit clone and ./git clone wait for full history by
+default. To start working while history downloads, try
 
     TACHYON_WORKTREE_FIRST=parallel ./tgit clone https://github.com/git/git.git quick-repo
     ./tgit -C quick-repo log -1

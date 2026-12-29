@@ -67,18 +67,33 @@ cp "$ASSETS/${3##*/}" "$2"
     web = dict(env, PATH=f"{root}:{env['PATH']}", DOWNLOADS=str(downloads), ASSETS=str(assets))
     del web["TACHYON_RELEASE_DIR"]
     install(web)
-    url = f"https://github.com/ashleyrudland/TachyonGit/releases/download/v0.2.0/{name}"
+    url = f"https://github.com/ashleyrudland/TachyonGit/releases/download/v0.3.0/{name}"
     assert sorted(downloads.read_text().splitlines()) == [url, url + ".sha256"]
     bin_dir = home / ".local/bin"
     tgit = bin_dir / "tgit"
     shim = bin_dir / "git"
     assert tgit.is_symlink() and not os.path.lexists(shim)
     client = tgit.resolve(strict=True)
+    assert client.parent.name == f"v0.3.0-{digest}"
     helper = client.parent / "tachyon-io"
     assert helper.is_file()
     assert (client.parent / "SHA1DC-LICENSE.txt").read_bytes() == (ROOT / "third_party/sha1dc/LICENSE.txt").read_bytes()
     assert run([tgit, "--version"], env) == run([GIT, "--version"], env)
     install(env, "--git")
+    # Model a previous install with both commands already on PATH. A failed
+    # upgrade must leave both pointing at the old version. A successful one
+    # must preserve that archive and the relative git -> tgit shim.
+    prior = client.parent.parent / ("v0.2.0-" + "a" * 64)
+    client.parent.rename(prior)
+    tgit.unlink()
+    tgit.symlink_to(prior / "tachyon")
+    checksum.write_text(f"{'0' * 64}  {name}\n")
+    install(env, "--git", success=False)
+    assert tgit.samefile(prior / "tachyon") and shim.samefile(tgit)
+    checksum.write_text(f"{digest}  {name}\n")
+    install(env)
+    assert (prior / "tachyon").is_file() and tgit.resolve(strict=True) == client
+    assert os.readlink(shim) == "tgit" and shim.samefile(client)
     # A backup restore may preserve contents but lose both executable bits.
     # Defer repairs until every file in the release has been verified.
     client.chmod(0o644)
@@ -130,7 +145,7 @@ cp "$ASSETS/${3##*/}" "$2"
     assert run([tgit, "--version"], env) == run([GIT, "--version"], env)
     assert not list(root.glob("tachyon-install.*"))
     assert not list(client.parent.parent.glob(".install.*"))
-    print(f"{target} installer passed. Checked release URLs, checksums, PATH, clone, repeat install and conflict handling.")
+    print(f"{target} installer passed. Checked release URLs, checksums, upgrade, PATH, clone and conflict handling.")
 
 
 def main():

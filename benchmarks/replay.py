@@ -65,7 +65,7 @@ def trial(binary, folder, sha, candidate):
         env = dict(HOME=str(root), PATH="/usr/bin:/bin", GIT_CONFIG_NOSYSTEM="1",
                    GIT_CONFIG_GLOBAL=os.devnull, GIT_TERMINAL_PROMPT="0", GIT_NO_LAZY_FETCH="1",
                    TG_REPLAY=str(folder), TACHYON_ACTION_SHA=sha, TACHYON_LANES="8",
-                   TACHYON_ACTION_TUNE="1", TACHYON_TRACE="1")
+                   TACHYON_ACTION_TUNE="1", TACHYON_TRACE="1", TACHYON_FUSED="0", TACHYON_PACKETS="0")
         if candidate:
             env["TACHYON_FUSED"] = "1"
         command = [binary, "clone", "-q", "--depth=1", "--no-tags", URL, "trial"]

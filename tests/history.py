@@ -104,6 +104,8 @@ def start(base, name, mode="1", *options):
     expected = (b"clone complete" if options else b"worktree ready, background download started"
                 if mode in ("background", "parallel") else b"worktree ready, history deferred")
     assert expected in result.stderr, result.stderr
+    if not options:
+        assert b"packet index" in result.stderr and b"fused checkout" in result.stderr, result.stderr
     return repo
 
 
