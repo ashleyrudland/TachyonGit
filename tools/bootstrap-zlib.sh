@@ -9,7 +9,7 @@ tmp=$(mktemp -d "$target/.zlib.XXXXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 archive=zlib-$version.tar.gz
 curl -qfsSL --proto '=https' --proto-redir '=https' --retry 2 \
-    "https://zlib.net/$archive" -o "$tmp/$archive"
+    "https://github.com/madler/zlib/releases/download/v$version/$archive" -o "$tmp/$archive"
 printf '%s  %s\n' "$hash" "$tmp/$archive" | sha256sum -c -
 tar -xzf "$tmp/$archive" -C "$tmp"
 mkdir -p "$target/zlib-$version"
