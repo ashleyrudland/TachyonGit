@@ -42,12 +42,22 @@ def report(folder, run_id, samples, projects=REPOS):
         for key, value in {**build, **phase}.items():
             if key in ("native_checkout", "fused", "conversions", "single_pack"):
                 require(type(value) is bool, "invalid checkout method")
+            elif key in ("requests", "connections", "packet_indexes", "early_blobs"):
+                require(type(value) is int and value >= 0, "invalid request or object count")
             else:
                 require(type(value) in (int, float) and math.isfinite(value) and value >= 0,
                         "invalid phase measurement")
         require(phase["fetch-and-index"] + phase["checkout"] <= row["tgit_seconds"] + 0.001,
                 "overlapping phases must be counted only once")
         require(phase.get("overlap", 0) <= phase["fetch-and-index"], "overlap exceeds fetch duration")
+        if "single_pack" in phase:
+            require({"requests", "connections", "packet_indexes", "early_blobs"} <= phase.keys(),
+                    "incomplete packet measurement")
+            require(phase["packet_indexes"] < phase["requests"] and
+                    (phase["packet_indexes"] or not phase["early_blobs"]), "impossible packet count")
+            if phase["single_pack"]:
+                require(not phase["packet_indexes"] and phase["requests"] == 1 + phase.get("retries", 0),
+                        "unexpected single-pack transfer")
         row.update(phases=phase, build=build)
     s = result["observed"]
     for key in ("fetch-and-index", "checkout", "bootstrap", "compile"):

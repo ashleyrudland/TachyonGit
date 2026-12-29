@@ -188,6 +188,7 @@ The idea of fetching data on open comes from [VFS for Git](https://github.com/mi
 | `TACHYON_GIT_INDEX=1` | Stream packs to installed Git for indexing |
 | `TACHYON_GIT_CHECKOUT=1` | Use Git to populate the worktree |
 | `TACHYON_FUSED=1` | Experimental on this branch. Write eligible depth-one files from the pack indexer's buffers. Requires multiple lanes. [Local measurements](benchmarks/FUSED.md) |
+| `TACHYON_PACKETS=1` | With `TACHYON_FUSED=1`, start decoding ordinary objects during download and schedule the next request before indexing finishes. [Hosted measurements](benchmarks/PACKETS.md) |
 | `TACHYON_PREFETCH=path/to/file` | Request one known file while cloning with `--depth=1 --filter=tree:0 --no-checkout`. This is optional |
 
 ## Other targets

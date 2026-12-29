@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="958" viewBox="0 0 820 958" role="img" aria-labelledby="title desc">
+<title id="title">GitHub Actions checkout at depth one · FTLC experiment</title>
+<desc id="desc">TachyonGit won 40 of 40 paired trials. Total time went from 719.38 to 253.22 seconds. Each row compares mean times at the same commit. Bars left of 1× show slower checkouts. The comparison excludes full history and client build time.</desc>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<defs>
+<linearGradient id="header" x2="1" y2=".4"><stop stop-color="#1b1b3b"/><stop offset="1" stop-color="#112938"/></linearGradient>
+<linearGradient id="gain"><stop stop-color="#18b5b3"/><stop offset="1" stop-color="#54efc3"/></linearGradient>
+</defs>
+<rect width="820" height="958" rx="18" fill="#0e1422"/>
+<path d="M0 18Q0 0 18 0H802Q820 0 820 18V179H0Z" fill="url(#header)"/>
+<text x="25" y="37" font-size="27" fill="#f3f6ff" font-weight="700" text-anchor="start">TachyonGit on GitHub Actions</text>
+<text x="794" y="35" font-size="15" fill="#b6c2d9" font-weight="600" text-anchor="end">Depth 1   ·   FTLC experiment   ·   Linux x64</text>
+<text x="24" y="101" font-size="53" fill="#58ebcc" font-weight="700" text-anchor="start">2.84×</text>
+<text x="27" y="124" font-size="15" fill="#b6c2d9" font-weight="500" text-anchor="start">Overall speedup</text>
+<text x="229" y="76" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">actions/checkout v7</text>
+<rect x="392.00" y="65" width="302.00" height="12" rx="3" fill="#aa91ff"/>
+<text x="794" y="76" font-size="17" fill="#f3f6ff" font-weight="600" text-anchor="end">719.38s</text>
+<text x="229" y="116" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">TachyonGit</text>
+<rect x="392.00" y="105" width="106.30" height="12" rx="3" fill="url(#gain)"/>
+<text x="794" y="116" font-size="17" fill="#f3f6ff" font-weight="600" text-anchor="end">253.22s</text>
+<text x="26" y="161" font-size="15" fill="#b6c2d9" font-weight="500" text-anchor="start">20 repositories   ·   40 paired trials   ·   TachyonGit won 40 of 40</text>
+<text x="794" y="161" font-size="16" fill="#58ebcc" font-weight="650" text-anchor="end">64.8% less total time</text>
+<text x="26" y="207" font-size="14" fill="#b6c2d9" font-weight="600" text-anchor="start">Repository</text>
+<text x="309" y="207" font-size="14" fill="#b6c2d9" font-weight="600" text-anchor="end">Checkout v7</text>
+<text x="422" y="207" font-size="14" fill="#b6c2d9" font-weight="600" text-anchor="end">TachyonGit</text>
+<text x="794" y="207" font-size="14" fill="#b6c2d9" font-weight="600" text-anchor="end">Speedup</text>
+<text x="484.571" y="207" font-size="13" fill="#b6c2d9" font-weight="600" text-anchor="middle">1×</text>
+<path d="M484.571 222L484.571 882" stroke="#727e9b"/>
+<text x="557.714" y="207" font-size="13" fill="#b6c2d9" font-weight="600" text-anchor="middle">2×</text>
+<path d="M557.714 222L557.714 882" stroke="#232e42"/>
+<text x="630.857" y="207" font-size="13" fill="#b6c2d9" font-weight="600" text-anchor="middle">3×</text>
+<path d="M630.857 222L630.857 882" stroke="#232e42"/>
+<text x="704" y="207" font-size="13" fill="#b6c2d9" font-weight="600" text-anchor="middle">4×</text>
+<path d="M704 222L704 882" stroke="#232e42"/>
+<path d="M25 222L795 222" stroke="#212b3e"/>
+<text x="26" y="244" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">nodejs/node</text>
+<text x="309" y="244" font-size="15" fill="#d0c8f5" font-weight="500" text-anchor="end">19.37s</text>
+<text x="422" y="244" font-size="15" fill="#f3f6ff" font-weight="500" text-anchor="end">4.85s</text>
+<rect x="484.57" y="233" width="219.06" height="11" rx="3" fill="url(#gain)"/>
+<text x="794" y="244" font-size="16" fill="#58ebcc" font-weight="700" text-anchor="end">3.99×</text>
+<path d="M25 255L795 255" stroke="#212b3e"/>
+<text x="26" y="277" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">llvm/llvm-project</text>
+<text x="309" y="277" font-size="15" fill="#d0c8f5" font-weight="500" text-anchor="end">69.31s</text>
+<text x="422" y="277" font-size="15" fill="#f3f6ff" font-weight="500" text-anchor="end">19.55s</text>
+<rect x="484.57" y="266" width="186.13" height="11" rx="3" fill="url(#gain)"/>
+<text x="794" y="277" font-size="16" fill="#58ebcc" font-weight="700" text-anchor="end">3.54×</text>
+<path d="M25 288L795 288" stroke="#212b3e"/>
+<text x="26" y="310" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">python/cpython</text>
+<text x="309" y="310" font-size="15" fill="#d0c8f5" font-weight="500" text-anchor="end">7.06s</text>
+<text x="422" y="310" font-size="15" fill="#f3f6ff" font-weight="500" text-anchor="end">2.02s</text>
+<rect x="484.57" y="299" width="182.68" height="11" rx="3" fill="url(#gain)"/>
+<text x="794" y="310" font-size="16" fill="#58ebcc" font-weight="700" text-anchor="end">3.50×</text>
+<path d="M25 321L795 321" stroke="#212b3e"/>
+<text x="26" y="343" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">kubernetes/kubernetes</text>
+<text x="309" y="343" font-size="15" fill="#d0c8f5" font-weight="500" text-anchor="end">13.10s</text>
+<text x="422" y="343" font-size="15" fill="#f3f6ff" font-weight="500" text-anchor="end">3.84s</text>
+<rect x="484.57" y="332" width="176.15" height="11" rx="3" fill="url(#gain)"/>
+<text x="794" y="343" font-size="16" fill="#58ebcc" font-weight="700" text-anchor="end">3.41×</text>
+<path d="M25 354L795 354" stroke="#212b3e"/>
+<text x="26" y="376" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">rust-lang/rust</text>
+<text x="309" y="376" font-size="15" fill="#d0c8f5" font-weight="500" text-anchor="end">11.97s</text>
+<text x="422" y="376" font-size="15" fill="#f3f6ff" font-weight="500" text-anchor="end">3.85s</text>
+<rect x="484.57" y="365" width="154.57" height="11" rx="3" fill="url(#gain)"/>
+<text x="794" y="376" font-size="16" fill="#58ebcc" font-weight="700" text-anchor="end">3.11×</text>
+<path d="M25 387L795 387" stroke="#212b3e"/>
+<text x="26" y="409" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">chromium/chromium</text>
+<text x="309" y="409" font-size="15" fill="#d0c8f5" font-weight="500" text-anchor="end">142.11s</text>
+<text x="422" y="409" font-size="15" fill="#f3f6ff" font-weight="500" text-anchor="end">48.76s</text>
+<rect x="484.57" y="398" width="140.05" height="11" rx="3" fill="url(#gain)"/>
+<text x="794" y="409" font-size="16" fill="#58ebcc" font-weight="700" text-anchor="end">2.91×</text>
+<path d="M25 420L795 420" stroke="#212b3e"/>
+<text x="26" y="442" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">oven-sh/bun</text>
+<text x="309" y="442" font-size="15" fill="#d0c8f5" font-weight="500" text-anchor="end">20.63s</text>
+<text x="422" y="442" font-size="15" fill="#f3f6ff" font-weight="500" text-anchor="end">7.42s</text>
+<rect x="484.57" y="431" width="130.32" height="11" rx="3" fill="url(#gain)"/>
+<text x="794" y="442" font-size="16" fill="#58ebcc" font-weight="700" text-anchor="end">2.78×</text>
+<path d="M25 453L795 453" stroke="#212b3e"/>
+<text x="26" y="475" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">ruby/ruby</text>
+<text x="309" y="475" font-size="15" fill="#d0c8f5" font-weight="500" text-anchor="end">5.75s</text>
+<text x="422" y="475" font-size="15" fill="#f3f6ff" font-weight="500" text-anchor="end">2.08s</text>
+<rect x="484.57" y="464" width="129.37" height="11" rx="3" fill="url(#gain)"/>
+<text x="794" y="475" font-size="16" fill="#58ebcc" font-weight="700" text-anchor="end">2.77×</text>
+<path d="M25 486L795 486" stroke="#212b3e"/>
+<text x="26" y="508" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">torvalds/linux</text>
+<text x="309" y="508" font-size="15" fill="#d0c8f5" font-weight="500" text-anchor="end">31.00s</text>
+<text x="422" y="508" font-size="15" fill="#f3f6ff" font-weight="500" text-anchor="end">11.31s</text>
+<rect x="484.57" y="497" width="127.40" height="11" rx="3" fill="url(#gain)"/>
+<text x="794" y="508" font-size="16" fill="#58ebcc" font-weight="700" text-anchor="end">2.74×</text>
+<path d="M25 519L795 519" stroke="#212b3e"/>
+<text x="26" y="541" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">golang/go</text>
+<text x="309" y="541" font-size="15" fill="#d0c8f5" font-weight="500" text-anchor="end">6.91s</text>
+<text x="422" y="541" font-size="15" fill="#f3f6ff" font-weight="500" text-anchor="end">2.80s</text>
+<rect x="484.57" y="530" width="107.25" height="11" rx="3" fill="url(#gain)"/>
+<text x="794" y="541" font-size="16" fill="#58ebcc" font-weight="700" text-anchor="end">2.47×</text>
+<path d="M25 552L795 552" stroke="#212b3e"/>
+<text x="26" y="574" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">react/react</text>
+<text x="309" y="574" font-size="15" fill="#d0c8f5" font-weight="500" text-anchor="end">2.92s</text>
+<text x="422" y="574" font-size="15" fill="#f3f6ff" font-weight="500" text-anchor="end">1.42s</text>
+<rect x="484.57" y="563" width="77.22" height="11" rx="3" fill="url(#gain)"/>
+<text x="794" y="574" font-size="16" fill="#58ebcc" font-weight="700" text-anchor="end">2.06×</text>
+<path d="M25 585L795 585" stroke="#212b3e"/>
+<text x="26" y="607" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">git/git</text>
+<text x="309" y="607" font-size="15" fill="#d0c8f5" font-weight="500" text-anchor="end">4.11s</text>
+<text x="422" y="607" font-size="15" fill="#f3f6ff" font-weight="500" text-anchor="end">2.04s</text>
+<rect x="484.57" y="596" width="74.28" height="11" rx="3" fill="url(#gain)"/>
+<text x="794" y="607" font-size="16" fill="#58ebcc" font-weight="700" text-anchor="end">2.02×</text>
+<path d="M25 618L795 618" stroke="#212b3e"/>
+<text x="26" y="640" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">microsoft/TypeScript</text>
+<text x="309" y="640" font-size="15" fill="#d0c8f5" font-weight="500" text-anchor="end">5.83s</text>
+<text x="422" y="640" font-size="15" fill="#f3f6ff" font-weight="500" text-anchor="end">3.00s</text>
+<rect x="484.57" y="629" width="68.77" height="11" rx="3" fill="url(#gain)"/>
+<text x="794" y="640" font-size="16" fill="#58ebcc" font-weight="700" text-anchor="end">1.94×</text>
+<path d="M25 651L795 651" stroke="#212b3e"/>
+<text x="26" y="673" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">microsoft/vscode</text>
+<text x="309" y="673" font-size="15" fill="#d0c8f5" font-weight="500" text-anchor="end">8.88s</text>
+<text x="422" y="673" font-size="15" fill="#f3f6ff" font-weight="500" text-anchor="end">5.57s</text>
+<rect x="484.57" y="662" width="43.51" height="11" rx="3" fill="url(#gain)"/>
+<text x="794" y="673" font-size="16" fill="#58ebcc" font-weight="700" text-anchor="end">1.59×</text>
+<path d="M25 684L795 684" stroke="#212b3e"/>
+<text x="26" y="706" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">denoland/deno</text>
+<text x="309" y="706" font-size="15" fill="#d0c8f5" font-weight="500" text-anchor="end">3.19s</text>
+<text x="422" y="706" font-size="15" fill="#f3f6ff" font-weight="500" text-anchor="end">2.11s</text>
+<rect x="484.57" y="695" width="37.31" height="11" rx="3" fill="url(#gain)"/>
+<text x="794" y="706" font-size="16" fill="#58ebcc" font-weight="700" text-anchor="end">1.51×</text>
+<path d="M25 717L795 717" stroke="#212b3e"/>
+<text x="26" y="739" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">vuejs/core</text>
+<text x="309" y="739" font-size="15" fill="#d0c8f5" font-weight="500" text-anchor="end">0.84s</text>
+<text x="422" y="739" font-size="15" fill="#f3f6ff" font-weight="500" text-anchor="end">0.58s</text>
+<rect x="484.57" y="728" width="31.36" height="11" rx="3" fill="url(#gain)"/>
+<text x="794" y="739" font-size="16" fill="#58ebcc" font-weight="700" text-anchor="end">1.43×</text>
+<path d="M25 750L795 750" stroke="#212b3e"/>
+<text x="26" y="772" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">nginx/nginx</text>
+<text x="309" y="772" font-size="15" fill="#d0c8f5" font-weight="500" text-anchor="end">1.24s</text>
+<text x="422" y="772" font-size="15" fill="#f3f6ff" font-weight="500" text-anchor="end">0.91s</text>
+<rect x="484.57" y="761" width="26.42" height="11" rx="3" fill="url(#gain)"/>
+<text x="794" y="772" font-size="16" fill="#58ebcc" font-weight="700" text-anchor="end">1.36×</text>
+<path d="M25 783L795 783" stroke="#212b3e"/>
+<text x="26" y="805" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">redis/redis</text>
+<text x="309" y="805" font-size="15" fill="#d0c8f5" font-weight="500" text-anchor="end">1.79s</text>
+<text x="422" y="805" font-size="15" fill="#f3f6ff" font-weight="500" text-anchor="end">1.46s</text>
+<rect x="484.57" y="794" width="16.80" height="11" rx="3" fill="url(#gain)"/>
+<text x="794" y="805" font-size="16" fill="#58ebcc" font-weight="700" text-anchor="end">1.23×</text>
+<path d="M25 816L795 816" stroke="#212b3e"/>
+<text x="26" y="838" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">Homebrew/brew</text>
+<text x="309" y="838" font-size="15" fill="#d0c8f5" font-weight="500" text-anchor="end">1.82s</text>
+<text x="422" y="838" font-size="15" fill="#f3f6ff" font-weight="500" text-anchor="end">1.49s</text>
+<rect x="484.57" y="827" width="16.21" height="11" rx="3" fill="url(#gain)"/>
+<text x="794" y="838" font-size="16" fill="#58ebcc" font-weight="700" text-anchor="end">1.22×</text>
+<path d="M25 849L795 849" stroke="#212b3e"/>
+<text x="26" y="871" font-size="15" fill="#f3f6ff" font-weight="600" text-anchor="start">curl/curl</text>
+<text x="309" y="871" font-size="15" fill="#d0c8f5" font-weight="500" text-anchor="end">1.86s</text>
+<text x="422" y="871" font-size="15" fill="#f3f6ff" font-weight="500" text-anchor="end">1.55s</text>
+<rect x="484.57" y="860" width="14.55" height="11" rx="3" fill="url(#gain)"/>
+<text x="794" y="871" font-size="16" fill="#58ebcc" font-weight="700" text-anchor="end">1.20×</text>
+<path d="M25 882L795 882" stroke="#273045"/>
+<text x="26" y="910" font-size="14" fill="#b6c2d9" font-weight="500" text-anchor="start">Mean time per checkout   ·   Speedup = checkout v7 ÷ TachyonGit   ·   Below 1× is slower</text>
+<text x="26" y="934" font-size="14" fill="#b6c2d9" font-weight="500" text-anchor="start">Times exclude building the client. Including setup and compilation, overall speedup was 2.42×.</text>
+</svg>

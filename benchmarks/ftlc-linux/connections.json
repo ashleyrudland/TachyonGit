@@ -1,0 +1,40 @@
+{
+  "repo": "torvalds/linux",
+  "sha": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+  "run_url": "https://github.com/ashleyrudland/TachyonGit/actions/runs/52511083567",
+  "lanes": 8,
+  "trials": [
+    {
+      "reuse": false,
+      "requests": 16,
+      "new_connections": 16,
+      "seconds": 6.695781929999995,
+      "bytes": 302726682,
+      "verified_packs": 16
+    },
+    {
+      "reuse": true,
+      "requests": 16,
+      "new_connections": 8,
+      "seconds": 8.272369556000001,
+      "bytes": 302116708,
+      "verified_packs": 16
+    },
+    {
+      "reuse": true,
+      "requests": 16,
+      "new_connections": 8,
+      "seconds": 15.486152228999998,
+      "bytes": 302120202,
+      "verified_packs": 16
+    },
+    {
+      "reuse": false,
+      "requests": 16,
+      "new_connections": 16,
+      "seconds": 26.949602411,
+      "bytes": 302123306,
+      "verified_packs": 16
+    }
+  ]
+}

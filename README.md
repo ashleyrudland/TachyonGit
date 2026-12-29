@@ -20,21 +20,32 @@ Plain `tgit clone` waits for full history. In parallel mode you can edit and com
 
 ## GitHub Actions
 
+**2.84× faster overall · 40 wins in 40 paired checkouts · 20 repositories**
+
+This branch’s experimental C++23 client, built with FTLC on Linux, writes files as Git packets arrive. On fresh GitHub-hosted runners, total time for depth-one checkouts fell from **719.4s to 253.2s**. The median speedup was **2.23×**.
+
+![GitHub Actions depth-one checkout times and speedups for 20 repositories](benchmarks/packet-comparison.svg)
+
+Each project ran twice at the same commit with the order reversed. All 80 checkouts passed offline Git integrity checks. Including the experimental client’s setup and compilation on each runner, the overall speedup was **2.42×**.
+
+[Timings and method](benchmarks/PACKETS.md) · [Workflow run](https://github.com/ashleyrudland/TachyonGit/actions/runs/52510563756) · [Earlier experiments](benchmarks/FTLC-LINUX.md)
+
+### Released Action
+
 ```yaml
 - uses: ashleyrudland/TachyonGit@v0.2.0
 ```
 
-The Action keeps the inputs and outputs of `actions/checkout@v7`. On fresh GitHub-hosted Linux x64 runners, `tgit` can fetch a pinned public commit at depth one. Other configurations use the official checkout action.
+The release keeps the inputs and outputs of `actions/checkout@v7`. It accelerates pinned public depth-one checkouts on fresh GitHub-hosted Linux x64 runners and delegates other configurations to the official Action. The packet reader above is available in [source builds of this branch](benchmarks/PACKETS.md#reproduce). It is outside the v0.2.0 release.
 
-**1.57× median speedup** across 40 paired checkouts on 20 repositories. TachyonGit was faster in 32 pairs and slower in 8. Total checkout time fell from **766.4s to 399.5s** (**47.9% less**).
+<details>
+<summary><strong>v0.2.0 results · 1.57× median speedup · 32 of 40 wins</strong></summary>
 
-![Median checkout times and speedups for all 20 repositories, including slower cases](benchmarks/actions-comparison.svg)
+![Released Action checkout times and speedups](benchmarks/actions-comparison.svg)
 
-Each pair used the same commit on a fresh runner. The second pair reversed the order. [Timings, verification and costs](benchmarks/ACTIONS.md) · [Workflow run](https://github.com/ashleyrudland/TachyonGit/actions/runs/52492424282)
+[Release timings, verification and costs](benchmarks/ACTIONS.md) · [Local comparison on Linux and macOS](benchmarks/FUSED.md)
 
-**On this experimental branch** both Linux binaries build with FTLC. [See all 100 hosted comparisons](benchmarks/FTLC-LINUX.md), including the streaming prototype that checked out Chromium in **51.57s** against **138.29s** for stock.
-
-[Reusing decompressed files](benchmarks/FUSED.md) cut local Linux checkout time by **25%** against the previous TachyonGit build. The Mac run was **6% slower** overall. This path is opt-in.
+</details>
 
 ## Cloning on a Mac
 

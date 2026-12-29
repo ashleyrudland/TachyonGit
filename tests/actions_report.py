@@ -12,6 +12,7 @@ SCRIPT = Path(__file__).resolve().parents[1] / "benchmarks" / "actions_report.py
 sys.path.insert(0, str(SCRIPT.parent))
 import actions_report as report
 import ftlc_report
+import packet_chart
 
 
 def pair(name="org/one", sample=1, stock=30, tgit=10, mode="native"):
@@ -53,6 +54,29 @@ class ActionsReport(unittest.TestCase):
             (self.root / "first/pair-report.json").write_text(json.dumps(changed))
             with self.assertRaises(ValueError):
                 summarize()
+
+    def test_packet_chart(self):
+        for i, name in enumerate(packet_chart.REPOS):
+            raw = pair(name, stock=5 if i == 0 else 30)
+            for client in ("stock", "tgit"):
+                raw[client].update(fsck=True, refs="4"*64, origin=f"https://github.com/{name}")
+            raw.update(verified=True, build=dict(compile=1, bootstrap=1),
+                       phases={"fetch-and-index": 6, "checkout": 3, "single_pack": i == 0,
+                               "connections": 1 if not i else 9, "requests": 1 if not i else 9,
+                               "packet_indexes": 0 if not i else 8, "early_blobs": i})
+            self.put(str(i), raw)
+        data = ftlc_report.report(self.root, 1234, 1)
+        svg = packet_chart.chart(data)
+        self.assertIn("0.50×", svg)
+        self.assertIn("19 of 20", svg)
+        self.assertTrue(all(name in svg for name in packet_chart.REPOS))
+        data["projects"].pop(packet_chart.REPOS[-1])
+        with self.assertRaises(ValueError):
+            packet_chart.chart(data)
+        raw["phases"]["packet_indexes"] = 10
+        (self.root / str(i) / "pair-report.json").write_text(json.dumps(raw))
+        with self.assertRaises(ValueError):
+            ftlc_report.report(self.root, 1234, 1)
 
     def test_round_per_job_and_incremental_spend(self):
         self.assertEqual([report.bill(t) for t in (0, 0.01, 59.999, 60, 60.000001, 120)], [2, 3, 3, 3, 4, 4])
