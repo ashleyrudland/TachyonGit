@@ -1,5 +1,5 @@
 name: TachyonGit Checkout
-description: Accelerate pinned GitHub fetches while keeping actions/checkout v7 behavior.
+description: Stream files during pinned GitHub checkouts with the inputs and outputs of actions/checkout v7.
 branding:
   icon: zap
   color: purple
@@ -70,13 +70,16 @@ outputs:
   mode:
     description: Whether the fetch used tgit or Git.
     value: ${{ steps.accelerated.outputs.tgit_mode || 'fallback' }}
+  worktree:
+    description: Whether TachyonGit prepared the files and index or Git populated them.
+    value: ${{ steps.accelerated.outputs.tgit_worktree || 'git' }}
 runs:
   using: composite
   steps:
     - name: Check for a fresh, pinned Linux checkout
       id: prepare
       if: >-
-        runner.os == 'Linux' && runner.arch == 'X64' && runner.environment == 'github-hosted' &&
+        runner.os == 'Linux' && (runner.arch == 'X64' || runner.arch == 'ARM64') && runner.environment == 'github-hosted' &&
         github.server_url == 'https://github.com' && !inputs.github-server-url &&
         github.event_name != 'pull_request_target' && github.event_name != 'workflow_run' &&
         inputs.fetch-depth == '1' && inputs.fetch-tags == 'false' &&

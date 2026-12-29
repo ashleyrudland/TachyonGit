@@ -1,21 +1,93 @@
-name: Verify published checkout
-on: workflow_dispatch
+name: Verify packaged checkout
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_run:
+        description: Optional build run ID for pre-publication checks with pinned artifacts
+        type: string
+        required: false
 permissions:
   contents: read
 jobs:
+  candidate:
+    if: inputs.candidate_run != ''
+    permissions:
+      actions: read
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            artifact: linux-x86_64
+          - runner: ubuntu-24.04-arm
+            artifact: linux-arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Supply the exact build archive to an isolated copy of the Action
+        env:
+          RUN_ID: ${{ inputs.candidate_run }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          gh run download "$RUN_ID" -n "${{ matrix.artifact }}" -D "$RUNNER_TEMP/packages"
+          mkdir candidate
+          cp -R actions action.yml candidate/
+          # Replace only the release URL and transport. Keep the pinned
+          # digest, archive extraction and all GitHub transfers intact.
+          sed -i -e "s|^RELEASE = .*|RELEASE = \"file://$RUNNER_TEMP/packages\"|" \
+            -e 's/"=https"/"=file"/g' candidate/actions/fetch.py
+      - uses: ./candidate
+        id: branch
+        with:
+          path: branch
+      - uses: ./candidate
+        id: detached
+        with:
+          path: detached
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify both native worktrees and authentication policies
+        env:
+          BRANCH: ${{ steps.branch.outputs.worktree }}
+          DETACHED: ${{ steps.detached.outputs.worktree }}
+        run: |
+          test "$BRANCH" = native
+          test "$DETACHED" = native
+          for dir in branch detached; do
+            test "$(git -C "$dir" rev-parse HEAD)" = "$GITHUB_SHA"
+            test -z "$(git -C "$dir" status --porcelain)"
+            git -C "$dir" fsck --full --no-dangling
+          done
+          test "$(git -C branch symbolic-ref HEAD)" = "$GITHUB_REF"
+          if git -C detached symbolic-ref -q HEAD; then exit 1; fi
+          git -C branch config --includes --name-only --get-regexp '^http\..*\.extraheader$' >/dev/null
+          if git -C detached config --includes --name-only --get-regexp '^http\..*\.extraheader$' >/dev/null; then exit 1; fi
+
   smoke:
-    runs-on: ubuntu-24.04
+    if: inputs.candidate_run == ''
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 5
     steps:
       - id: current
-        uses: ashleyrudland/TachyonGit@v0.2.0
+        uses: ashleyrudland/TachyonGit@v0.3.0
       - name: Check the default branch and credential settings
         env:
           MODE: ${{ steps.current.outputs.mode }}
+          WORKTREE: ${{ steps.current.outputs.worktree }}
           COMMIT: ${{ steps.current.outputs.commit }}
           REF: ${{ steps.current.outputs.ref }}
         run: |
           test "$MODE" = native
+          test "$WORKTREE" = native
           test "$COMMIT" = "$GITHUB_SHA"
           test "$REF" = "$GITHUB_REF"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
@@ -25,7 +97,7 @@ jobs:
           git config --includes --name-only --get-regexp '^http\..*\.extraheader$' >/dev/null
           git fsck --full --no-dangling
       - id: full
-        uses: ashleyrudland/TachyonGit@v0.2.0
+        uses: ashleyrudland/TachyonGit@v0.3.0
         with:
           fetch-depth: 0
           persist-credentials: false

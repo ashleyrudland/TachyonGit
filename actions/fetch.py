@@ -1,8 +1,5 @@
-"""Supply a pinned shallow fetch to actions/checkout on a fresh hosted runner.
-
-The official action owns inputs, access checks, auth, working files and post-job
-cleanup. Only the empty object store and a validated fetch ref are populated here.
-"""
+"""Prepare a verified snapshot while checkout v7 owns auth, HEAD and cleanup."""
+import ctypes
 import hashlib
 import os
 from pathlib import Path
@@ -12,13 +9,17 @@ import sys
 import tempfile
 
 GIT = "/usr/bin/git"
-RELEASE = "https://github.com/ashleyrudland/TachyonGit/releases/download/v0.2.0"
-ASSET = "TachyonGit-Linux-x86_64.tar.gz"
-DIGEST = "4089f6ed369a8604a4715a377496d2a837f3898e84bb7323a741b923684652ed"
+RELEASE = "https://github.com/ashleyrudland/TachyonGit/releases/download/v0.3.0"
+PACKAGES = {
+    "x86_64": ("TachyonGit-Linux-x86_64.tar.gz", "dfef5112990069f62201d5d3216dead2f1b21e393f1cd791cdd9091bd8b2ee2d"),
+    "aarch64": ("TachyonGit-Linux-arm64.tar.gz", "05f67bf34f37294e603beb45fce21050119b2b4579fc71c9adad68febc37f838"),
+}
 PREFIX = ["-c", "protocol.version=2", "fetch", "--no-tags", "--prune", "--no-recurse-submodules"]
 TRANSPORT_ENV = {
     "GIT_ALLOW_PROTOCOL", "GIT_PROTOCOL_FROM_USER", "GIT_PROXY_COMMAND",
     "HTTPS_PROXY", "ALL_PROXY", "CURL_CA_BUNDLE", "SSL_CERT_FILE", "SSL_CERT_DIR",
+    "GIT_INDEX_FILE", "GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_ATTR_SOURCE",
+    "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_SHALLOW_FILE",
 }
 
 
@@ -45,20 +46,57 @@ def git(*args):
 
 
 def get_client(tmp, env):
-    package = tmp / ASSET
+    machine = os.uname().machine
+    if machine not in PACKAGES:
+        raise ValueError("unsupported architecture")
+    asset, digest = PACKAGES[machine]
+    package = tmp / asset
     subprocess.run(["/usr/bin/curl", "-qfsSL", "--proto", "=https", "--proto-redir", "=https",
                     "--max-time", "15", "--max-filesize", "8388608", "-o", package,
-                    f"{RELEASE}/{ASSET}"], check=True, env=env)
-    if hashlib.sha256(package.read_bytes()).hexdigest() != DIGEST:
+                    f"{RELEASE}/{asset}"], check=True, env=env)
+    if hashlib.sha256(package.read_bytes()).hexdigest() != digest:
         raise ValueError("release digest mismatch")
     subprocess.run(["/usr/bin/tar", "-xzf", package, "-C", tmp,
                     "TachyonGit/tachyon", "TachyonGit/tachyon-io"], check=True, env=env)
     return tmp / "TachyonGit/tachyon"
 
 
+def move_exclusive(source, dest):
+    # Move top-level entries on the same filesystem, including symlinks.
+    # Neither follow links nor replace a file created by a concurrent process.
+    libc = ctypes.CDLL(None, use_errno=True)
+    if hasattr(libc, "renameat2"):
+        rc = libc.renameat2(-100, os.fsencode(source), -100, os.fsencode(dest), 1)  # RENAME_NOREPLACE
+    elif sys.platform == "darwin":
+        rc = libc.renamex_np(os.fsencode(source), os.fsencode(dest), 4)  # RENAME_EXCL
+    else:
+        raise OSError("no exclusive rename")
+    if rc:
+        raise OSError(ctypes.get_errno(), "cannot move checkout entry")
+
+
+def compatible_worktree(stage, env):
+    # The anonymous client deliberately has no access to runner settings.
+    # Leave conversions to the official checkout if those settings matter.
+    config = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
+    if any(os.path.lexists(path) for path in (".git/info/attributes", config / "git/attributes",
+                                             "/etc/gitattributes", "/usr/local/etc/gitattributes")):
+        return False
+    settings = subprocess.run(
+        [GIT, "config", "--name-only", "--get-regexp",
+         r"^(core\.(autocrlf|eol|attributesfile|symlinks|sparsecheckout|worktree|fsmonitor)|index\..*)$"],
+        stdout=subprocess.DEVNULL)
+    if settings.returncode != 1:
+        return False
+    # Hosted runners can have LFS configured even when no paths use it.
+    return not subprocess.check_output(
+        [GIT, "-C", stage, "ls-files", "-z", "--", ".", ":(exclude,attr:!filter)"], env=env)
+
+
 def fetch(args):
     pin = target(args)
-    if not pin or any(key.upper() in TRANSPORT_ENV or key.startswith("GIT_SSL_") for key in os.environ):
+    if not pin or os.getenv("TACHYON_DISABLE") == "1" or any(
+            key.upper() in TRANSPORT_ENV or key.startswith("GIT_SSL_") for key in os.environ):
         return False
     # Let Git enforce explicit protocol, proxy and TLS policies. Never copy
     # the checkout token or an inherited credential helper into the client.
@@ -74,9 +112,11 @@ def fetch(args):
         return False
     db = Path(".git")
     pack = db / "objects/pack"
-    if (not db.is_dir() or db.is_symlink() or git("rev-parse", "--show-object-format") != "sha1"
+    if (not db.is_dir() or db.is_symlink() or any(p != db for p in Path(".").iterdir())
+            or git("rev-parse", "--show-object-format") != "sha1"
             or git("for-each-ref", "--count=1") or any(pack.iterdir())
-            or any((db / f).exists() for f in ("shallow", "index", "FETCH_HEAD", "objects/info/alternates"))):
+            or any(os.path.lexists(db / f) for f in ("shallow", "index", "index.lock", "FETCH_HEAD",
+                                                       "objects/info/alternates"))):
         return False
     # No inherited credentials, local checkout config or workflow variables.
     # An anonymous failure goes back through checkout's authenticated Git.
@@ -88,27 +128,43 @@ def fetch(args):
         stage = tmp / "snapshot"
         # A failed attempt is recoverable. Let the authenticated Git fetch
         # report the final error, without a spurious runner annotation.
-        subprocess.run([client, "clone", "-q", "--depth=1", "--no-tags", "--no-checkout",
+        subprocess.run([client, "clone", "-q", "--depth=1", "--no-tags",
                         url + ".git", stage], cwd=tmp, check=True, stderr=subprocess.PIPE,
-                       env=dict(env, TACHYON_ACTION_SHA=sha, TACHYON_LANES="8"))
+                       env=dict(env, TACHYON_ACTION_SHA=sha, TACHYON_LANES="8", TACHYON_ACTION_TUNE="1"))
         source = stage / ".git"
         if (source / "HEAD").read_text().strip() != sha or (source / "shallow").read_text() != sha + "\n":
             raise ValueError("wrong pinned revision")
-        # Hard links never overwrite an existing file. Roll back only entries
-        # created by this attempt if publication fails before the ref update.
+        # Reuse the prepared index and files, preserving the runner's config,
+        # credentials and HEAD. Git still performs the final branch checkout.
+        worktree = compatible_worktree(stage, env)
+        if any(p != db for p in Path(".").iterdir()) or os.path.lexists(db / "index.lock"):
+            return False
         head = tmp / "FETCH_HEAD"
         head.write_text(f"{sha}\t\t'{sha}' of {url}\n")
-        linked = []
+        linked, moved = [], []
         try:
-            for item in [*(source / "objects/pack").iterdir(), source / "shallow", head]:
-                dest = (db if item.name in ("shallow", "FETCH_HEAD") else pack) / item.name
+            items = [*(source / "objects/pack").iterdir(), source / "shallow", head]
+            if worktree:
+                for item in list(stage.iterdir()):
+                    if item != source:
+                        dest = Path(item.name)
+                        move_exclusive(item, dest)
+                        moved.append((item, dest))
+                items.append(source / "index")
+            for item in items:
+                dest = (db if item.name in ("shallow", "FETCH_HEAD", "index") else pack) / item.name
                 os.link(item, dest)
                 linked.append(dest)
             if ref:
                 git("update-ref", "-m", "fetch origin", ref, sha, "0" * 40)
         except (OSError, subprocess.SubprocessError):
-            for item in reversed(linked):
-                item.unlink()
+            try:
+                for item in reversed(linked):
+                    item.unlink()
+                for item, dest in reversed(moved):
+                    move_exclusive(dest, item)
+            except OSError:
+                raise SystemExit("tgit: could not roll back the checkout safely") from None
             raise
     return True
 
@@ -124,6 +180,8 @@ def main(args):
     print("tgit: verified shallow fetch", file=sys.stderr)
     with open(os.environ["GITHUB_OUTPUT"], "a") as output:
         output.write("tgit_mode=native\n")
+        if Path(".git/index").is_file():
+            output.write("tgit_worktree=native\n")
 
 
 if __name__ == "__main__":
