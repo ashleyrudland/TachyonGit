@@ -2,14 +2,14 @@
 
 TachyonGit is an experimental C++23 client for public GitHub repositories. Its default `git clone` waits for all history and a usable checkout. The optional `fast/git` launcher returns as soon as the current files are ready, then finishes history in the background. Both use an empty destination, with no repository mirror, shared object store or previous checkout.
 
-**[v0.2.0 on 20 repositories](benchmarks/ACTIONS.md)** · [Mac clone measurements](benchmarks/desktop-v0.2.0.json) · [Git compatibility results](benchmarks/COMPATIBILITY.md) · [Earlier desktop trials](benchmarks/LARGE.md) · [Weekly project activity](benchmarks/POPULARITY.md)
+[Packet engine timings](benchmarks/PACKETS.md) · **[v0.2.0 on 20 repositories](benchmarks/ACTIONS.md)** · [Mac clone measurements](benchmarks/desktop-v0.2.0.json) · [Git compatibility results](benchmarks/COMPATIBILITY.md) · [Earlier desktop trials](benchmarks/LARGE.md) · [Weekly project activity](benchmarks/POPULARITY.md)
 
 ## Install a release
 
-The [installer](install.sh) supports macOS 14+ and Linux on arm64 and x86-64. It needs Git, curl, tar and either `sha256sum` or `shasum`. The Linux packages target Ubuntu 24.04 with glibc, libstdc++, libcurl, zlib and OpenSSL 3. On older distributions or CPUs, build from source. The Mac package is ad-hoc signed and has no Apple notarization.
+The [installer](install.sh) supports macOS 14+ and Linux on arm64 and x86-64. It needs Git, curl, tar and either `sha256sum` or `shasum`. The Linux executables are statically linked and use `/usr/bin/curl` for HTTPS. Both architectures were tested on Ubuntu 24.04. The Mac package is ad-hoc signed and has no Apple notarization.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ashleyrudland/TachyonGit/v0.2.0/install.sh -o install-tgit.sh
+curl -fsSL https://raw.githubusercontent.com/ashleyrudland/TachyonGit/v0.3.0/install.sh -o install-tgit.sh
 less install-tgit.sh
 sh install-tgit.sh --git
 export PATH="$HOME/.local/bin:$PATH"
@@ -27,28 +27,30 @@ To bypass the client, use `TACHYON_DISABLE=1 git ...` or invoke your backing Git
 permissions:
   contents: read
 steps:
-  - uses: ashleyrudland/TachyonGit@v0.2.0
+  - uses: ashleyrudland/TachyonGit@v0.3.0
     id: checkout
     with:
       persist-credentials: false
   - run: echo "Fetch mode was ${{ steps.checkout.outputs.mode }}"
 ```
 
-The composite action forwards the [checkout v7.0.1](https://github.com/actions/checkout/tree/v7.0.1) inputs, including `token`, `ref`, `path` and `fetch-depth`. The official action handles access checks, credentials, the working tree and post-job cleanup. The usual `commit` and `ref` outputs are preserved. The additional `mode` output is `native` or `fallback`.
+The composite action forwards the [checkout v7.0.1](https://github.com/actions/checkout/tree/v7.0.1) inputs. The official Action owns authentication, final branch selection and post-job cleanup. The usual `commit` and `ref` outputs are preserved. The `mode` output reports `native` or `fallback` for the fetch. The `worktree` output reports `native` when TachyonGit prepared the files and index, and `git` when Git populated them.
 
-The native path needs a fresh GitHub-hosted Linux x64 destination, HTTPS on github.com and a known depth-one commit. A normal push supplies the commit automatically. For another public repository, specify its full 40-character SHA as `ref`. Only the nested checkout step sees the fetch adapter. It verifies the Linux runtime against a pinned SHA-256 digest and requests public objects anonymously. If the repository requires authentication, the official Git fetch handles it. A fallback after a failed transfer can add time. The native client retries a single pack once for libcurl timeouts, partial files or receive errors. A separate HTTP/2 stream error goes straight to Git.
+The fast path requires a fresh GitHub-hosted Linux x64 or ARM64 destination, HTTPS on github.com and a pinned depth-one commit. A normal push supplies the commit automatically. For another public repository, specify its full 40-character SHA as `ref`. Only the nested checkout step sees the adapter. It checks the Linux archive against a SHA-256 digest pinned in the Action. The client receives no workflow credentials. It requests public objects anonymously and prepares a private checkout with up to eight download lanes.
+
+The adapter installs verified packs, files and index without replacing the runner's Git configuration or HEAD. With custom worktree settings or filter attributes, Git writes the files from the downloaded packs. If anonymous access fails, the official Action uses its authenticated Git fetch. A fallback after a failed transfer can add time. Set `TACHYON_DISABLE=1` on the Action step to use stock Git throughout.
 
 Full history (`fetch-depth: 0`), named branches without a known commit, SSH, tags, LFS, filters, sparse checkout, submodules and other runner platforms use the official fetch. The action never postpones history beyond the requested depth. Performance on CI differs from a full desktop clone because the default checkout already limits history.
 
-To reproduce the [hosted comparison](benchmarks/ACTIONS.md), run the [benchmark workflow](.github/workflows/benchmark.yml) with suite `all` and two samples. It reverses the order for the second sample. Download the artifacts from that run and summarize them locally.
+To benchmark the released Action using the [original paired method](benchmarks/ACTIONS.md), run the [benchmark workflow](.github/workflows/benchmark.yml) with suite `all` and two samples. It reverses the order for the second sample. Download the artifacts from that run and summarize them locally.
 
 ```sh
-gh workflow run benchmark.yml --ref v0.2.0 -f suite=all -f samples=2
+gh workflow run benchmark.yml --ref v0.3.0 -f suite=all -f samples=2
 # Set RUN_ID to the numeric ID after /actions/runs/ in the completed run's URL.
 gh run download "$RUN_ID" --pattern 'pair-*' -D "pairs-$RUN_ID"
 PYTHONPATH=benchmarks python3 -B -c 'from large import REPOS; print("\n".join(REPOS))' > expected.txt
 python3 -B benchmarks/actions_report.py "pairs-$RUN_ID" --samples 2 --expected-repos expected.txt \
-  --release v0.2.0 --run-url "https://github.com/ashleyrudland/TachyonGit/actions/runs/$RUN_ID" \
+  --release v0.3.0 --run-url "https://github.com/ashleyrudland/TachyonGit/actions/runs/$RUN_ID" \
   --json benchmarks/actions-results.json --output benchmarks/ACTIONS.md
 python3 -B benchmarks/clone_comparison.py
 ```
@@ -73,7 +75,7 @@ On Apple silicon the default source build uses FTLC for both executables and the
 | Intel Mac slice | Apple Clang | Apple Clang |
 | Linux arm64 and x86-64 | FTLC | System C++ compiler |
 
-[v0.2.0](https://github.com/ashleyrudland/TachyonGit/releases/tag/v0.2.0) includes the [clone and checkout improvements](benchmarks/RUNTIME.md) on all three platforms. The GitHub Action verifies the Linux x86-64 archive against its pinned digest.
+The [v0.3.0 packages](https://github.com/ashleyrudland/TachyonGit/releases/tag/v0.3.0) use `ENGINE=ftlc` for both Linux architectures. The default Linux source build uses the system C++ compiler for the helper.
 
 ### Universal Mac archive
 
@@ -163,11 +165,11 @@ Native mode has simpler progress output and stages in a private sibling director
 
 ## How the clone works
 
-1. Resolve Git settings before contacting the server. Send a protocol v2 `ls-refs` POST directly to public GitHub, then reuse the connection.
+1. Resolve Git settings before contacting the server. Send a protocol v2 `ls-refs` POST directly to public GitHub. A pinned Action can skip discovery.
 2. For a full repository with enough numeric release tags, divide the history into ranges. Each range asks for its own tips and excludes a set of boundaries requested by earlier ranges. Up to eight connections take work from a queue, starting with newer ranges. The release parser recognizes names such as `v2.54.0`, `curl-8_11_0` and `go1.24.1`. Every advertised branch and tag is covered. The server sends independent packs without external delta bases. Nonlinear releases can produce overlap.
-3. For a depth-one snapshot, request the commit and trees with `blob:none`, enumerate unique blob IDs, and fetch batches on up to four connections by default. A sparse partial clone requests only root blobs. A normal shallow clone receives all blobs before returning.
+3. For a depth-one snapshot, request the commit and trees with `blob:none`, enumerate unique blob IDs, and fetch batches on up to four connections by default. A sparse partial clone requests only root blobs. Eligible checkouts decode ordinary blobs and write private files as packets arrive. Another request can start while the previous pack finishes validation and delta resolution. A normal shallow clone receives all blobs before returning.
 4. Index each pack using a memory mapping, independent zlib streams and parallel delta families. Verify the pack checksum, object counts, offsets and object IDs, then emit a sorted v2 index. If a format or memory bound is unsupported, feed the same received bytes to Git's indexer. The native indexer accepts OFS deltas, objects up to 64 MiB and packs below 2 GiB. Its total object and expansion budgets are also bounded.
-5. Write refs, upstream tracking and shallow boundaries. For full clones, record typed object links while indexing and verify the graph across all packs. If the graph exceeds its 96 MiB table or cannot be checked, run Git's connectivity traversal. Shallow snapshots also use Git for connectivity. Build a worktree and index in parallel on the uncomplicated path. On APFS, identical regular files with the same mode share blocks by copy-on-write while retaining independent inodes. For complex attributes, names or filesystem behavior, use Git's checkout with four workers. Publish only after the synchronous work finishes.
+5. Write refs, upstream tracking and shallow boundaries. For full clones, record typed object links while indexing and verify the graph across all packs. If the graph exceeds its 96 MiB table or cannot be checked, run Git's connectivity traversal. Shallow snapshots also use Git for connectivity. Build a worktree and index in parallel on the uncomplicated path. On the separate APFS checkout path, identical regular files with the same mode share blocks by copy-on-write while retaining independent inodes. For complex attributes, names or filesystem behavior, use Git's checkout with four workers. Publish only after the synchronous work finishes.
 
 A treeless path lookup uses a different property of Git's object filters. A direct object request survives the `tree:0` traversal filter. Starting from the commit's tree ID, the client walks just the requested path. In a live repository, Git's promisor indexer handles concurrent object publication. No GitHub REST token or virtual filesystem driver is needed.
 
@@ -187,13 +189,13 @@ The idea of fetching data on open comes from [VFS for Git](https://github.com/mi
 | `TACHYON_NO_APFS=1` | Write each regular file separately on macOS |
 | `TACHYON_GIT_INDEX=1` | Stream packs to installed Git for indexing |
 | `TACHYON_GIT_CHECKOUT=1` | Use Git to populate the worktree |
-| `TACHYON_FUSED=1` | Experimental on this branch. Write eligible depth-one files from the pack indexer's buffers. Requires multiple lanes. [Local measurements](benchmarks/FUSED.md) |
-| `TACHYON_PACKETS=1` | With `TACHYON_FUSED=1`, start decoding ordinary objects during download and schedule the next request before indexing finishes. [Hosted measurements](benchmarks/PACKETS.md) |
+| `TACHYON_FUSED=0` | Disable the default combined pack indexing and file writing for eligible multi-lane depth-one and worktree-first clones. [Local measurements](benchmarks/FUSED.md) |
+| `TACHYON_PACKETS=0` | Wait for each pack to finish downloading before decoding. Keep combined indexing and file writing enabled. [Hosted measurements](benchmarks/PACKETS.md) |
 | `TACHYON_PREFETCH=path/to/file` | Request one known file while cloning with `--depth=1 --filter=tree:0 --no-checkout`. This is optional |
 
 ## Other targets
 
-On Linux arm64 and x86-64, this branch can build both programs with FTLC 0.5.2. The [Linux experiment](benchmarks/FTLC-LINUX.md) includes 20 hosted checkout comparisons per strategy. You need Make, Git, `/usr/bin/curl`, tar and sha256sum. The tests also use Python 3.
+On Linux arm64 and x86-64, build both programs with FTLC 0.5.2. The [Linux experiment](benchmarks/FTLC-LINUX.md) includes 20 hosted checkout comparisons per strategy. You need Make, Git, `/usr/bin/curl`, tar and sha256sum. The tests also use Python 3.
 
 ```sh
 make ENGINE=ftlc bootstrap
@@ -202,7 +204,7 @@ make -j2 ENGINE=ftlc test test-http
 ENGINE=ftlc tools/package-linux.sh
 ```
 
-The bootstrap downloads the pinned compiler and zlib sources into the build directory and verifies both SHA-256 checksums. FTLC compiles the CLI, I/O engine, SHA1DC and the required zlib code into static Linux executables. The engine runs system curl for HTTPS and uses installed Git for delegated operations. The packaged v0.2.0 release and the default Linux source build still use a system C++ compiler for the helper.
+The bootstrap downloads the pinned compiler and zlib sources into the build directory and verifies both SHA-256 checksums. FTLC compiles the CLI, I/O engine, SHA1DC and the required zlib code into static Linux executables. The engine runs system curl for HTTPS and uses installed Git for delegated operations. This is the configuration used for the v0.3.0 Linux packages.
 
 For that default build, install a C++23 compiler, Make, Git, Python 3, curl, zlib, OpenSSL and libcurl development packages. On an architecture without an FTLC build or an emulator missing required CPU instructions, `make BUILD=build-portable FTLC=c++` builds both C++ programs with the host compiler.
 

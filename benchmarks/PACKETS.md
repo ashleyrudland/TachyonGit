@@ -84,7 +84,7 @@ The timer brackets the Action step, including step transitions, client startup, 
 
 ## Reproduce
 
-Run on this branch with GitHub CLI authentication. The workflow resolves current public tips, so a later run may use different commits. Exact measured revisions are in the published JSON.
+Use GitHub CLI authentication. The original run used the experiment branch at the revision linked above. The workflow resolves current public tips, so a later run may use different commits. Exact measured revisions are in the published JSON.
 
 ```sh
 gh workflow run benchmark.yml --ref codex/linux-ftlc-checkout-lab -f suite=all -f variant=packets -f samples=2
@@ -94,8 +94,8 @@ python3 -B benchmarks/ftlc_report.py "build/$RUN" --run-id "$RUN" --samples 2 --
 python3 -B benchmarks/packet_chart.py build/packets.json build/packet-comparison.svg
 ```
 
-To try the multi-pack path locally with a [source build](../GUIDE.md#other-targets), run the following command. The released installer and Action do not enable this experiment.
+Starting with v0.3.0, eligible multi-lane checkouts use the packet reader by default. To trace it with an [installed client](../GUIDE.md#install-a-release), run the following command.
 
 ```sh
-TACHYON_FUSED=1 TACHYON_PACKETS=1 TACHYON_TRACE=1 build/tgit clone --depth=1 --no-tags https://github.com/git/git.git
+TACHYON_TRACE=1 tgit clone --depth=1 --no-tags https://github.com/git/git.git
 ```

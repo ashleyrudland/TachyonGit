@@ -2,41 +2,37 @@
 
 *A tachyon is a hypothetical particle that travels faster than light.*
 
-**Start editing while Git history downloads.** On an Apple M2 Pro, Git cloned [its own repository](https://github.com/git/git) in **112.70s**. With background history, `tgit` made the files editable in **5.06s** (**22.26× sooner**) and finished in **50.20s**.
+**Start editing while Git history downloads.** In a v0.2.0 test on an Apple M2 Pro, Git cloned [its own repository](https://github.com/git/git) in **112.70s**. With background history, `tgit` made the files editable in **5.06s** (**22.26× sooner**) and finished in **50.20s**.
 
-[`tgit` v0.2.0](https://github.com/ashleyrudland/TachyonGit/releases/tag/v0.2.0) is a C++23 client built with [FTLC](https://github.com/rysana-os/ftlc) on Apple silicon and FTLC plus GCC on Linux. It downloads objects in parallel for supported public GitHub HTTPS clones. Your installed Git handles GitLab, Bitbucket, SSH, private repos and most other commands.
+[`tgit` v0.3.0](https://github.com/ashleyrudland/TachyonGit/releases/tag/v0.3.0) writes files as Git packets arrive for eligible depth-one clones. It’s built in C++23 with [FTLC](https://github.com/rysana-os/ftlc) on Apple silicon and Linux, and Apple Clang on Intel Mac. It accelerates public GitHub HTTPS clones. Your installed Git handles private repos, SSH, GitLab, Bitbucket and most other commands.
 
 ## Install
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ashleyrudland/TachyonGit/v0.2.0/install.sh | sh -s -- --git
+curl -fsSL https://raw.githubusercontent.com/ashleyrudland/TachyonGit/v0.3.0/install.sh | sh -s -- --git
 export PATH="$HOME/.local/bin:$PATH"
-TACHYON_WORKTREE_FIRST=parallel git clone https://github.com/git/git.git
+git clone --depth=1 https://github.com/git/git.git
 ```
 
 On [macOS and Linux](GUIDE.md#install-a-release), `--git` adds a `git` link alongside `tgit` without replacing system Git. Use `| sh` for `tgit` alone. Save the PATH line in your shell profile to keep it.
 
-Plain `tgit clone` waits for full history. In parallel mode you can edit and commit right away. `tgit log` waits for the download. Other tools see a shallow repo until it finishes.
+Plain `git clone` still waits for full history. To start editing while history downloads, use `TACHYON_WORKTREE_FIRST=parallel git clone <url>`. You can edit and commit right away. `tgit log` waits for the download. Other tools see a shallow repo until it finishes.
 
 ## GitHub Actions
 
-**2.84× faster overall · 40 wins in 40 paired checkouts · 20 repositories**
-
-This branch’s experimental C++23 client, built with FTLC on Linux, writes files as Git packets arrive. On fresh GitHub-hosted runners, total time for depth-one checkouts fell from **719.4s to 253.2s**. The median speedup was **2.23×**.
-
-![GitHub Actions depth-one checkout times and speedups for 20 repositories](benchmarks/packet-comparison.svg)
-
-Each project ran twice at the same commit with the order reversed. All 80 checkouts passed offline Git integrity checks. Including the experimental client’s setup and compilation on each runner, the overall speedup was **2.42×**.
-
-[Timings and method](benchmarks/PACKETS.md) · [Workflow run](https://github.com/ashleyrudland/TachyonGit/actions/runs/52510563756) · [Earlier experiments](benchmarks/FTLC-LINUX.md)
-
-### Released Action
-
 ```yaml
-- uses: ashleyrudland/TachyonGit@v0.2.0
+- uses: ashleyrudland/TachyonGit@v0.3.0
 ```
 
-The release keeps the inputs and outputs of `actions/checkout@v7`. It accelerates pinned public depth-one checkouts on fresh GitHub-hosted Linux x64 runners and delegates other configurations to the official Action. The packet reader above is available in [source builds of this branch](benchmarks/PACKETS.md#reproduce). It is outside the v0.2.0 release.
+No extra inputs. On fresh GitHub-hosted Linux x64 and ARM64 runners, TachyonGit prepares files and the index during eligible pinned, public depth-one fetches. The official `actions/checkout@v7` handles credentials, the final branch checkout, cleanup and [other configurations](GUIDE.md#github-actions).
+
+**Packet engine benchmark · 2.84× faster overall · 40 wins in 40 pairs**
+
+The [pre-release benchmark](benchmarks/PACKETS.md) used a bundled FTLC client on 20 public repositories. Total time fell from **719.4s to 253.2s**. The published Action downloads a verified archive and runs the official checkout wrapper, so its timings can differ.
+
+![Bundled packet engine compared with GitHub Actions checkout at depth one](benchmarks/packet-comparison.svg)
+
+[Timing details](benchmarks/PACKETS.md) · [Workflow run](https://github.com/ashleyrudland/TachyonGit/actions/runs/52510563756) · [Earlier experiments](benchmarks/FTLC-LINUX.md)
 
 <details>
 <summary><strong>v0.2.0 results · 1.57× median speedup · 32 of 40 wins</strong></summary>
@@ -49,7 +45,7 @@ The release keeps the inputs and outputs of `actions/checkout@v7`. It accelerate
 
 ## Cloning on a Mac
 
-One fresh clone per mode of `git/git` on an Apple M2 Pro. All three had identical refs, indexes and [427,041 reachable objects](benchmarks/desktop-v0.2.0.json).
+One fresh v0.2.0 clone per mode of `git/git` on an Apple M2 Pro. All three had identical refs, indexes and [427,041 reachable objects](benchmarks/desktop-v0.2.0.json).
 
 | Mode | Files editable | Full history | Full clone speedup |
 | --- | ---: | ---: | ---: |
