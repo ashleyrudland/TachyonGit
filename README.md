@@ -2,14 +2,14 @@
 
 *A tachyon is a hypothetical particle that travels faster than light.*
 
-**Start editing while Git history downloads.** On an Apple M2 Pro, Git cloned its own repo in **85.79s**. With background history, `tgit` made the files editable in **3.50s** (**24.49×** sooner) and finished in **45.97s** (**1.87×** faster).
+**Start editing while Git history downloads.** In an earlier Apple M2 Pro trial, Git cloned its own repo in **85.79s**. With background history, `tgit` made the files editable in **3.50s** (**24.49×** sooner) and finished in **45.97s** (**1.87×** faster).
 
-`tgit` is a C++23 Git client built with [FTLC](https://github.com/rysana-os/ftlc). [Source builds](GUIDE.md#build-on-apple-silicon) use FTLC throughout on Apple silicon and pair it with a system C++ compiler on Linux. It downloads objects in parallel for supported public GitHub HTTPS clones. Your installed Git handles GitLab, Bitbucket, SSH, private repos and most other commands.
+`tgit` is a C++23 Git client built with [FTLC](https://github.com/rysana-os/ftlc). [v0.2.0](https://github.com/ashleyrudland/TachyonGit/releases/tag/v0.2.0) uses FTLC throughout on Apple silicon and pairs it with a system C++ compiler on Linux. It downloads objects in parallel for supported public GitHub HTTPS clones. Your installed Git handles GitLab, Bitbucket, SSH, private repos and most other commands.
 
 ## Install
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ashleyrudland/TachyonGit/v0.1.0/install.sh | sh -s -- --git
+curl -fsSL https://raw.githubusercontent.com/ashleyrudland/TachyonGit/v0.2.0/install.sh | sh -s -- --git
 export PATH="$HOME/.local/bin:$PATH"
 TACHYON_WORKTREE_FIRST=parallel git clone https://github.com/git/git.git
 ```
@@ -22,7 +22,7 @@ Plain `tgit clone` waits for full history. In parallel mode you can edit and com
 
 ![Eight cold clones on Apple M2 Pro. Editing started earlier in all eight. Full history finished faster in six.](benchmarks/clone-comparison.svg)
 
-Across eight matched trials, files were editable **16.74× sooner** at the median. Full history took longer on Vue and Deno. With `TACHYON_WORKTREE_FIRST=lazy`, Redis was editable in **1.96s** versus **170.42s** for a full Git clone (**87.13×**). Lazy mode fetches history on first use.
+Across eight matched trials before v0.2.0, files were editable **16.74× sooner** at the median. Full history took longer on Vue and Deno. With `TACHYON_WORKTREE_FIRST=lazy`, Redis was editable in **1.96s** versus **170.42s** for a full Git clone (**87.13×**). Lazy mode fetches history on first use.
 
 <details>
 <summary><strong>All 20 repositories · times and speedups</strong></summary>
@@ -61,12 +61,12 @@ A dash means no measurement. † Stopped before completion. ‡ Ruby finished, b
 ## GitHub Actions
 
 ```yaml
-- uses: ashleyrudland/TachyonGit@v0.1.0
+- uses: ashleyrudland/TachyonGit@v0.2.0
 ```
 
 Keeps the inputs and outputs of `actions/checkout@v7`. On fresh GitHub-hosted Linux x64 runners, `tgit` can fetch a pinned public commit at depth one. Other configurations use the official checkout action.
 
-**1.64× median speedup** across 40 paired checkouts on 20 repos. `tgit` won 29 pairs and cut total checkout time by **23.2%**. Chromium went from **140.2s to 67.2s**. LLVM was slower.
+The previous release (v0.1.0) achieved a **1.64× median speedup** across 40 paired checkouts on 20 repos. `tgit` won 29 pairs and cut total checkout time by **23.2%**. Chromium went from **140.2s to 67.2s**. LLVM was slower.
 
 <details>
 <summary><strong>Compare all 20 repos on GitHub Actions</strong></summary>

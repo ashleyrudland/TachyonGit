@@ -1,6 +1,6 @@
 #!/bin/sh
-# Install the public v0.1.0 release without changing shell profiles or system Git.
-#   curl -fsSL https://raw.githubusercontent.com/ashleyrudland/TachyonGit/v0.1.0/install.sh | sh
+# Install the public v0.2.0 release without changing shell profiles or system Git.
+#   curl -fsSL https://raw.githubusercontent.com/ashleyrudland/TachyonGit/v0.2.0/install.sh | sh
 # Append -s -- --git to sh to also add a Git-compatible link in the same bin.
 set -eu
 
@@ -19,7 +19,7 @@ fetch() {
 exists() { [ -e "$1" ] || [ -L "$1" ]; }
 
 main() {
-    version=v0.1.0
+    version=v0.2.0
     url=https://github.com/ashleyrudland/TachyonGit/releases/download/$version
     prefix=${HOME:?HOME is required}/.local
     shim=no

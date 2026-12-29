@@ -67,7 +67,7 @@ cp "$ASSETS/${3##*/}" "$2"
     web = dict(env, PATH=f"{root}:{env['PATH']}", DOWNLOADS=str(downloads), ASSETS=str(assets))
     del web["TACHYON_RELEASE_DIR"]
     install(web)
-    url = f"https://github.com/ashleyrudland/TachyonGit/releases/download/v0.1.0/{name}"
+    url = f"https://github.com/ashleyrudland/TachyonGit/releases/download/v0.2.0/{name}"
     assert sorted(downloads.read_text().splitlines()) == [url, url + ".sha256"]
     bin_dir = home / ".local/bin"
     tgit = bin_dir / "tgit"

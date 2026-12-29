@@ -12,9 +12,9 @@ import sys
 import tempfile
 
 GIT = "/usr/bin/git"
-RELEASE = "https://github.com/ashleyrudland/TachyonGit/releases/download/v0.1.0"
+RELEASE = "https://github.com/ashleyrudland/TachyonGit/releases/download/v0.2.0"
 ASSET = "TachyonGit-Linux-x86_64.tar.gz"
-DIGEST = "c618ca64016f78f2165dc76e939c3c3a0752b21cc9ffd27bac1d7b8114f64870"
+DIGEST = "4089f6ed369a8604a4715a377496d2a837f3898e84bb7323a741b923684652ed"
 PREFIX = ["-c", "protocol.version=2", "fetch", "--no-tags", "--prune", "--no-recurse-submodules"]
 TRANSPORT_ENV = {
     "GIT_ALLOW_PROTOCOL", "GIT_PROTOCOL_FROM_USER", "GIT_PROXY_COMMAND",

@@ -9,7 +9,7 @@ TachyonGit is an experimental C++23 client for public GitHub repositories. Its d
 The [installer](install.sh) supports macOS 14+ and Linux on arm64 and x86-64. It needs Git, curl, tar and either `sha256sum` or `shasum`. The Linux packages target Ubuntu 24.04 with glibc, libstdc++, libcurl, zlib and OpenSSL 3. On older distributions or CPUs, build from source. The Mac package is ad-hoc signed and has no Apple notarization.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ashleyrudland/TachyonGit/v0.1.0/install.sh -o install-tgit.sh
+curl -fsSL https://raw.githubusercontent.com/ashleyrudland/TachyonGit/v0.2.0/install.sh -o install-tgit.sh
 less install-tgit.sh
 sh install-tgit.sh --git
 export PATH="$HOME/.local/bin:$PATH"
@@ -27,7 +27,7 @@ To bypass the client, use `TACHYON_DISABLE=1 git ...` or invoke your backing Git
 permissions:
   contents: read
 steps:
-  - uses: ashleyrudland/TachyonGit@v0.1.0
+  - uses: ashleyrudland/TachyonGit@v0.2.0
     id: checkout
     with:
       persist-credentials: false
@@ -36,13 +36,15 @@ steps:
 
 The composite action forwards the [checkout v7.0.1](https://github.com/actions/checkout/tree/v7.0.1) inputs, including `token`, `ref`, `path` and `fetch-depth`. The official action handles access checks, credentials, the working tree and post-job cleanup. The usual `commit` and `ref` outputs are preserved. The additional `mode` output is `native` or `fallback`.
 
-The native path needs a fresh GitHub-hosted Linux x64 destination, HTTPS on github.com and a known depth-one commit. A normal push supplies the commit automatically. For another public repository, specify its full 40-character SHA as `ref`. Only the nested checkout step sees the fetch adapter. It verifies the Linux runtime against a pinned SHA-256 digest and requests public objects anonymously. If the repository requires authentication, the official Git fetch handles it. A fallback after a failed transfer can add time. In v0.1.0 the native client retries a single pack once for libcurl timeouts, partial files or receive errors. A separate HTTP/2 stream error goes straight to Git.
+The native path needs a fresh GitHub-hosted Linux x64 destination, HTTPS on github.com and a known depth-one commit. A normal push supplies the commit automatically. For another public repository, specify its full 40-character SHA as `ref`. Only the nested checkout step sees the fetch adapter. It verifies the Linux runtime against a pinned SHA-256 digest and requests public objects anonymously. If the repository requires authentication, the official Git fetch handles it. A fallback after a failed transfer can add time. The native client retries a single pack once for libcurl timeouts, partial files or receive errors. A separate HTTP/2 stream error goes straight to Git.
 
 Full history (`fetch-depth: 0`), named branches without a known commit, SSH, tags, LFS, filters, sparse checkout, submodules and other runner platforms use the official fetch. The action never postpones history beyond the requested depth. Performance on CI differs from a full desktop clone because the default checkout already limits history.
 
 To reproduce the [hosted comparison](benchmarks/ACTIONS.md), run the [benchmark workflow](.github/workflows/benchmark.yml) with suite `all` and two samples. It reverses the order for the second sample. Download the artifacts from that run and summarize them locally.
 
 ```sh
+gh workflow run benchmark.yml --ref v0.2.0 -f suite=all -f samples=2
+# After the workflow completes, set RUN_ID to its run number from the URL.
 gh run download "$RUN_ID" -D "pairs-$RUN_ID"
 PYTHONPATH=benchmarks python3 -B -c 'from large import REPOS; print("\n".join(REPOS))' > expected.txt
 python3 -B benchmarks/actions_report.py "pairs-$RUN_ID" --samples 2 --expected-repos expected.txt
@@ -68,7 +70,7 @@ On Apple silicon the default source build uses FTLC for both executables and the
 | Intel Mac slice | Apple Clang | Apple Clang |
 | Linux arm64 and x86-64 | FTLC | System C++ compiler |
 
-The installer and GitHub Action above still use v0.1.0. Build the current source to try the [runtime improvements](benchmarks/RUNTIME.md).
+[v0.2.0](https://github.com/ashleyrudland/TachyonGit/releases/tag/v0.2.0) includes the [clone and checkout improvements](benchmarks/RUNTIME.md) on all three platforms. The GitHub Action verifies the Linux x86-64 archive against its pinned digest.
 
 ### Universal Mac archive
 
