@@ -2,6 +2,8 @@
 """Exercise the FTLC frontend and real Git wire protocol against a local upload-pack."""
 import os
 from pathlib import Path
+import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -249,6 +251,62 @@ def check_history(base, source):
     print("Branched history, thin bases, full reachability and failed ranges passed.")
 
 
+def check_parallel_cleanup(base):
+    # Hold checkout open until Git rejects the ref update or the parent is
+    # cancelled. A marker from each child proves both workers actually ran.
+    client = base / "tachyon"
+    shutil.copy2(CLIENT, client)
+    helper = base / "tachyon-io"
+    helper.write_text("""#!/bin/sh
+if test "$1" = checkout; then
+    echo $$ > "$HOME/checkout.pid"
+    exec sleep 30
+fi
+exec "$TEST_HELPER" "$@"
+""")
+    helper.chmod(0o755)
+    guard = base / "hold-refs"
+    guard.write_text("""#!/bin/sh
+if test "$1" = -C && test "$3" = update-ref; then
+    until test -s "$HOME/checkout.pid"; do sleep 0.02; done
+    echo $$ > "$HOME/refs.pid"
+    if test "$TEST_STOP" = 1; then exec sleep 30; fi
+    exit 1
+fi
+exec "$TEST_GUARD" "$@"
+""")
+    guard.chmod(0o755)
+    markers = [base / "checkout.pid", base / "refs.pid"]
+    for stop in (False, True):
+        env = dict(os.environ, TACHYON_GIT=str(guard), TEST_GUARD=os.environ["TACHYON_GIT"],
+                   TEST_HELPER=str(CLIENT.with_name("tachyon-io")), TEST_STOP=str(int(stop)))
+        proc = subprocess.Popen([client, "clone", "-q", URL, "overlap"], cwd=base, env=env,
+                                start_new_session=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        try:
+            if stop:
+                for _ in range(500):
+                    if (markers[1].exists() and markers[1].stat().st_size) or proc.poll() is not None:
+                        break
+                    time.sleep(0.02)
+                assert markers[1].exists(), "ref update never overlapped checkout"
+                proc.terminate()
+            _, err = proc.communicate(timeout=10)
+            assert proc.returncode == (143 if stop else 97), err
+            assert not (base / "overlap").exists() and not list(base.glob(".tachyon-*"))
+            for marker in markers:
+                try:
+                    os.kill(int(marker.read_text()), 0)
+                except ProcessLookupError:
+                    marker.unlink()
+                else:
+                    raise AssertionError(f"{marker.name} worker survived clone failure")
+        finally:
+            if proc.poll() is None:
+                os.killpg(proc.pid, signal.SIGKILL)
+                proc.wait()
+    print("Ref failure and cancellation both reaped the parallel checkout and discarded the stage.")
+
+
 def compatibility(base, source):
     # The replacement binary checks the argument boundaries, exit status, and
     # stdin preservation of Git's remaining command surface.
@@ -288,6 +346,18 @@ def compatibility(base, source):
         run(base, CLIENT, "clone", "-q", URL, "failed", code=97, env={
             "GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": key, "GIT_CONFIG_VALUE_0": "always" if key == "branch.autoSetupRebase" else "1",
         })
+    run(base, CLIENT, "clone", "-q", URL, "failed", code=97, env={
+        "GIT_CONFIG_COUNT": "2", "GIT_CONFIG_KEY_0": "hook.test.event",
+        "GIT_CONFIG_VALUE_0": "reference-transaction", "GIT_CONFIG_KEY_1": "hook.test.command",
+        "GIT_CONFIG_VALUE_1": "true",
+    })
+    # Git expands includes before the client decides which URL lookups to run.
+    included = base / "included"
+    config = base / "global"
+    config.write_text("[include]\n    path = included\n")
+    for prefix, expected in (("https://github.com/", 1), ("https://example.invalid/", 0)):
+        included.write_text(f'[url "file:///fixture/"]\n    insteadOf = {prefix}\n')
+        run(base, helper, "check", GIT, base, URL, code=expected, env={"GIT_CONFIG_GLOBAL": str(config)})
     assert not (base / "failed").exists() and not list(base.glob(".tachyon-*"))
     ready = base / "ready"
     proc = subprocess.Popen([CLIENT, "clone", "-q", URL, "interrupted"], cwd=base,
@@ -332,6 +402,7 @@ def main():
         check_clones(base, source)
         check_pinned(base, source)
         compatibility(base, source)
+        check_parallel_cleanup(base)
         check_history(base, source)
 
 

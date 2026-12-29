@@ -48,7 +48,10 @@ void upload_pack(const std::string& endpoint, const std::string& request, const 
     File in(tmpfile(), close_file), out(tmpfile(), close_file);
     if (!source || !in || !out || fwrite(body.data(), 1, body.size(), in.get()) != body.size())
         throw std::runtime_error("fixture unavailable");
-    rewind(in.get());
+    // The child reads the descriptor directly. FTLC's buffered rewind alone
+    // can leave the kernel file position at the end of the request.
+    if (fflush(in.get()) || lseek(fileno(in.get()), 0, SEEK_SET) < 0)
+        throw std::runtime_error("cannot rewind fixture input");
     auto pid = fork();
     if (pid == 0) {
         if (dup2(fileno(in.get()), 0) == -1 || dup2(fileno(out.get()), 1) == -1) _exit(127);

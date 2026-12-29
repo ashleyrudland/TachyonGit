@@ -264,7 +264,9 @@ void create_entry(Parent& parent, Entry& entry, const Decoded* blob) {
             FD file(openat(dir, name, new_file, entry.mode == executable ? 0777 : 0666));
             entry.created = true;
             write_all(file.fd, blob->data);
+            check(fstat(file.fd, &entry.info) == 0);
             file.finish();
+            return;
         }
     }
     entry.created = true;
@@ -287,7 +289,7 @@ void parallel_batches(size_t count, size_t batch, Task task) {
             failed.store(true);
         }
     };
-    auto threads = std::clamp<size_t>(std::thread::hardware_concurrency(), 1, 8);
+    auto threads = std::clamp<size_t>(std::thread::hardware_concurrency(), 1, 6);
     std::vector<std::jthread> workers;
     for (size_t i = 1; i < threads && i * batch < count; ++i) workers.emplace_back(worker);
     worker();
@@ -321,12 +323,26 @@ bool clone_entry(Parent& source, Parent& target, const Entry& original, Entry& c
 #endif
 
 void populate(int root, const fs::path& git, Plan& plan) {
-    Parent parent(root);
-    for (auto& folder : plan.dirs) {
-        if (folder.path.empty()) continue;
-        auto [dir, name] = parent.locate(folder.path);
-        check(mkdirat(dir, name, 0777) == 0);
-        folder.created = true;
+    // Plan expands trees in breadth-first order. Siblings can be created
+    // concurrently once the preceding level has been joined.
+    for (size_t start = 1, depth = 0; start < plan.dirs.size(); ++depth) {
+        auto stop = start;
+        while (stop < plan.dirs.size()) {
+            const auto& path = plan.dirs[stop].path;
+            if (static_cast<size_t>(std::count(path.begin(), path.end(), '/')) != depth) break;
+            ++stop;
+        }
+        check(start < stop);
+        parallel_batches(stop - start, 32, [&](size_t first, size_t end) {
+            Parent parent(root);
+            for (auto i = start + first; i < start + end; ++i) {
+                auto& folder = plan.dirs[i];
+                auto [dir, name] = parent.locate(folder.path);
+                check(mkdirat(dir, name, 0777) == 0);
+                folder.created = true;
+            }
+        });
+        start = stop;
     }
 
     // Index order is immutable. Use a separate work list and only share

@@ -104,7 +104,7 @@ bool import_history(const char* git, int fd, const char* client) {
     if (!mkdtemp(tmp)) return false;
     struct Cleanup {
         const char* path;
-        ~Cleanup() { std::error_code ec; fs::remove_all(path, ec); }
+        ~Cleanup() { std::error_code ec; std::filesystem::remove_all(path, ec); }
     } cleanup{tmp};
     fs::path stage = fs::path(tmp) / "remote";
     fs::path db = stage / ".git";

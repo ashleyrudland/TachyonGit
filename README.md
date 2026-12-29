@@ -4,7 +4,7 @@
 
 **Start editing while Git history downloads.** On an Apple M2 Pro, Git cloned its own repo in **85.79s**. With background history, `tgit` made the files editable in **3.50s** (**24.49×** sooner) and finished in **45.97s** (**1.87×** faster).
 
-`tgit` is a C++23 Git client built with [FTLC](https://github.com/rysana-os/ftlc). It downloads objects in parallel for supported public GitHub HTTPS clones. Your installed Git handles GitLab, Bitbucket, SSH, private repos and most other commands.
+`tgit` is a C++23 Git client built with [FTLC](https://github.com/rysana-os/ftlc). [Source builds](GUIDE.md#build-on-apple-silicon) use FTLC throughout on Apple silicon and pair it with a system C++ compiler on Linux. It downloads objects in parallel for supported public GitHub HTTPS clones. Your installed Git handles GitLab, Bitbucket, SSH, private repos and most other commands.
 
 ## Install
 

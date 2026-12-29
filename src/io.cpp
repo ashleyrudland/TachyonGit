@@ -120,10 +120,9 @@ void check(const string& git, const string& cwd, const string& url, bool existin
         require(n == 0, "failed to inspect configuration");
         return data;
     };
-    require(query({"ls-remote", "--get-url", url}) == url + "\n", "URL rewrite configured");
-    // Let Git apply URL matching rules (wildcards, case and path prefixes).
-    // Exit 1 means "no match". Never log a matching HTTP header or proxy.
-    query({"config", "--get-urlmatch", "http", url}, 1);
+    // Git expands includes and environment overrides. Decide from the
+    // resolved key names whether the URL-specific lookups can match.
+    bool check_url = existing, check_http = existing;
     auto keys = query({"config", "--null", "--list", "--name-only"});
     size_t begin = 0;
     while (begin < keys.size()) {
@@ -131,6 +130,8 @@ void check(const string& git, const string& cwd, const string& url, bool existin
         require(end != string::npos, "invalid config record");
         auto key = string_view(keys).substr(begin, end - begin);
         begin = end + 1;
+        if (key.starts_with("url.") || key.starts_with("remote.")) check_url = true;
+        if (key.starts_with("http.")) check_http = true;
         if (existing && (key == "remote.origin.url" || key == "remote.origin.fetch" ||
             key == "remote.origin.promisor" || key == "remote.origin.partialclonefilter" ||
             (key.starts_with("branch.") && (key.ends_with(".remote") || key.ends_with(".merge")))))
@@ -140,11 +141,15 @@ void check(const string& git, const string& cwd, const string& url, bool existin
                                    "core.safecrlf", "core.vfs", "core.sharedrepository",
                                    "fsck.", "filter.", "includeif.", "remote.origin.", "submodule.",
                                    "urlmatch.", "init.templatedir", "init.defaultobjectformat",
-                                   "init.defaultrefformat", "core.hookspath", "core.attributesfile",
+                                   "init.defaultrefformat", "hook.", "core.hookspath", "core.attributesfile",
                                    "core.autocrlf", "core.symlinks", "core.sparsecheckout",
                                    "core.fsmonitor", "core.alternaterefscommand", "core.worktree"})
             require(!key.starts_with(prefix), "nonstandard Git configuration");
     }
+    if (check_url)
+        require(query({"ls-remote", "--get-url", url}) == url + "\n", "URL rewrite configured");
+    // URL-scoped options still use Git's own matching and precedence.
+    if (check_http) query({"config", "--get-urlmatch", "http", url}, 1);
 }
 
 // The pipe bounds memory and overlaps HTTP, zlib, verification and writes.

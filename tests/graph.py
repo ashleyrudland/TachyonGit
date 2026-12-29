@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def build_driver(tmp):
     build = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else tmp
+    if (build / "graph-driver").is_file():
+        return build / "graph-driver"
     objects = [build / "sha1.o", build / "ubc_check.o"]
     if not all(obj.is_file() for obj in objects):
         objects = [tmp / obj.name for obj in objects]

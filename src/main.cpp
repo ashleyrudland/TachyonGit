@@ -1,6 +1,7 @@
 // C++23 / FTLC. Owns Git argv compatibility and the clone transaction.
 // Only the companion process links host libraries.
 #include <cerrno>
+#include <fcntl.h>
 #include <chrono>
 #include <cstdio>
 #include <csignal>
@@ -24,10 +25,13 @@ using Args = std::vector<string>;
 // parent by stopping its worker, then unwind the private stage normally.
 volatile std::sig_atomic_t stopped = 0;
 volatile std::sig_atomic_t worker = 0;
+volatile std::sig_atomic_t checkout_worker = 0;
 void cancel(int sig) {
     int saved = errno;
     stopped = sig;
     auto pid = worker;
+    if (pid > 0) kill(pid, sig);
+    pid = checkout_worker;
     if (pid > 0) kill(pid, sig);
     errno = saved;
 }
@@ -70,47 +74,89 @@ std::vector<char*> arguments(const Args& args) {
 }
 
 // Never ask a shell to interpret Git arguments or a ref supplied by a peer.
-string run(const Args& args) {
-    if (stopped) throw std::runtime_error("clone cancelled");
-    auto av = arguments(args);
-    int pipes[2];
-    if (pipe(pipes) < 0) throw std::runtime_error("pipe failed");
-    auto child = fork();
-    if (child == 0) {
-        close(pipes[0]);
-        if (dup2(pipes[1], STDOUT_FILENO) < 0) _exit(127);
-        close(pipes[1]);
-        execv(av[0], av.data());
-        _exit(127);
+// Checkout and Git's reference work can run concurrently. Both workers
+// are owned by the parent and must finish before the stage is published.
+class Child {
+    volatile std::sig_atomic_t& slot;
+    int output = -1;
+    pid_t pid = -1;
+
+    int wait() {
+        int status;
+        pid_t result;
+        do { result = waitpid(pid, &status, 0); } while (result == -1 && errno == EINTR);
+        slot = 0;
+        pid = -1;
+        return result < 0 ? -1 : status;
     }
-    close(pipes[1]);
-    if (child < 0) {
-        close(pipes[0]);
-        throw std::runtime_error("fork failed");
-    }
-    worker = child;
-    if (stopped) kill(child, stopped);
-    string out;
-    char block[16384];
-    bool failed = false;
-    for (;;) {
-        auto n = read(pipes[0], block, sizeof block);
-        if (n < 0 && errno == EINTR) continue;
-        if (n <= 0 || out.size() + n > 64 * 1024 * 1024) {
-            failed = n != 0;
-            break;
+
+public:
+    explicit Child(volatile std::sig_atomic_t& active) : slot(active) {}
+    Child(const Child&) = delete;
+    Child& operator=(const Child&) = delete;
+    ~Child() {
+        if (output >= 0) close(output);
+        if (pid > 0) {
+            kill(pid, SIGTERM);
+            wait();
         }
-        out.append(block, n);
     }
-    close(pipes[0]);
-    int status = 0;
-    pid_t result;
-    do { result = waitpid(child, &status, 0); } while (result == -1 && errno == EINTR);
-    worker = 0;
-    if (stopped) throw std::runtime_error("clone cancelled");
-    if (failed || result == -1 || !WIFEXITED(status) || WEXITSTATUS(status) != 0)
-        throw std::runtime_error("child command failed");
-    return out;
+
+    void start(const Args& args) {
+        if (stopped) throw std::runtime_error("clone cancelled");
+        auto av = arguments(args);
+        int fds[2];
+        if (pipe(fds) < 0) throw std::runtime_error("pipe failed");
+        output = fds[0];
+        if (fcntl(output, F_SETFD, FD_CLOEXEC) != 0) {
+            close(fds[1]);
+            throw std::runtime_error("cannot protect pipe");
+        }
+        pid = fork();
+        if (pid == 0) {
+            // Until exec, a child inherits the parent's cancellation handler.
+            // Never let it consume the signal and then launch a new command.
+            std::signal(SIGINT, SIG_DFL);
+            std::signal(SIGTERM, SIG_DFL);
+            std::signal(SIGHUP, SIG_DFL);
+            if (stopped) _exit(128 + stopped);
+            close(output);
+            if (dup2(fds[1], STDOUT_FILENO) < 0) _exit(127);
+            if (fds[1] != STDOUT_FILENO) close(fds[1]);
+            execv(av[0], av.data());
+            _exit(127);
+        }
+        close(fds[1]);
+        if (pid < 0) throw std::runtime_error("fork failed");
+        slot = pid;
+        if (stopped) kill(pid, stopped);
+    }
+
+    string finish() {
+        string out;
+        char block[16384];
+        for (;;) {
+            auto n = read(output, block, sizeof block);
+            if (n < 0 && errno == EINTR) continue;
+            if (!n) break;
+            if (n < 0 || out.size() + n > 64 * 1024 * 1024)
+                throw std::runtime_error("child output failed");
+            out.append(block, n);
+        }
+        close(output);
+        output = -1;
+        int status = wait();
+        if (stopped) throw std::runtime_error("clone cancelled");
+        if (status == -1 || !WIFEXITED(status) || WEXITSTATUS(status) != 0)
+            throw std::runtime_error("child command failed");
+        return out;
+    }
+};
+
+string run(const Args& args) {
+    Child child(worker);
+    child.start(args);
+    return child.finish();
 }
 
 struct Clone {
@@ -336,6 +382,16 @@ void clone(const Clone& spec, const string& git, const string& io) {
     mark("fetch-and-index");
     Refs refs(records, spec.action_sha);
     refs.store(fs::path(stage.path) / ".git", spec);
+    // The native reader starts from the immutable commit ID. It does not
+    // need HEAD or the remote refs. Keep hooks and pinned verification serial.
+    Child checkout(checkout_worker);
+    const bool native = !spec.no_checkout && !spec.sparse && env("TACHYON_GIT_CHECKOUT").empty();
+    const bool overlap = native && !pinned &&
+        access((stage.path + "/.git/hooks/reference-transaction").c_str(), X_OK) != 0;
+    if (overlap) {
+        checkout.start({io, "checkout", stage.path, refs.head});
+        trace("started checkout alongside ref checks");
+    }
     const string reason = "clone: from " + spec.url;
     if (pinned) {
         local({"update-ref", "--no-deref", "-m", reason, "HEAD", refs.head});
@@ -351,8 +407,8 @@ void clone(const Clone& spec, const string& git, const string& io) {
     mark("connectivity");
     if (!spec.no_checkout) {
         bool done = false;
-        if (!spec.sparse && env("TACHYON_GIT_CHECKOUT").empty()) {
-            auto result = run({io, "checkout", stage.path, refs.head});
+        if (native) {
+            auto result = overlap ? checkout.finish() : run({io, "checkout", stage.path, refs.head});
             done = result == "ok\n";
         }
         if (!done) local({"-c", "checkout.workers=4", "read-tree", "--reset", "-u", "HEAD"});
@@ -362,7 +418,7 @@ void clone(const Clone& spec, const string& git, const string& io) {
                               "--ignore-submodules=none"}).empty())
             throw std::runtime_error("pinned checkout did not match its tree");
     }
-    mark("checkout");
+    mark(overlap ? "checkout-wait" : "checkout");
     if (spec.deferred) {
         if (refs.shallow != refs.head + "\n")
             throw std::runtime_error("missing worktree-first boundary");

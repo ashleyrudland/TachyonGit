@@ -12,6 +12,7 @@
 #include <future>
 #include <memory>
 #include <new>
+#include <mutex>
 #include <span>
 #include <string_view>
 #include <thread>
@@ -157,8 +158,25 @@ struct Closure {
         std::atomic_uint flags{0};
         Digest id;
     };
-    static_assert(sizeof(Slot) * capacity <= 128 * MiB);
-    std::array<Slot, capacity> slots;
+    // Small packs should not have to initialize and walk a 96 MiB table.
+    // A given ID always probes its primary slots in the same order. Only a
+    // long collision chain needs the shared overflow table. Slots never move.
+    static constexpr size_t primary = 1 << 17;
+    static constexpr size_t local_probes = 12;
+    static_assert(sizeof(Slot) * (primary + capacity) <= 128 * MiB);
+    std::once_flag init, grow;
+    std::unique_ptr<Slot[]> slots, overflow;
+    size_t size = 0;
+
+    // The first pack fixes the layout for every concurrent indexer. A large
+    // pack goes straight to the original full-size table, with no extra probes.
+    void prepare(size_t count) {
+        std::call_once(init, [&] {
+            size = count > primary / 8 ? capacity : primary;
+            slots = std::make_unique<Slot[]>(size);
+        });
+    }
+
     std::atomic_bool valid{true};
     std::atomic_uint active{0};
 
@@ -168,15 +186,15 @@ struct Closure {
         return n;
     }
 
-    void record(const Byte* id, unsigned type, bool object) {
+    bool insert(Slot* table, size_t count, size_t probes, const Byte* id, unsigned type, bool object) {
         auto start = hash(id);
-        for (size_t probe = 0; probe < 64; ++probe) {
-            auto& slot = slots[(start + probe) & (capacity - 1)];
+        for (size_t probe = 0; probe < probes; ++probe) {
+            auto& slot = table[(start + probe) & (count - 1)];
             unsigned flags = slot.flags.load(std::memory_order_acquire);
             if (!flags && slot.flags.compare_exchange_strong(flags, writing, std::memory_order_acquire)) {
                 std::memcpy(slot.id.data(), id, slot.id.size());
                 slot.flags.store(type | (object ? present : 0), std::memory_order_release);
-                return;
+                return true;
             }
             while (flags == writing) {
                 std::this_thread::yield();
@@ -185,9 +203,16 @@ struct Closure {
             if (std::memcmp(slot.id.data(), id, slot.id.size())) continue;
             require((flags & ~present) == type);
             if (object && !(flags & present)) slot.flags.fetch_or(present, std::memory_order_relaxed);
-            return;
+            return true;
         }
-        throw Unsupported{}; // crowded table or a pathological probe chain
+        return false;
+    }
+
+    void record(const Byte* id, unsigned type, bool object) {
+        if (insert(slots.get(), size, size == primary ? local_probes : 64, id, type, object)) return;
+        require(size == primary);
+        std::call_once(grow, [&] { overflow = std::make_unique<Slot[]>(capacity); });
+        require(insert(overflow.get(), capacity, 64, id, type, object));
     }
 };
 
@@ -332,14 +357,16 @@ void parallel(size_t count, size_t workers, Task task, Closure* graph = nullptr)
 // parse as part of an entry, from offset 12 through to the exact pack trailer.
 // A false positive inside a binary blob fails that check and falls back to Git.
 size_t split(Bytes pack, size_t start, Inflater& z, Buffer& scratch) {
-    auto* out = scratch.reserve(128 * 1024);
-    size_t limit = std::min(pack.size(), start + 2 * MiB);
+    // Large source blobs can expand well beyond 128 KiB. Probe enough output
+    // to avoid collapsing adjacent stripes into one serial scan.
+    auto* out = scratch.reserve(2 * MiB);
+    size_t limit = std::min(pack.size(), start + MiB / 2);
     unsigned candidates = 0;
     for (size_t pos = start; pos + 1 < limit && candidates < 256; ++pos) {
         if (pack[pos] != 0x78 || (0x7800u + pack[pos + 1]) % 31 != 0) continue;
         ++candidates;
         auto input = pack.subspan(pos, std::min(pack.size() - pos, size_t(256 * 1024)));
-        if (auto n = z.read(input, out, 128 * 1024)) return pos + n;
+        if (auto n = z.read(input, out, 2 * MiB)) return pos + n;
     }
     return pack.size();
 }
@@ -484,6 +511,10 @@ void resolve(Bytes pack, std::vector<Entry>& entries, size_t workers, Budget& bu
         entry.sibling = base->child;
         base->child = static_cast<uint32_t>(i);
     }
+    // Start costly families first so a large base cannot strand the last worker.
+    std::sort(roots.begin(), roots.end(), [&](size_t a, size_t b) {
+        return entries[a].size > entries[b].size;
+    });
     // Re-inflate only non-deltas used as bases. Independent families have no
     // shared writes, and the delta instruction scratch space is thread-local.
     parallel(roots.size(), workers, [&](size_t i, Inflater& z, Buffer& scratch, GraphWriter& writer) {
@@ -554,12 +585,17 @@ void PackGraph::invalidate() noexcept {
 bool PackGraph::complete() const noexcept {
     if (!state_ || state_->active.load() || !state_->valid.load()) return false;
     bool any = false;
-    for (const auto& slot : state_->slots) {
-        unsigned flags = slot.flags.load(std::memory_order_acquire);
-        if (!flags) continue;
-        if (!(flags & Closure::present)) return false;
-        any = true;
-    }
+    auto check = [&](const Closure::Slot* slots, size_t count) {
+        for (size_t i = 0; i < count; ++i) {
+            unsigned flags = slots[i].flags.load(std::memory_order_acquire);
+            if (!flags) continue;
+            if (!(flags & Closure::present)) return false;
+            any = true;
+        }
+        return true;
+    };
+    if (!check(state_->slots.get(), state_->size)) return false;
+    if (state_->overflow && !check(state_->overflow.get(), Closure::capacity)) return false;
     return any && !state_->active.load() && state_->valid.load();
 }
 
@@ -580,8 +616,9 @@ bool index_pack(const fs::path& path, const fs::path& idx, PackGraph* graph) {
         require(word(4) == 2 || word(4) == 3);
         size_t count = word(8);
         require(count <= max_entries && count <= (pack.size() - 12) / 9);
-        size_t workers = std::clamp<size_t>(std::thread::hardware_concurrency(), 2, 10);
-        size_t chunks = std::min(workers * 4, 1 + pack.size() / MiB);
+        if (state) state->prepare(count);
+        size_t workers = std::clamp<size_t>(std::thread::hardware_concurrency(), 2, 12);
+        size_t chunks = std::min(workers * 4, 1 + pack.size() / (MiB / 8));
         if (chunks == 1) workers = 1;
         auto hash = std::async(workers == 1 ? std::launch::deferred : std::launch::async,
                                [pack] { return digest(pack); });

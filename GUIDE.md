@@ -60,7 +60,15 @@ make test
 
 The bootstrap script verifies the pinned [FTLC 0.5.2 release](https://github.com/rysana-os/ftlc/releases/tag/0.5.2) and places it under the build directory. The FTLC build for Apple silicon is experimental. `make FTLC=/absolute/path/to/ftlc` selects another installed compiler.
 
-FTLC compiles the C++23 command line, process control, clone transaction, reference and configuration writer. Its [source-only linking model](https://github.com/rysana-os/ftlc/blob/master/docs/start-here.md) cannot link the platform's prebuilt libraries. A second C++23 executable built with Apple Clang hosts the network, object, pack and checkout code. It also links the MIT-licensed [SHA1DC library](third_party/README.md) for incoming object verification. Keep both executables together.
+On Apple silicon the default source build uses FTLC for both executables and the bundled [SHA1DC verification library](third_party/README.md). The [Darwin bindings](src/ftlc-macos) import macOS libcurl, zlib and CommonCrypto at runtime. They depend on the arm64 calling convention and FTLC 0.5.2. Use `make ENGINE=system` to build the I/O engine with Apple Clang instead. Keep `tachyon` and `tachyon-io` together.
+
+| Source build | Command line | Network, pack and checkout engine |
+|---|---|---|
+| Apple silicon | FTLC | FTLC |
+| Intel Mac slice | Apple Clang | Apple Clang |
+| Linux arm64 and x86-64 | FTLC | System C++ compiler |
+
+The installer and GitHub Action above still use v0.1.0. Build the current source to try the [runtime improvements](benchmarks/RUNTIME.md).
 
 ### Universal Mac archive
 
@@ -178,11 +186,13 @@ The idea of fetching data on open comes from [VFS for Git](https://github.com/mi
 
 ## Other targets
 
-On Linux install a C++23 compiler, Make, Git, Python 3, curl, zlib, OpenSSL and libcurl development packages. Run the same build steps. For an architecture without an FTLC build or an emulator missing required CPU instructions, `make BUILD=build-portable FTLC=c++` builds both C++ programs with the host compiler.
+On Linux, FTLC 0.5.2 cannot import the host libraries directly. Install a C++23 compiler, Make, Git, Python 3, curl, zlib, OpenSSL and libcurl development packages. Run the same build steps. For an architecture without an FTLC build or an emulator missing required CPU instructions, `make BUILD=build-portable FTLC=c++` builds both C++ programs with the host compiler.
 
 The offline suite ran on Apple silicon and GitHub-hosted Ubuntu arm64 and x86-64 with FTLC. Linux builds use the system C++ compiler for the I/O helper. The Intel Mac binaries were cross-compiled with Clang and checked for valid signatures, but have not been run on Intel hardware. See [the Linux test image](tests/linux/Dockerfile) and [hosted build workflow](.github/workflows/build.yml).
 
 ## Verify and benchmark
+
+`make test-http` exercises the real libcurl adapter with eight concurrent clients. It requires permission to listen on a temporary loopback port. The server and clients stay on the same machine.
 
 `make test` uses a local Git upload-pack process in place of HTTP. It covers the real packet decoder, full and shallow history, tags and branches, path lookup, malformed inputs, interrupted clones, independent object/index checks, and command forwarding. Another 75 CLI comparisons run against the production executable, checking stdout, stderr and exit status. It requires no network access after the toolchain is installed.
 
