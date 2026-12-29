@@ -25,6 +25,15 @@ with tempfile.TemporaryDirectory(dir=env["RUNNER_TEMP"]) as home:
                  TACHYON_ACTION_SHA=sha, TACHYON_LANES="8", TACHYON_TRACE="1",
                  TACHYON_ACTION_TUNE="1", TACHYON_ACTION_FRONTIER=env.get("TG_FRONTIER", "0"),
                  TACHYON_FUSED=env.get("TG_FUSED", "0"))
+    packet_mode = env.get("TG_PACKETS") == "1"
+    single_pack = False
+    if packet_mode:
+        # Before seeing any tree or the competing checkout, the caller can
+        # provide a previous transfer size as a hint. No source data is reused.
+        previous = Path(__file__).resolve().parents[1] / "ftlc-linux" / "stream.json"
+        sizes = {row["repo"]: row["phases"]["bytes"] for row in json.loads(previous.read_text())["measurements"]}
+        single_pack = sizes.get(repo, float("inf")) <= 8 * 1024 * 1024
+        child.update(TACHYON_LANES="1" if single_pack else "8", TACHYON_FUSED="1", TACHYON_PACKETS="1")
     if env.get("TG_PIPELINE") == "1":
         stream = runpy.run_path(str(binary.with_name("stream.py")))["stream"]
         profile = stream(binary, url, sha, child)
@@ -57,6 +66,11 @@ with tempfile.TemporaryDirectory(dir=env["RUNNER_TEMP"]) as home:
         frontier = re.search(r"frontier (\d+) wants for (\d+) blobs", result.stderr)
         if frontier:
             profile["tree_wants"], profile["blobs"] = map(int, frontier.groups())
+        if packet_mode:
+            early = re.findall(r"packet index (\d+) early blobs", result.stderr)
+            profile.update(single_pack=single_pack, packet_indexes=len(early),
+                           early_blobs=sum(map(int, early)),
+                           connections=sum(x["new_connections"] for x in requests))
         if requests:
             end = max(x["elapsed_s"] for x in requests)
             profile["after_last_response"] = max(0, profile["fetch-and-index"] - end)

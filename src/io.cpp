@@ -25,6 +25,7 @@
 #include <iostream>
 #include <mutex>
 #include <optional>
+#include <semaphore>
 #include <set>
 #include <stdexcept>
 #include <string>
@@ -231,7 +232,7 @@ bool acquire(const string& git, const string& cwd, bool parallel, Download downl
     if (enabled("TACHYON_GIT_INDEX") && !bases.valid()) {
         if (graph) graph->invalidate();
         Indexer index(git, cwd, parallel);
-        download(index.input);
+        download(index.input, nullptr);
         index.finish();
         return false;
     }
@@ -245,24 +246,35 @@ bool acquire(const string& git, const string& cwd, bool parallel, Download downl
         ~Temp() { close(fd); unlink(name.c_str()); }
     } tmp{fd, pattern};
     require(fcntl(fd, F_SETFD, FD_CLOEXEC) == 0, "cannot protect pack descriptor");
+    std::unique_ptr<PacketIndex> packets;
+    auto transfer = [&] {
+        if (sink && enabled("TACHYON_PACKETS")) packets = std::make_unique<PacketIndex>(fd, *sink);
+        download(fd, packets.get());
+    };
     try {
-        download(fd);
+        transfer();
     } catch (const InterruptedTransfer&) {
-        // Only the incomplete temp file is touched. Recreate the packet
-        // parser and replay this pinned request once, before any indexing.
+        // Join the old reader before reusing its descriptor. Completed blobs
+        // are private and addressed by verified ID. The replacement pack
+        // must still provide a connected, independently verified checkout.
+        packets.reset();
         if (!std::getenv("TACHYON_ACTION_SHA") || ftruncate(fd, 0) || lseek(fd, 0, SEEK_SET) < 0)
             throw;
         trace("retrying interrupted pack");
-        download(fd);
+        transfer();
     }
     auto length = lseek(fd, 0, SEEK_END);
     char sum[20];
     require(length >= 32 && pread(fd, sum, 20, length - 20) == 20, "missing pack checksum");
     auto base = directory / ("pack-" + hex({sum, 20}));
-    if (!enabled("TACHYON_GIT_INDEX") && index_pack(pattern, base.string() + ".idx", graph, sink)) {
+    auto idx = base.string() + ".idx";
+    bool indexed = packets ? packets->finish(pattern, idx) :
+        !enabled("TACHYON_GIT_INDEX") && index_pack(pattern, idx, graph, sink);
+    if (indexed) {
         require(fchmod(fd, 0444) == 0 && link(pattern.c_str(), (base.string() + ".pack").c_str()) == 0,
                 "cannot install verified pack");
         trace("native index " + std::to_string(length) + " bytes");
+        if (packets) trace("packet index " + std::to_string(packets->early_blobs()) + " early blobs");
         return true;
     }
     if (graph) graph->invalidate();
@@ -314,7 +326,7 @@ void prefetch(const string& git, const string& cwd, const string& url,
             fetch_pack(url, explicit_want, false, index.input, "tree:0");
             index.finish();
         } else {
-            acquire(git, cwd, false, [&](int fd) { fetch_pack(url, explicit_want, false, fd, "tree:0"); });
+            acquire(git, cwd, false, [&](int fd, PacketIndex*) { fetch_pack(url, explicit_want, false, fd, "tree:0"); });
         }
     };
     string oid = commit.data.substr(5, 40);
@@ -512,7 +524,7 @@ void receive(const string& git, const string& cwd, const string& url, bool shall
         // GitHub refuses tree:N for N>0. Get all directory metadata together,
         // then ask for just the missing blobs in bounded batches.
         bool separate = shallow && (filter.empty() ? lanes > 1 : sparse);
-        acquire(git, cwd, false, [&](int fd) {
+        acquire(git, cwd, false, [&](int fd, PacketIndex*) {
             boundary = fetch_pack(url, remote, shallow, fd, separate ? "blob:none" : filter, single, tags);
             trace("received primary pack");
         }, proof);
@@ -574,6 +586,15 @@ void receive(const string& git, const string& cwd, const string& url, bool shall
         std::vector<std::shared_future<void>> ready;
         for (auto& promise : completed) ready.push_back(promise.get_future().share());
         std::atomic<size_t> next{0};
+        const bool pipeline = writer && enabled("TACHYON_PACKETS");
+        // A lane becomes available as soon as the response ends. At most
+        // one extra wave can still be finishing checksums, deltas and writes.
+        std::counting_semaphore<8> downloads(lanes);
+        struct Slot {
+            std::counting_semaphore<8>* pool;
+            explicit Slot(std::counting_semaphore<8>* p) : pool(p) { if (pool) pool->acquire(); }
+            ~Slot() { if (pool) pool->release(); }
+        };
         auto work = [&]() {
             for (;;) {
                 size_t slot = next++;
@@ -584,8 +605,11 @@ void receive(const string& git, const string& cwd, const string& url, bool shall
                 const auto& task = groups[n];
                 try {
                     auto bases = thin && n ? ready[n-1] : std::shared_future<void>{};
-                    bool native = acquire(git, cwd, true, [&](int fd) {
-                        fetch_objects(url, task.wants, fd, task.haves, thin);
+                    bool native = acquire(git, cwd, true, [&](int fd, PacketIndex* packets) {
+                        Slot slot(pipeline ? &downloads : nullptr);
+                        std::function<void(size_t)> progress;
+                        if (packets) progress = [packets](size_t bytes) { packets->advance(bytes); };
+                        fetch_objects(url, task.wants, fd, task.haves, thin, progress);
                     }, proof, bases, native_packs ? writer.get() : nullptr);
                     if (!native && writer) {
                         native_packs = false;
@@ -601,7 +625,8 @@ void receive(const string& git, const string& cwd, const string& url, bool shall
             }
         };
         std::vector<std::future<void>> workers;
-        for (size_t i = 1; i < std::min(lanes, groups.size()); ++i)
+        auto jobs = std::min(pipeline ? 2 * lanes : lanes, groups.size());
+        for (size_t i = 1; i < jobs; ++i)
             workers.push_back(std::async(std::launch::async, work));
         work();
         for (auto& w : workers) w.get();

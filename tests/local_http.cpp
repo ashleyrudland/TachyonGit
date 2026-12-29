@@ -4,11 +4,13 @@
 #include <algorithm>
 #include <array>
 #include <atomic>
+#include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <memory>
 #include <stdexcept>
 #include <sys/wait.h>
+#include <thread>
 #include <unistd.h>
 
 namespace tachyon {
@@ -61,7 +63,8 @@ void upload_pack(const std::string& endpoint, const std::string& request, const 
     int status;
     if (pid < 0 || waitpid(pid, &status, 0) != pid || status != 0)
         throw std::runtime_error("upload-pack fixture failed");
-    if (std::getenv("TEST_BAD_TRAILER") && !body.contains("deepen ") && body.contains("command=fetch")) {
+    const bool object_request = body.contains("command=fetch") && !body.contains("deepen ");
+    if (std::getenv("TEST_BAD_TRAILER") && object_request) {
         // Flip the last checksum byte immediately before the flush packet.
         // This leaves all compressed objects and packet framing intact.
         auto fd = fileno(out.get());
@@ -75,17 +78,31 @@ void upload_pack(const std::string& endpoint, const std::string& request, const 
     rewind(out.get());
     static std::atomic<bool> interrupted = false;
     auto interrupt = std::getenv("TEST_INTERRUPT_PACK");
-    bool drop = interrupt && !body.contains("deepen ") &&
+    bool drop = interrupt && object_request &&
                 (std::string_view(interrupt) == "always" || !interrupted.exchange(true));
+    // In the packet test each blob response has over 512 KiB of data.
+    // Hold every lane mid-response until Python verifies a private file.
+    auto gate = object_request ? std::getenv("TEST_PACKET_RELEASE") : nullptr;
+    size_t sent = 0;
     // The first two packets split even the length prefix. The bulk of the
     // pack crosses a different boundary on almost every read.
     std::array<char, 373> chunk;
     size_t size = 1;
     while (auto n = fread(chunk.data(), 1, size, out.get())) {
         receive({chunk.data(), n});
-        if (drop && ftell(out.get()) >= 64)
+        sent += n;
+        if (gate && sent >= 256 * 1024) {
+            std::fprintf(stderr, "fixture: holding packet response\n");
+            for (int i = 0; access(gate, F_OK) != 0; ++i) {
+                if (i == 1000) throw std::runtime_error("timed out waiting for staged blob");
+                std::this_thread::sleep_for(std::chrono::milliseconds(10));
+            }
+            gate = nullptr;
+        }
+        if (drop && !gate && sent >= 64)
             throw InterruptedTransfer("simulated connection loss");
         if (size < chunk.size()) size = std::min(size + 7, chunk.size());
     }
+    if (gate) throw std::runtime_error("packet fixture too small to pause");
 }
 }

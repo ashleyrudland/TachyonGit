@@ -1,6 +1,7 @@
 #pragma once
 
 #include <map>
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -28,6 +29,7 @@ std::vector<std::string> fetch_pack(const std::string& url, const Remote& remote
 
 // Independent stateless requests can run concurrently, each with its own fd.
 void fetch_objects(const std::string& url, const std::vector<std::string>& wants, int output_fd,
-                   const std::vector<std::string>& haves = {}, bool thin = false);
+                   const std::vector<std::string>& haves = {}, bool thin = false,
+                   const std::function<void(size_t)>& progress = {});
 
 } // namespace tachyon

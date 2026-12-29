@@ -15,6 +15,20 @@ protected:
     ~BlobSink() = default;
 };
 
+// Follow a private pack as the transport appends complete sideband payloads.
+// The descriptor and sink must outlive the reader. Destruction joins it,
+// including when a transfer is interrupted and will be retried.
+class PacketIndex {
+    struct State;
+    std::unique_ptr<State> state_;
+public:
+    PacketIndex(int fd, BlobSink& sink);
+    ~PacketIndex();
+    void advance(size_t written);
+    bool finish(const std::filesystem::path& pack, const std::filesystem::path& idx);
+    size_t early_blobs() const;
+};
+
 // Optional full-clone connectivity check, shared by all concurrent indexers.
 // After the last worker joins, a false result requests Git's usual traversal.
 class PackGraph {

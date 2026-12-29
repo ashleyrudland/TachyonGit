@@ -173,7 +173,7 @@ namespace {
 std::vector<std::string> request_pack(const std::string& url, const std::set<std::string>& wants,
                                       int output_fd, string_view shallow_head, string_view filter,
                                       const std::vector<std::string>& haves, bool follow_tags = false,
-                                      bool thin = false) {
+                                      bool thin = false, const std::function<void(size_t)>& progress = {}) {
     require(!wants.empty(), "no objects requested");
     std::string body = packet("command=fetch") + "0001" + packet("no-progress") + packet("ofs-delta");
     if (follow_tags) body += packet("include-tag");
@@ -211,6 +211,7 @@ std::vector<std::string> request_pack(const std::string& url, const std::set<std
             line.remove_prefix(1);
             write_all(output_fd, line);
             written += line.size();
+            if (progress) progress(written);
         } else {
             if (line.ends_with('\n')) line.remove_suffix(1);
             if (section == Section::shallow) {
@@ -244,8 +245,8 @@ std::vector<std::string> fetch_pack(const std::string& url, const Remote& remote
 }
 
 void fetch_objects(const std::string& url, const std::vector<std::string>& wants, int output_fd,
-                   const std::vector<std::string>& haves, bool thin) {
-    request_pack(url, {wants.begin(), wants.end()}, output_fd, {}, {}, haves, false, thin);
+                   const std::vector<std::string>& haves, bool thin, const std::function<void(size_t)>& progress) {
+    request_pack(url, {wants.begin(), wants.end()}, output_fd, {}, {}, haves, false, thin, progress);
 }
 
 } // namespace tachyon

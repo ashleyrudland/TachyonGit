@@ -12,7 +12,8 @@ from large import REPOS
 METRICS = ("init", "fetch-and-index", "refs", "connectivity", "checkout", "publish",
            "requests", "bytes", "native_checkout", "index_replays", "retries",
            "tree_wants", "blobs", "after_last_response", "longest_http", "overlap",
-           "plan-ready", "verify-and-publish", "fused", "conversions")
+           "plan-ready", "verify-and-publish", "fused", "conversions",
+           "single_pack", "packet_indexes", "early_blobs", "connections")
 
 
 def report(folder, run_id, samples, projects=REPOS):
@@ -39,7 +40,7 @@ def report(folder, run_id, samples, projects=REPOS):
         phase = {k: raw["phases"][k] for k in METRICS if k in raw["phases"]}
         build = {k: raw["build"][k] for k in ("compile", "bootstrap")}
         for key, value in {**build, **phase}.items():
-            if key in ("native_checkout", "fused", "conversions"):
+            if key in ("native_checkout", "fused", "conversions", "single_pack"):
                 require(type(value) is bool, "invalid checkout method")
             else:
                 require(type(value) in (int, float) and math.isfinite(value) and value >= 0,

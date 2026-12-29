@@ -7,6 +7,7 @@
 #include <atomic>
 #include <cerrno>
 #include <charconv>
+#include <condition_variable>
 #include <cstdint>
 #include <cstring>
 #include <future>
@@ -133,6 +134,26 @@ public:
         stream_.avail_out = static_cast<uInt>(capacity);
         if (inflate(&stream_, Z_FINISH) != Z_STREAM_END) return 0;
         return stream_.total_in;
+    }
+
+    // A zlib stream can span any number of sideband packets. Keep the
+    // inflater and output buffer until the exact end of this object.
+    template<class Reader>
+    void unpack_next(Reader& reader, Byte* out, size_t expected) {
+        require(inflateReset(&stream_) == Z_OK);
+        stream_.next_out = out;
+        stream_.avail_out = static_cast<uInt>(expected + 1);
+        for (;;) {
+            auto input = reader.peek(1);
+            stream_.next_in = const_cast<Byte*>(input.data());
+            stream_.avail_in = static_cast<uInt>(input.size());
+            auto status = inflate(&stream_, Z_NO_FLUSH);
+            auto used = input.size() - stream_.avail_in;
+            reader.consume(used);
+            if (status == Z_STREAM_END) break;
+            require(status == Z_OK && used > 0 && stream_.avail_out);
+        }
+        require(stream_.total_out == expected);
     }
 
     size_t unpack(Bytes input, Byte* out, size_t expected) {
@@ -403,33 +424,39 @@ struct Budget {
     std::atomic_size_t active = 0;
 };
 
+Entry entry_header(Bytes& in, uint32_t offset, Budget& budget) {
+    require(budget.entries.fetch_add(1, std::memory_order_relaxed) < max_entries);
+    Entry entry;
+    entry.offset = offset;
+    size_t initial = in.size();
+    auto b = pop(in);
+    entry.type = (b >> 4) & 7;
+    entry.size = static_cast<uint32_t>((b & 128) ? read_size(in, b & 15, 4) : b & 15);
+    if (entry.type == 6) {
+        unsigned c = pop(in);
+        size_t distance = c & 127;
+        while (c & 128) {
+            require(distance < (entry.offset >> 7));
+            c = pop(in);
+            distance = ((distance + 1) << 7) | (c & 127);
+        }
+        require(distance && distance <= entry.offset - 12);
+        entry.base = static_cast<uint32_t>(entry.offset - distance);
+    } else {
+        require(entry.type >= 1 && entry.type <= 4); // Includes REF_DELTA in fallback.
+    }
+    entry.data = static_cast<uint32_t>(offset + initial - in.size());
+    require(budget.inflated.fetch_add(entry.size, std::memory_order_relaxed) + entry.size <= 8192 * MiB);
+    return entry;
+}
+
 std::vector<Entry> scan(Bytes pack, size_t from, size_t to, Inflater& z, Buffer& scratch,
                         Budget& budget, GraphWriter& writer) {
     std::vector<Entry> result;
     auto in = pack.subspan(from, to - from);
     while (!in.empty()) {
-        require(budget.entries.fetch_add(1, std::memory_order_relaxed) < max_entries);
-        Entry entry;
         auto start = in;
-        entry.offset = static_cast<uint32_t>(to - in.size());
-        auto b = pop(in);
-        entry.type = (b >> 4) & 7;
-        entry.size = static_cast<uint32_t>((b & 128) ? read_size(in, b & 15, 4) : b & 15);
-        if (entry.type == 6) {
-            unsigned c = pop(in);
-            size_t distance = c & 127;
-            while (c & 128) {
-                require(distance < (entry.offset >> 7));
-                c = pop(in);
-                distance = ((distance + 1) << 7) | (c & 127);
-            }
-            require(distance && distance <= entry.offset - 12);
-            entry.base = static_cast<uint32_t>(entry.offset - distance);
-        } else {
-            require(entry.type >= 1 && entry.type <= 4); // Includes REF_DELTA in fallback.
-        }
-        entry.data = static_cast<uint32_t>(to - in.size());
-        require(budget.inflated.fetch_add(entry.size, std::memory_order_relaxed) + entry.size <= 8192 * MiB);
+        auto entry = entry_header(in, static_cast<uint32_t>(to - in.size()), budget);
         auto* data = scratch.reserve(entry.size);
         size_t n = z.unpack(in, data, entry.size);
         in = in.subspan(n);
@@ -571,6 +598,135 @@ bool publish(const fs::path& idx, Bytes data) {
 }
 
 } // namespace
+
+// Use the incoming pack itself as a bounded-memory queue. The transport
+// never waits for a file write in the worktree. Only expose bytes after the
+// corresponding write to the pack has completed. pread leaves its offset alone.
+struct PacketIndex::State {
+    const int fd;
+    BlobSink& sink;
+    std::mutex mutex;
+    std::condition_variable more;
+    size_t written = 0;
+    std::atomic<bool> sealed{false}, cancelled{false};
+    std::array<Byte, 128 * 1024> window;
+    Bytes unread;
+    size_t offset = 0, early = 0;
+    Budget budget;
+    std::vector<Entry> entries;
+    std::future<void> worker;
+
+    State(int file, BlobSink& target) : fd(file), sink(target),
+        worker(std::async(std::launch::async, [this] { scan_objects(); })) {}
+
+    void close_input(bool abort) {
+        {
+            std::lock_guard lock(mutex);
+            cancelled = abort;
+            sealed = true;
+        }
+        more.notify_one();
+    }
+
+    Bytes peek(size_t minimum) {
+        require(!cancelled.load(std::memory_order_relaxed));
+        if (unread.size() >= minimum) return unread;
+        std::unique_lock lock(mutex);
+        more.wait(lock, [&] { return sealed || written >= offset + minimum; });
+        require(!cancelled && written >= offset + minimum && written <= INT32_MAX);
+        auto size = std::min(window.size(), written - offset);
+        lock.unlock();
+        size_t used = 0;
+        while (used < minimum) {
+            auto n = pread(fd, window.data() + used, size - used, offset + used);
+            if (n < 0 && errno == EINTR) continue;
+            require(n > 0);
+            used += static_cast<size_t>(n);
+        }
+        unread = Bytes(window.data(), used);
+        return unread;
+    }
+
+    void consume(size_t n) {
+        unread = unread.subspan(n);
+        offset += n;
+    }
+
+    void scan_objects() {
+        auto header = peek(12);
+        require(std::memcmp(header.data(), "PACK", 4) == 0);
+        auto word = [&](size_t pos) {
+            uint32_t n;
+            std::memcpy(&n, header.data() + pos, sizeof n);
+            return ntohl(n);
+        };
+        require(word(4) == 2 || word(4) == 3);
+        size_t count = word(8);
+        require(count <= max_entries);
+        consume(12);
+        Inflater inflater;
+        Buffer scratch;
+        GraphWriter writer{nullptr, &sink, {}};
+        for (size_t i = 0; i < count; ++i) {
+            // A bounded object header and offset fit in 16 bytes. Even the
+            // last entry is followed by the 20-byte pack checksum.
+            auto in = peek(16);
+            auto entry = entry_header(in, static_cast<uint32_t>(offset), budget);
+            consume(entry.data - entry.offset);
+            auto* data = scratch.reserve(entry.size);
+            inflater.unpack_next(*this, data, entry.size);
+            if (entry.type != 6) {
+                entry.id = scratch.id(entry.type, entry.size);
+                writer.object(entry.id, entry.type, data, entry.size);
+                if (entry.type == 3 && !sealed.load(std::memory_order_relaxed)) ++early;
+            }
+            entries.push_back(entry);
+        }
+    }
+};
+
+PacketIndex::PacketIndex(int fd, BlobSink& sink) : state_(std::make_unique<State>(fd, sink)) {}
+
+PacketIndex::~PacketIndex() {
+    if (state_->worker.valid()) {
+        state_->close_input(true);
+        state_->worker.wait();
+    }
+}
+
+void PacketIndex::advance(size_t written) {
+    {
+        std::lock_guard lock(state_->mutex);
+        state_->written = written;
+    }
+    state_->more.notify_one();
+}
+
+size_t PacketIndex::early_blobs() const { return state_->early; }
+
+bool PacketIndex::finish(const fs::path& path, const fs::path& idx) {
+    auto& s = *state_;
+    s.close_input(false);
+    try {
+        s.worker.get();
+        Mapping mapped(path);
+        auto bytes = mapped.bytes();
+        require(s.offset + 20 == bytes.size() && s.written == bytes.size());
+        auto pack = bytes.first(s.offset);
+        auto checksum = digest(pack);
+        require(std::equal(checksum.begin(), checksum.end(), bytes.end() - 20));
+        for (size_t i = 0; i < s.entries.size(); ++i) {
+            auto& entry = s.entries[i];
+            size_t end = i + 1 < s.entries.size() ? s.entries[i + 1].offset : s.offset;
+            entry.crc = static_cast<uint32_t>(crc32(0, pack.data() + entry.offset,
+                                                   static_cast<uInt>(end - entry.offset)));
+        }
+        resolve(pack, s.entries, 1, s.budget, nullptr, &s.sink);
+        return publish(idx, build_index(s.entries, checksum));
+    } catch (...) {
+        return false;
+    }
+}
 
 struct PackGraph::State : Closure {};
 

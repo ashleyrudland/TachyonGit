@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Check the fused depth-one path against a local upload-pack and stock Git."""
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import shake_256
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import time
 
 from integration import CLIENT, URL, git, run
 
@@ -94,7 +97,50 @@ def exercise(base):
                            ("ordinary attributes", None)]:
         log = check(name, revision)
         assert marker in log and b"applying Git worktree conversions" in log, log
-    print("Fused checkout passed repeated objects, modes, conversion, fallback, interruption and fsck.")
+
+    # Eight incompressible files per lane leave multiple whole objects on
+    # either side of the gate, independent of packet and object ordering.
+    (source / "bulk").mkdir()
+    for i in range(32):
+        name = f"bulk/{i:02}"
+        files[name] = shake_256(name.encode()).digest(64 * 1024)
+        (source / name).write_bytes(files[name])
+    git(source, "add", "bulk")
+    git(source, "commit", "-qm", "packet fixture")
+    revision = git(source, "rev-parse", "HEAD").decode().strip()
+    for name, faults in [("packets", {}), ("packet retry", {"TEST_INTERRUPT_PACK": "once"}),
+                         ("packet corruption", {"TEST_BAD_TRAILER": "1"})]:
+        dest, release = base / name, base / (name + ".release")
+        env = dict(TACHYON_PACKETS="1", TEST_PACKET_RELEASE=str(release), **faults)
+        corrupt = "TEST_BAD_TRAILER" in faults
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            if corrupt:
+                env.update(TACHYON_ACTION_SHA=revision, TEST_PIN_WANT=revision)
+                future = pool.submit(run, base, *cmd, URL, dest, env=env, code=1)
+            else:
+                future = pool.submit(check, name, revision, **env)
+            try:
+                deadline = time.monotonic() + 8
+                while not any(p.read_bytes() == files["bulk/" + p.name]
+                              for p in base.glob(".tachyon-*/bulk/*")):
+                    if future.done() or time.monotonic() >= deadline:
+                        raise AssertionError("no complete file before the packet gate")
+                    time.sleep(0.01)
+                assert not os.path.lexists(dest) and not list(base.glob(".tachyon-*/.git/index"))
+            finally:
+                release.touch()
+            result = future.result()
+        log = result.stderr if corrupt else result
+        assert b"fixture: holding packet response" in log, log
+        assert not list(base.glob(".tachyon-*"))
+        if corrupt:
+            assert b"replaying pack through Git index-pack" in log, log
+            assert marker not in log and not os.path.lexists(dest), log
+        else:
+            assert b"packet index" in log and marker in log, log
+            if faults:
+                assert b"retrying interrupted pack" in log, log
+    print("Fused checkout passed repeated objects, modes, conversion, packet overlap, rollback and fsck.")
 
 
 if __name__ == "__main__":
