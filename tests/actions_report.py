@@ -11,6 +11,7 @@ import unittest
 SCRIPT = Path(__file__).resolve().parents[1] / "benchmarks" / "actions_report.py"
 sys.path.insert(0, str(SCRIPT.parent))
 import actions_report as report
+import ftlc_report
 
 
 def pair(name="org/one", sample=1, stock=30, tgit=10, mode="native"):
@@ -30,6 +31,28 @@ class ActionsReport(unittest.TestCase):
         dest = self.root / name / "pair-report.json"
         dest.parent.mkdir()
         dest.write_text(json.dumps(data))
+
+    def test_ftlc_setup_and_overlap(self):
+        raw = pair()
+        raw.update(verified=True, build=dict(compile=1, bootstrap=1),
+                   phases={"fetch-and-index": 6, "checkout": 3, "overlap": 4, "private": "ignore"})
+        for client in ("stock", "tgit"):
+            raw[client].update(fsck=True, refs="4"*64, origin="https://github.com/org/one")
+        self.put("first", raw)
+
+        def summarize():
+            return ftlc_report.report(self.root, 1234, 1, ["org/one"])
+
+        results = summarize()
+        self.assertEqual(results["observed"]["other"], 1)
+        self.assertEqual(results["observed"]["including_build"], 12)
+        self.assertEqual(results["observed"]["median_with_build"], 2.5)
+        self.assertNotIn("private", results["measurements"][0]["phases"])
+        for changes in ({"overlap": 7}, {"checkout": 5}, {"retries": -1}, {"checkout": True}):
+            changed = dict(raw, phases={**raw["phases"], **changes})
+            (self.root / "first/pair-report.json").write_text(json.dumps(changed))
+            with self.assertRaises(ValueError):
+                summarize()
 
     def test_round_per_job_and_incremental_spend(self):
         self.assertEqual([report.bill(t) for t in (0, 0.01, 59.999, 60, 60.000001, 120)], [2, 3, 3, 3, 4, 4])

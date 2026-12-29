@@ -65,6 +65,14 @@ bool enabled(const char* variable) {
     return value && string_view(value) == "1";
 }
 
+bool default_attributes() {
+    auto home = std::getenv("HOME");
+    auto xdg = std::getenv("XDG_CONFIG_HOME");
+    auto config = xdg ? fs::path(xdg) : fs::path(home ? home : "") / ".config";
+    return !fs::exists(config / "git/attributes") && !fs::exists("/etc/gitattributes") &&
+           !fs::exists("/usr/local/etc/gitattributes");
+}
+
 void publish(const char* from, const char* to) {
     mode_t mask = umask(0);
     umask(mask);
@@ -86,39 +94,48 @@ void join(pid_t pid, int expected = 0) {
     require(result == pid && WIFEXITED(status) && WEXITSTATUS(status) == expected, "Git plumbing or policy check failed");
 }
 
+string git_output(const string& git, const string& cwd, List args, int expected, const string& index = {}) {
+    List cmd{git, "-C", cwd};
+    cmd.insert(cmd.end(), args.begin(), args.end());
+    std::vector<char*> argv;
+    for (auto& s : cmd) argv.push_back(s.data());
+    argv.push_back(nullptr);
+    int fds[2];
+    require(pipe(fds) == 0, "pipe failed");
+    auto child = fork();
+    if (child == 0) {
+        close(fds[0]);
+        if (dup2(fds[1], 1) < 0) _exit(127);
+        close(fds[1]);
+        if (!index.empty() && setenv("GIT_INDEX_FILE", index.c_str(), 1)) _exit(127);
+        execv(argv[0], argv.data());
+        _exit(127);
+    }
+    close(fds[1]);
+    if (child < 0) close(fds[0]);
+    require(child > 0, "fork failed");
+    // The checkout plan permits 128 MiB of paths plus a NUL per entry.
+    // Regular configuration queries retain their much smaller output cap.
+    const size_t limit = (index.empty() ? 4 : 129) * 1024 * 1024;
+    string data;
+    char buf[8192];
+    ssize_t n;
+    while ((n = read(fds[0], buf, sizeof buf)) != 0) {
+        if (n < 0 && errno == EINTR) continue;
+        if (n < 0 || static_cast<size_t>(n) > limit - data.size()) break;
+        data.append(buf, n);
+    }
+    close(fds[0]);
+    join(child, expected);
+    require(n == 0, "failed to read Git output");
+    return data;
+}
+
 // Only use anonymous direct HTTPS when doing so respects the user's Git config.
 // Ask Git to resolve includes, url.*.insteadOf and URL-scoped HTTP options.
 void check(const string& git, const string& cwd, const string& url, bool existing = false) {
     auto query = [&](List args, int expected = 0) {
-        List cmd{git, "-C", cwd};
-        cmd.insert(cmd.end(), args.begin(), args.end());
-        std::vector<char*> argv;
-        for (auto& s : cmd) argv.push_back(s.data());
-        argv.push_back(nullptr);
-        int fds[2];
-        require(pipe(fds) == 0, "pipe failed");
-        auto child = fork();
-        if (child == 0) {
-            close(fds[0]);
-            if (dup2(fds[1], 1) < 0) _exit(127);
-            close(fds[1]);
-            execv(argv[0], argv.data());
-            _exit(127);
-        }
-        close(fds[1]);
-        require(child > 0, "fork failed");
-        string data;
-        char buf[8192];
-        ssize_t n;
-        while ((n = read(fds[0], buf, sizeof buf)) != 0) {
-            if (n < 0 && errno == EINTR) continue;
-            if (n < 0 || data.size() > 4 * 1024 * 1024) break;
-            data.append(buf, n);
-        }
-        close(fds[0]);
-        join(child, expected);
-        require(n == 0, "failed to inspect configuration");
-        return data;
+        return git_output(git, cwd, std::move(args), expected);
     };
     // Git expands includes and environment overrides. Decide from the
     // resolved key names whether the URL-specific lookups can match.
@@ -209,14 +226,14 @@ string hex(string_view id) {
 // Keep raw packs in the private stage. On an unsupported format, replay the
 // same bytes through Git's indexer without another GitHub request.
 template<class Download>
-void acquire(const string& git, const string& cwd, bool parallel, Download download,
-             PackGraph* graph = nullptr, const std::shared_future<void>& bases = {}) {
+bool acquire(const string& git, const string& cwd, bool parallel, Download download,
+             PackGraph* graph = nullptr, const std::shared_future<void>& bases = {}, BlobSink* sink = nullptr) {
     if (enabled("TACHYON_GIT_INDEX") && !bases.valid()) {
         if (graph) graph->invalidate();
         Indexer index(git, cwd, parallel);
         download(index.input);
         index.finish();
-        return;
+        return false;
     }
     auto directory = fs::path(cwd) / ".git/objects/pack";
     auto pattern = (directory / "incoming-XXXXXX").string();
@@ -242,11 +259,11 @@ void acquire(const string& git, const string& cwd, bool parallel, Download downl
     char sum[20];
     require(length >= 32 && pread(fd, sum, 20, length - 20) == 20, "missing pack checksum");
     auto base = directory / ("pack-" + hex({sum, 20}));
-    if (!enabled("TACHYON_GIT_INDEX") && index_pack(pattern, base.string() + ".idx", graph)) {
+    if (!enabled("TACHYON_GIT_INDEX") && index_pack(pattern, base.string() + ".idx", graph, sink)) {
         require(fchmod(fd, 0444) == 0 && link(pattern.c_str(), (base.string() + ".pack").c_str()) == 0,
                 "cannot install verified pack");
         trace("native index " + std::to_string(length) + " bytes");
-        return;
+        return true;
     }
     if (graph) graph->invalidate();
     if (bases.valid()) bases.get();
@@ -267,6 +284,7 @@ void acquire(const string& git, const string& cwd, bool parallel, Download downl
         }
     }
     index.finish();
+    return false;
 }
 
 // In a treeless clone, an explicit want is exempt from the server's tree:0
@@ -457,7 +475,7 @@ size_t limit(const char* option, size_t fallback, size_t maximum) {
 
 void receive(const string& git, const string& cwd, const string& url, bool shallow,
              const string& filter, bool sparse, const string& branch, bool single, bool tags,
-             const string& pin = {}) {
+             const string& pin = {}, bool fuse = false) {
     std::signal(SIGPIPE, SIG_IGN);
     Remote remote;
     if (pin.empty()) remote = advertise(url, single && branch.empty(), tags);
@@ -488,6 +506,8 @@ void receive(const string& git, const string& cwd, const string& url, bool shall
     if (!shallow && filter.empty() && !enabled("TACHYON_GIT_VERIFY")) graph.emplace();
     PackGraph* proof = graph ? &*graph : nullptr;
     List boundary;
+    std::unique_ptr<CheckoutWriter> writer;
+    std::atomic<bool> native_packs{true};
     if (groups.empty()) {
         // GitHub refuses tree:N for N>0. Get all directory metadata together,
         // then ask for just the missing blobs in bounded batches.
@@ -505,8 +525,13 @@ void receive(const string& git, const string& cwd, const string& url, bool shall
             std::set<string> attributes;
             const bool stream = !pin.empty() && enabled("TACHYON_ACTION_STREAM");
             const bool use_trees = !stream && !pin.empty() && enabled("TACHYON_ACTION_FRONTIER");
-            auto needed = blobs(dir, remote.head, !filter.empty(), use_trees ? &trees : nullptr,
-                                stream ? &attributes : nullptr);
+            List needed;
+            if (fuse && !sparse && filter.empty() && !stream && !use_trees &&
+                !enabled("TACHYON_GIT_INDEX") && default_attributes())
+                writer = plan_checkout(cwd, remote.head, needed);
+            if (!writer)
+                needed = blobs(dir, remote.head, !filter.empty(), use_trees ? &trees : nullptr,
+                               stream ? &attributes : nullptr);
             // checkout-index can cache missing conversion rules. Request them
             // first, even if the same content also appears under another name.
             if (!attributes.empty() && attributes.size() <= 8000)
@@ -559,9 +584,13 @@ void receive(const string& git, const string& cwd, const string& url, bool shall
                 const auto& task = groups[n];
                 try {
                     auto bases = thin && n ? ready[n-1] : std::shared_future<void>{};
-                    acquire(git, cwd, true, [&](int fd) {
+                    bool native = acquire(git, cwd, true, [&](int fd) {
                         fetch_objects(url, task.wants, fd, task.haves, thin);
-                    }, proof, bases);
+                    }, proof, bases, native_packs ? writer.get() : nullptr);
+                    if (!native && writer) {
+                        native_packs = false;
+                        writer->cancel();
+                    }
                     if (bases.valid()) bases.get();
                     if (thin) completed[n].set_value();
                 } catch (...) {
@@ -578,6 +607,15 @@ void receive(const string& git, const string& cwd, const string& url, bool shall
         for (auto& w : workers) w.get();
     }
 
+    // Never commit speculative writes from an indexer that had to replay a
+    // pack through Git. Roll back before returning to the normal checkout.
+    if (writer && native_packs) {
+        auto convert = [&](List args) {
+            return git_output(git, cwd, std::move(args), 0, fs::absolute(dir / "index.lock").string());
+        };
+        if (writer->finish(convert)) std::cout << "checked-out\n";
+    }
+    writer.reset();
     if (!pin.empty()) {
         // A want can name an arbitrary object. Verify the exact object and
         // type before writing HEAD, even when fetching a single unfiltered pack.
@@ -662,11 +700,7 @@ int main(int argc, char** argv) {
             return 0;
         }
         if (mode == "checkout" && argc == 4) {
-            auto home = std::getenv("HOME");
-            auto xdg = std::getenv("XDG_CONFIG_HOME");
-            auto config = xdg ? fs::path(xdg) : fs::path(home ? home : "") / ".config";
-            if (!fs::exists(config / "git/attributes") && !fs::exists("/etc/gitattributes") &&
-                !fs::exists("/usr/local/etc/gitattributes") && tachyon::checkout(argv[2], argv[3])) {
+            if (default_attributes() && tachyon::checkout(argv[2], argv[3])) {
                 trace("native checkout");
                 std::cout << "ok\n";
             } else trace("using Git checkout for repository semantics");
@@ -681,14 +715,14 @@ int main(int argc, char** argv) {
             execv(argv[2], argv + 2);
             return 127;
         } else if (mode == "check" && argc == 5) check(argv[2], argv[3], argv[4]);
-        else if (mode == "fetch-pin" && argc == 6) {
+        else if ((mode == "fetch-pin" || mode == "fetch-pin-fused") && argc == 6) {
             auto pin = std::getenv("TACHYON_ACTION_SHA");
             require(pin && *pin && string_view(pin) == argv[5], "missing or inconsistent pin");
-            receive(argv[2], argv[3], argv[4], true, "", false, "", true, false, pin);
+            receive(argv[2], argv[3], argv[4], true, "", false, "", true, false, pin, mode == "fetch-pin-fused");
         }
-        else if (mode == "fetch" && argc == 11)
+        else if ((mode == "fetch" || mode == "fetch-fused") && argc == 11)
             receive(argv[2], argv[3], argv[4], string_view(argv[5]) == "1", argv[6], string_view(argv[7]) == "1",
-                    argv[8], string_view(argv[9]) == "1", string_view(argv[10]) == "1");
+                    argv[8], string_view(argv[9]) == "1", string_view(argv[10]) == "1", {}, mode == "fetch-fused");
         else if (mode == "publish" && argc == 4) publish(argv[2], argv[3]);
         else throw std::runtime_error("invalid helper invocation");
         return 0;

@@ -10,7 +10,7 @@ on:
       variant:
         description: Released Action or experimental bundled Linux client
         type: choice
-        options: [release, adaptive, subtrees, stream, profile]
+        options: [release, adaptive, subtrees, stream, fused, profile]
         default: release
       project:
         description: Optional owner/name to rerun one project from the suite
@@ -59,6 +59,7 @@ jobs:
     env:
       TG_PIPELINE: ${{ inputs.variant == 'stream' && '1' || '0' }}
       TG_FRONTIER: ${{ inputs.variant == 'subtrees' && '1' || '0' }}
+      TG_FUSED: ${{ inputs.variant == 'fused' && '1' || '0' }}
       TRIAL_REPO: ${{ matrix.repo }}
       TRIAL_SHA: ${{ matrix.sha }}
       TRIAL_SAMPLE: ${{ matrix.sample }}

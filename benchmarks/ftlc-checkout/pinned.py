@@ -23,7 +23,8 @@ with tempfile.TemporaryDirectory(dir=env["RUNNER_TEMP"]) as home:
     child = dict(PATH="/usr/bin:/bin", HOME=home, GIT_CONFIG_NOSYSTEM="1",
                  GIT_TERMINAL_PROMPT="0", GIT_CEILING_DIRECTORIES=str(Path.cwd()),
                  TACHYON_ACTION_SHA=sha, TACHYON_LANES="8", TACHYON_TRACE="1",
-                 TACHYON_ACTION_TUNE="1", TACHYON_ACTION_FRONTIER=env.get("TG_FRONTIER", "0"))
+                 TACHYON_ACTION_TUNE="1", TACHYON_ACTION_FRONTIER=env.get("TG_FRONTIER", "0"),
+                 TACHYON_FUSED=env.get("TG_FUSED", "0"))
     if env.get("TG_PIPELINE") == "1":
         stream = runpy.run_path(str(binary.with_name("stream.py")))["stream"]
         profile = stream(binary, url, sha, child)
@@ -47,8 +48,10 @@ with tempfile.TemporaryDirectory(dir=env["RUNNER_TEMP"]) as home:
         profile = {key: float(value) for key, value in re.findall(
             r"^tachyon: phase ([a-z-]+) ([0-9.]+)s elapsed ", result.stderr, re.M)}
         requests = [json.loads(s) for s in result.stderr.splitlines() if s.startswith('{"event":"tachyon_http"')]
+        fused = "fused checkout" in result.stderr
         profile.update(requests=len(requests), bytes=sum(x["response_bytes"] for x in requests),
-                       native_checkout="native checkout" in result.stderr,
+                       native_checkout=fused or "native checkout" in result.stderr,
+                       fused=fused, conversions="applying Git worktree conversions" in result.stderr,
                        index_replays=result.stderr.count("replaying pack"),
                        retries=result.stderr.count("retrying interrupted pack"))
         frontier = re.search(r"frontier (\d+) wants for (\d+) blobs", result.stderr)

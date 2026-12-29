@@ -12,7 +12,7 @@ from large import REPOS
 METRICS = ("init", "fetch-and-index", "refs", "connectivity", "checkout", "publish",
            "requests", "bytes", "native_checkout", "index_replays", "retries",
            "tree_wants", "blobs", "after_last_response", "longest_http", "overlap",
-           "plan-ready", "verify-and-publish")
+           "plan-ready", "verify-and-publish", "fused", "conversions")
 
 
 def report(folder, run_id, samples, projects=REPOS):
@@ -27,19 +27,26 @@ def report(folder, run_id, samples, projects=REPOS):
         for earlier, later in zip(rows, rows[1:]):
             require(earlier["order"] == later["order"][::-1], "unbalanced order")
     for path in folder.rglob("pair*.json"):
+        if path.is_symlink() or not path.is_file():
+            continue
         raw = json.loads(path.read_text())
         row = trials[raw["repo"], raw["sample"]]
-        require(row["mode"] == "native" and row["fsck_checks"] == 2, "missing verified native pair")
+        require(raw.get("verified") is True and row["mode"] == "native" and row["fsck_checks"] == 2
+                and "refs" in raw["stock"] and "origin" in raw["stock"], "missing verified native pair")
+        require(isinstance(raw.get("phases"), dict) and isinstance(raw.get("build"), dict)
+                and {"checkout", "fetch-and-index"} <= raw["phases"].keys()
+                and {"compile", "bootstrap"} <= raw["build"].keys(), "missing phase measurements")
         phase = {k: raw["phases"][k] for k in METRICS if k in raw["phases"]}
         build = {k: raw["build"][k] for k in ("compile", "bootstrap")}
         for key, value in {**build, **phase}.items():
-            if key == "native_checkout":
+            if key in ("native_checkout", "fused", "conversions"):
                 require(type(value) is bool, "invalid checkout method")
             else:
                 require(type(value) in (int, float) and math.isfinite(value) and value >= 0,
                         "invalid phase measurement")
         require(phase["fetch-and-index"] + phase["checkout"] <= row["tgit_seconds"] + 0.001,
                 "overlapping phases must be counted only once")
+        require(phase.get("overlap", 0) <= phase["fetch-and-index"], "overlap exceeds fetch duration")
         row.update(phases=phase, build=build)
     s = result["observed"]
     for key in ("fetch-and-index", "checkout", "bootstrap", "compile"):

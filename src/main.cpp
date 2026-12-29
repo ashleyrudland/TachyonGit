@@ -375,18 +375,22 @@ void clone(const Clone& spec, const string& git, const string& io) {
     // explicitly, while an ordinary --depth=1 clone must retain tag following.
     const bool initial_tags = spec.tags && !spec.deferred;
     const bool pinned = !spec.action_sha.empty();
-    const auto records = pinned ? run({io, "fetch-pin", git, stage.path, spec.url, spec.action_sha})
-        : run({io, "fetch", git, stage.path, spec.url, spec.shallow ? "1" : "0",
+    const bool native = !spec.no_checkout && !spec.sparse && env("TACHYON_GIT_CHECKOUT").empty();
+    const bool fuse = native && spec.shallow && spec.filter.empty() && env("TACHYON_FUSED") == "1" &&
+        access((stage.path + "/.git/hooks/reference-transaction").c_str(), X_OK) != 0;
+    auto records = pinned ? run({io, fuse ? "fetch-pin-fused" : "fetch-pin", git, stage.path, spec.url, spec.action_sha})
+        : run({io, fuse ? "fetch-fused" : "fetch", git, stage.path, spec.url, spec.shallow ? "1" : "0",
                spec.filter, spec.sparse ? "1" : "0", spec.branch,
                spec.single ? "1" : "0", initial_tags ? "1" : "0"});
     mark("fetch-and-index");
+    const bool ready = fuse && records.starts_with("checked-out\n");
+    if (ready) records.erase(0, records.find('\n') + 1);
     Refs refs(records, spec.action_sha);
     refs.store(fs::path(stage.path) / ".git", spec);
     // The native reader starts from the immutable commit ID. It does not
     // need HEAD or the remote refs. Keep hooks and pinned verification serial.
     Child checkout(checkout_worker);
-    const bool native = !spec.no_checkout && !spec.sparse && env("TACHYON_GIT_CHECKOUT").empty();
-    const bool overlap = native && !pinned &&
+    const bool overlap = native && !ready && !pinned &&
         access((stage.path + "/.git/hooks/reference-transaction").c_str(), X_OK) != 0;
     if (overlap) {
         checkout.start({io, "checkout", stage.path, refs.head});
@@ -406,8 +410,8 @@ void clone(const Clone& spec, const string& git, const string& io) {
         local({"rev-list", "--objects", pinned ? "HEAD" : "--all", "--quiet", "--missing=error"});
     mark("connectivity");
     if (!spec.no_checkout) {
-        bool done = false;
-        if (native) {
+        bool done = ready;
+        if (native && !ready) {
             auto result = overlap ? checkout.finish() : run({io, "checkout", stage.path, refs.head});
             done = result == "ok\n";
         }

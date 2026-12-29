@@ -61,6 +61,17 @@ void upload_pack(const std::string& endpoint, const std::string& request, const 
     int status;
     if (pid < 0 || waitpid(pid, &status, 0) != pid || status != 0)
         throw std::runtime_error("upload-pack fixture failed");
+    if (std::getenv("TEST_BAD_TRAILER") && !body.contains("deepen ") && body.contains("command=fetch")) {
+        // Flip the last checksum byte immediately before the flush packet.
+        // This leaves all compressed objects and packet framing intact.
+        auto fd = fileno(out.get());
+        auto pos = lseek(fd, -5, SEEK_END);
+        char tail[5];
+        if (pos < 0 || pread(fd, tail, 5, pos) != 5 || std::string_view(tail + 1, 4) != "0000")
+            throw std::runtime_error("unexpected end of fixture response");
+        tail[0] ^= 1;
+        if (pwrite(fd, tail, 1, pos) != 1) throw std::runtime_error("cannot damage fixture checksum");
+    }
     rewind(out.get());
     static std::atomic<bool> interrupted = false;
     auto interrupt = std::getenv("TEST_INTERRUPT_PACK");

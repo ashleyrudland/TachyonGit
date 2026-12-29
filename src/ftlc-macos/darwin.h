@@ -18,6 +18,10 @@ extern "C" int tg_darwin_clonefileat(int, const char*, int, const char*, unsigne
 #define CLONE_NOOWNERCOPY 0x0002u
 #endif
 extern "C" long __ftl_mac_ret(long);
+// Darwin arm64 passes openat's variadic mode argument on the stack. FTLC's
+// fcntl translation doesn't carry O_NOFOLLOW_ANY through to the kernel.
+extern "C" int tg_darwin_openat(int, const char*, int, long, long, long, long, long, long)
+    __attribute__((import_name("openat")));
 // The Darwin SDK uses -2 for AT_FDCWD. FTLC exposes the Linux value.
 inline int tg_darwin_dir(int dir) { return dir == AT_FDCWD ? -2 : dir; }
 inline int tg_darwin_result(int result) {
@@ -25,6 +29,11 @@ inline int tg_darwin_result(int result) {
         errno = -__ftl_mac_ret(result);
     }
     return result;
+}
+inline int tg_create_beneath(int root, const char* path, unsigned mode) {
+    // O_NOFOLLOW_ANY | O_CLOEXEC | O_CREAT | O_EXCL | O_WRONLY
+    constexpr int flags = 0x20000000 | 0x01000000 | 0x0200 | 0x0800 | 1;
+    return tg_darwin_result(tg_darwin_openat(root, path, flags, 0, 0, 0, 0, 0, mode));
 }
 inline int renamex_np(const char* from, const char* to, unsigned flags) {
     return tg_darwin_result(tg_darwin_renamex_np(from, to, flags));

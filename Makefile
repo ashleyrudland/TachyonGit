@@ -81,6 +81,14 @@ $(BUILD)/fixture/tachyon-io: $(IO_SOURCES) tests/local_http.cpp $(HEADERS) $(VER
 	mkdir -p $(BUILD)/fixture
 	$(IO_CXX) $(STD) -O1 $(IO_FLAGS) $(CPPFLAGS) $(CXXFLAGS) -Isrc $(IO_SOURCES) tests/local_http.cpp $(VERIFY) $(LDFLAGS) $(LDLIBS) -o $@
 
+.PHONY: replay
+replay: $(BUILD)/tachyon $(BUILD)/replay/tachyon-io
+	cp $(BUILD)/tachyon $(BUILD)/replay/tachyon
+
+$(BUILD)/replay/tachyon-io: $(IO_SOURCES) benchmarks/replay_http.cpp $(HEADERS) $(VERIFY) | $(BUILD)
+	mkdir -p $(BUILD)/replay
+	$(IO_CXX) $(STD) $(OPT) $(IO_FLAGS) $(CPPFLAGS) $(CXXFLAGS) -Isrc $(IO_SOURCES) benchmarks/replay_http.cpp $(VERIFY) $(LDFLAGS) $(LDLIBS) -o $@
+
 $(BUILD)/checkout-driver: tests/checkout_driver.cpp src/checkout.cpp src/objects.cpp $(HEADERS) $(VERIFY) | $(BUILD)
 	$(IO_CXX) $(STD) -O2 $(IO_FLAGS) $(CPPFLAGS) $(CXXFLAGS) -Isrc $(filter %.cpp,$^) $(VERIFY) $(LDFLAGS) $(LDLIBS) -o $@
 
@@ -97,6 +105,7 @@ test-http: $(BUILD)/http-driver
 test: all $(BUILD)/fixture/tachyon-io $(BUILD)/checkout-driver $(BUILD)/graph-driver
 	cp $(BUILD)/tachyon $(BUILD)/fixture/tachyon
 	python3 tests/integration.py $(BUILD)/fixture/tachyon
+	python3 -B tests/fused.py $(BUILD)/fixture/tachyon
 	python3 tests/history.py $(BUILD)/fixture/tachyon
 	python3 tests/cli.py $(BUILD)/git
 	python3 tests/pack.py $(BUILD)/tachyon-io

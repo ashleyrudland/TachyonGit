@@ -13,6 +13,9 @@
 #include <memory>
 #include <new>
 #include <mutex>
+#ifdef __APPLE__
+#include <semaphore>
+#endif
 #include <span>
 #include <string_view>
 #include <thread>
@@ -224,6 +227,7 @@ Digest parse_id(std::string_view hex) {
 
 struct GraphWriter {
     Closure* graph;
+    BlobSink* sink;
     // Most entries remain identical between adjacent versions of a tree.
     // Keep a small direct-mapped cache per indexing worker for these edges.
     struct Recent {
@@ -303,11 +307,13 @@ struct GraphWriter {
     }
 
     void object(const Digest& id, unsigned type, const Byte* data, size_t length) noexcept {
+        std::string_view body(reinterpret_cast<const char*>(data), length);
+        if (sink && type == 3)
+            sink->accept({reinterpret_cast<const char*>(id.data()), id.size()}, body);
         if (!graph || !graph->valid.load(std::memory_order_relaxed)) return;
         try {
             graph->record(id.data(), type, true);
             if (type == 3) return;
-            std::string_view body(reinterpret_cast<const char*>(data), length);
             if (type == 2) tree(body);
             else headers(type, body);
         } catch (...) {
@@ -319,14 +325,14 @@ struct GraphWriter {
 };
 
 template<class Task>
-void parallel(size_t count, size_t workers, Task task, Closure* graph = nullptr) {
+void parallel(size_t count, size_t workers, Task task, Closure* graph = nullptr, BlobSink* sink = nullptr) {
     if (!count) return;
     std::atomic_size_t next = 0;
     auto run = [&] {
         try {
             Inflater z;
             Buffer scratch;
-            GraphWriter writer{graph, {}};
+            GraphWriter writer{graph, sink, {}};
             for (;;) {
                 const size_t i = next.fetch_add(1, std::memory_order_relaxed);
                 if (i >= count) return;
@@ -490,7 +496,8 @@ struct Resolver {
     }
 };
 
-void resolve(Bytes pack, std::vector<Entry>& entries, size_t workers, Budget& budget, Closure* graph) {
+void resolve(Bytes pack, std::vector<Entry>& entries, size_t workers, Budget& budget,
+             Closure* graph, BlobSink* sink) {
     std::vector<size_t> roots;
     for (size_t i = 0; i < entries.size(); ++i) {
         auto& entry = entries[i];
@@ -515,7 +522,7 @@ void resolve(Bytes pack, std::vector<Entry>& entries, size_t workers, Budget& bu
         auto* out = base.reserve(root.size);
         z.unpack(pack.subspan(root.data), out, root.size);
         Resolver{pack, entries, budget, z, scratch, writer}.visit(root, {out, root.size}, root.type);
-    }, graph);
+    }, graph, sink);
 }
 
 std::vector<Byte> build_index(std::vector<Entry>& entries, const Digest& checksum) {
@@ -591,7 +598,12 @@ bool PackGraph::complete() const noexcept {
     return any && !state_->active.load() && state_->valid.load();
 }
 
-bool index_pack(const fs::path& path, const fs::path& idx, PackGraph* graph) {
+bool index_pack(const fs::path& path, const fs::path& idx, PackGraph* graph, BlobSink* sink) {
+#ifdef __APPLE__
+    // Bound APFS directory contention without reducing concurrent downloads.
+    static std::counting_semaphore<4> writers(4);
+    if (sink) writers.acquire();
+#endif
     Closure* state = graph ? graph->state_.get() : nullptr;
     if (state) ++state->active;
     bool ok = false;
@@ -610,9 +622,12 @@ bool index_pack(const fs::path& path, const fs::path& idx, PackGraph* graph) {
         require(count <= max_entries && count <= (pack.size() - 12) / 9);
         if (state) state->prepare(count);
         size_t workers = std::clamp<size_t>(std::thread::hardware_concurrency(), 2, 12);
-        size_t chunks = std::min(workers * 4, 1 + pack.size() / (MiB / 8));
+        // The fused fetch already parallelizes across packs. A second pool
+        // per pack can send dozens of writers into the same directory.
+        size_t chunks = sink ? 1 : std::min(workers * 4, 1 + pack.size() / (MiB / 8));
         if (chunks == 1) workers = 1;
-        auto hash = std::async(workers == 1 ? std::launch::deferred : std::launch::async,
+        const bool overlap_hash = workers > 1 || (sink && pack.size() >= 4 * MiB);
+        auto hash = std::async(overlap_hash ? std::launch::async : std::launch::deferred,
                                [pack] { return digest(pack); });
         std::vector<size_t> boundaries(chunks + 1, pack.size());
         boundaries.front() = 12;
@@ -625,20 +640,26 @@ bool index_pack(const fs::path& path, const fs::path& idx, PackGraph* graph) {
         Budget budget;
         parallel(parts.size(), workers, [&](size_t i, Inflater& z, Buffer& scratch, GraphWriter& writer) {
             parts[i] = scan(pack, boundaries[i], boundaries[i + 1], z, scratch, budget, writer);
-        }, state);
+        }, state, sink);
         auto checksum = hash.get();
         require(std::equal(checksum.begin(), checksum.end(), bytes.end() - 20));
         require(budget.entries == count);
         std::vector<Entry> entries;
-        entries.reserve(count);
-        for (auto& part : parts) entries.insert(entries.end(), part.begin(), part.end());
+        if (parts.size() == 1) entries = std::move(parts.front());
+        else {
+            entries.reserve(count);
+            for (auto& part : parts) entries.insert(entries.end(), part.begin(), part.end());
+        }
         parts.clear();
-        resolve(pack, entries, workers, budget, state);
+        resolve(pack, entries, workers, budget, state, sink);
         ok = publish(idx, build_index(entries, checksum));
     } catch (...) {
     }
     if (!ok && graph) graph->invalidate();
     if (state) --state->active;
+#ifdef __APPLE__
+    if (sink) writers.release();
+#endif
     return ok;
 }
 
