@@ -22,7 +22,7 @@ with tempfile.TemporaryDirectory(dir=env["RUNNER_TEMP"]) as home:
     child = dict(PATH="/usr/bin:/bin", HOME=home, GIT_CONFIG_NOSYSTEM="1",
                  GIT_TERMINAL_PROMPT="0", GIT_CEILING_DIRECTORIES=str(Path.cwd()),
                  TACHYON_ACTION_SHA=sha, TACHYON_LANES="8", TACHYON_TRACE="1",
-                 TACHYON_ACTION_TUNE="1")
+                 TACHYON_ACTION_TUNE="1", TACHYON_ACTION_FRONTIER="1")
     result = subprocess.run([binary, "clone", "-q", "--depth=1", "--no-tags", url + ".git", "trial"],
                             env=child, stderr=subprocess.PIPE, text=True)
     if result.returncode or "tachyon: clone complete" not in result.stderr:
@@ -46,6 +46,9 @@ profile.update(requests=len(requests), bytes=sum(x["response_bytes"] for x in re
                native_checkout="native checkout" in result.stderr,
                index_replays=result.stderr.count("replaying pack"),
                retries=result.stderr.count("retrying interrupted pack"))
+frontier = re.search(r"frontier (\d+) wants for (\d+) blobs", result.stderr)
+if frontier:
+    profile["tree_wants"], profile["blobs"] = map(int, frontier.groups())
 if requests:
     end = max(x["elapsed_s"] for x in requests)
     profile["after_last_response"] = max(0, profile["fetch-and-index"] - end)

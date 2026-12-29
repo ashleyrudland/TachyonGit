@@ -334,11 +334,21 @@ void prefetch(const string& git, const string& cwd, const string& url,
     }
 }
 
-List blobs(const fs::path& dir, const string& head, bool only_root) {
+// In breadth-first order, each directory owns a contiguous range of new
+// blobs. A shared child tree must not pull a second copy of its descendants.
+struct Subtree {
+    string oid;
+    size_t parent, first = 0, last = 0, unique = 0, repeats = 0;
+    bool shared = false, covered = false;
+};
+
+List blobs(const fs::path& dir, const string& head, bool only_root, std::vector<Subtree>* trees) {
     auto commit = read_object(dir, head);
     require(commit.type == "commit" && commit.data.starts_with("tree ") &&
             commit.data.size() > 45 && commit.data[45] == '\n', "invalid commit");
     std::deque<string> pending{commit.data.substr(5, 40)};
+    if (trees) trees->push_back({pending.front(), 0});
+    size_t current = 0;
     std::unordered_set<string> seen;
     List result;
     while (!pending.empty()) {
@@ -354,6 +364,7 @@ List blobs(const fs::path& dir, const string& head, bool only_root) {
         }
         for (const auto& tree : read_objects(dir, batch)) {
             require(tree.type == "tree", "expected tree");
+            auto first = result.size();
             string_view rest(tree.data);
             while (!rest.empty()) {
                 auto space = rest.find(' '), nul = rest.find('\0');
@@ -363,15 +374,72 @@ List blobs(const fs::path& dir, const string& head, bool only_root) {
                 rest.remove_prefix(nul + 21);
                 // Keep exact binary IDs for deduplication. Only format an ID
                 // once it needs to cross the reader or wire boundary.
-                if (mode == "160000" || !seen.emplace(id).second) continue;
+                if (mode == "160000") continue;
+                if (!seen.emplace(id).second) {
+                    if (trees) {
+                        if (mode == "40000") (*trees)[current].shared = true;
+                        else ++(*trees)[current].repeats;
+                    }
+                    continue;
+                }
                 require(seen.size() < 2000000, "tree too large to shard");
                 if (mode == "40000") {
-                    if (!only_root) pending.push_back(hex(id));
+                    if (only_root) continue;
+                    pending.push_back(hex(id));
+                    if (trees) trees->push_back({pending.back(), current});
                 } else result.push_back(hex(id));
+            }
+            if (trees) {
+                auto& node = (*trees)[current++];
+                node.first = first;
+                node.last = result.size();
+                node.unique = node.last - first;
             }
         }
     }
     return result;
+}
+
+std::vector<Batch> frontier(const List& needed, std::vector<Subtree>& trees, size_t lanes) {
+    // Roll up distinct blob counts without recursion. Tree wants include all
+    // descendants, so split shared subtrees and limit duplicate blob traffic.
+    for (size_t i = trees.size(); i-- > 1;) {
+        const auto& child = trees[i];
+        auto& parent = trees[child.parent];
+        parent.unique += child.unique;
+        parent.repeats += child.repeats;
+        parent.shared |= child.shared;
+    }
+    // Send full waves of requests, targeting at most 32k distinct blobs per
+    // pack on average. Keep each subtree small enough to spread the load.
+    const size_t count = ((needed.size() - 1) / (32000 * lanes) + 1) * lanes;
+    const size_t cap = std::min<size_t>(1024, needed.size() / (4 * count));
+    std::vector<std::pair<size_t, const string*>> requests;
+    for (auto& tree : trees) {
+        tree.covered = trees[tree.parent].covered;
+        if (tree.covered || !tree.unique) continue;
+        if (!tree.shared && tree.unique > 1 && tree.unique <= cap && tree.repeats <= tree.unique / 8) {
+            requests.emplace_back(tree.unique + tree.repeats, &tree.oid);
+            tree.covered = true;
+        } else {
+            for (size_t i = tree.first; i < tree.last; ++i)
+                requests.emplace_back(1, &needed[i]);
+        }
+        if (requests.size() > count * 8000) return {};
+    }
+    if (requests.size() >= needed.size() / 2) return {};
+    std::sort(requests.begin(), requests.end(), [](auto a, auto b) { return a.first > b.first; });
+    std::vector<Batch> groups(count);
+    std::vector<size_t> load(count);
+    for (const auto& [weight, id] : requests) {
+        auto i = std::min_element(load.begin(), load.end()) - load.begin();
+        if (groups[i].wants.size() == 8000) return {};
+        groups[i].wants.push_back(*id);
+        load[i] += weight;
+    }
+    trace("frontier " + std::to_string(requests.size()) + " wants for " +
+          std::to_string(needed.size()) + " blobs");
+    return groups;
 }
 
 size_t limit(const char* option, size_t fallback, size_t maximum) {
@@ -429,8 +497,11 @@ void receive(const string& git, const string& cwd, const string& url, bool shall
                 prefetch(git, cwd, url, remote.head, path);
         }
         if (separate) {
-            auto needed = blobs(dir, remote.head, !filter.empty());
-            if (!needed.empty()) {
+            std::vector<Subtree> trees;
+            const bool use_trees = !pin.empty() && enabled("TACHYON_ACTION_FRONTIER");
+            auto needed = blobs(dir, remote.head, !filter.empty(), use_trees ? &trees : nullptr);
+            if (use_trees && needed.size() >= 4096) groups = frontier(needed, trees, lanes);
+            if (groups.empty() && !needed.empty()) {
                 constexpr size_t max_wants = 8000;
                 size_t stripe = 1;
                 size_t count = (needed.size() + max_wants - 1) / max_wants;
