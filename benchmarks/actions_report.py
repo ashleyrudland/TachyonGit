@@ -122,7 +122,7 @@ def costs(pairs):
     n = len(pairs)
     result = dict(other_seconds_per_job=OTHER_SECONDS, rate_usd_per_minute=float(RATE),
                   other_only_minutes=n * bill(0), public_runner_charge_usd=0,
-                  rates_checked="2026-12-28", pricing=PRICING, billing=BILLING, runners=RUNNERS)
+                  rates_checked="2026-12-29", pricing=PRICING, billing=BILLING, runners=RUNNERS)
     for client in ("stock", "tgit"):
         times = [r[client + "_seconds"] for r in pairs]
         minutes = sum(bill(t) for t in times)
@@ -177,12 +177,18 @@ def summarize(directory, expected=None, samples=None, run_url=None, skip=None):
 def markdown(data):
     lines = ["# GitHub Actions checkout comparison", ""]
     if data["run_url"]:
-        lines.extend([f"[GitHub Actions run]({data['run_url']})", ""])
+        label = f"{data['release']} benchmark" if data.get("release") else "GitHub Actions run"
+        lines.extend([f"[{label}]({data['run_url']})", ""])
     n = data["valid_pairs"]
     lines.extend([f"**{n} of {data['expected_pairs']} pairs verified** across "
                   f"{data['covered_repos']} of {data['expected_repos']} projects on `{RUNNER}` x64.", ""])
     s = data["observed"]
     if s:
+        seconds = abs(s["seconds_saved"])
+        direction = "less" if s["seconds_saved"] > 0 else "more"
+        comparison = (f"TachyonGit took **{seconds:.2f} seconds {direction}** across these trials "
+                      f"(**{seconds/s['stock_seconds']:.1%} {direction} time**, {s['aggregate_speedup']:.2f}× overall). "
+                      if seconds else "Both actions took the same total time. ")
         lines.extend([
             "## Measured checkout time", "",
             "Each pair compares `actions/checkout` v7.0.1 with the local TachyonGit action on one fresh "
@@ -192,10 +198,8 @@ def markdown(data):
             "| --- | ---: | ---: |",
             f"| Sum of checkout times | {s['stock_seconds']:.3f} s | {s['tgit_seconds']:.3f} s |",
             f"| Median checkout | {s['stock_median']:.3f} s | {s['tgit_median']:.3f} s |", "",
-            f"Stock time divided by TachyonGit time was **{s['aggregate_speedup']:.3f}×** across the sums. "
-            f"The paired ratios had a **{s['median_speedup']:.3f}× median** and "
-            f"**{s['geometric_mean_speedup']:.3f}× geometric mean**. "
-            f"TachyonGit took {abs(s['seconds_saved']):.3f} s {'less' if s['seconds_saved'] >= 0 else 'more'} in total.", "",
+            comparison + f"The median paired speedup was **{s['median_speedup']:.2f}×** "
+            f"and the geometric mean was **{s['geometric_mean_speedup']:.2f}×**.", "",
             f"**{s['faster']} faster · {s['slower']} slower · {s['tied']} tied.** "
             f"TachyonGit used its native fetch in {s['native']} pairs and the Git fallback in {s['fallback']}. "
             f"Both modes count. Stock ran first in {s['stock_first']} pairs.", "",
@@ -281,6 +285,7 @@ def main():
     parser.add_argument("--output", type=Path, help="Markdown report, default stdout")
     parser.add_argument("--json", type=Path, help="sanitized summary JSON")
     parser.add_argument("--run-url")
+    parser.add_argument("--release", help="release tag used for this benchmark, e.g. v0.2.0")
     parser.add_argument("--expected-repos", type=Path, help="one owner/name per line")
     parser.add_argument("--samples", type=int, help="expected trials per project")
     args = parser.parse_args()
@@ -289,6 +294,8 @@ def main():
         parser.error("specify one artifact directory")
     if args.samples is not None and args.samples < 1:
         parser.error("sample count must be positive")
+    if args.release is not None and not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?", args.release):
+        parser.error("expected a version tag such as v0.2.0")
     expected = None
     if args.expected_repos:
         expected = [s.strip() for s in args.expected_repos.read_text().splitlines()
@@ -299,6 +306,8 @@ def main():
         report = summarize(root, expected, args.samples, args.run_url, args.json.resolve() if args.json else None)
     except ValueError as e:
         parser.error(str(e))
+    if args.release:
+        report["release"] = args.release
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(markdown(report))

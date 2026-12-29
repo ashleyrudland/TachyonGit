@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="843" viewBox="0 0 820 843" role="img" aria-labelledby="title description">
-<title id="title">GitHub Actions checkout times</title>
+<title id="title">GitHub Actions checkout times · v0.2.0</title>
 <desc id="description">Median times for two paired depth-one checkouts per repository. Bars divide median checkout v7 time by median tgit time. Values under one mean tgit took longer.</desc>
 <style>text {font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; font-variant-numeric: tabular-nums} .value {paint-order:stroke;stroke:#101422;stroke-width:4;stroke-linejoin:round}</style>
 <defs>
@@ -7,7 +7,7 @@
 </defs>
 <rect width="820" height="843" rx="17" fill="#101422"/>
 <path d="M0 17Q0 0 17 0H803Q820 0 820 17V113H0Z" fill="url(#header)"/>
-<text x="25" y="38" fill="#f6f8fc" font-size="28" font-weight="700" letter-spacing="-0.8">GitHub Actions checkout times</text>
+<text x="25" y="38" fill="#f6f8fc" font-size="28" font-weight="700" letter-spacing="-0.8">GitHub Actions checkout times · v0.2.0</text>
 <text x="26" y="63" fill="#c4cade" font-size="15" font-weight="400">Depth 1   ·   Two paired trials per repository   ·   Median times in seconds</text>
 <rect x="26" y="87" width="17" height="10" rx="2" fill="#9363ff"/>
 <text x="50" y="97" fill="#f6f8fc" font-size="14" font-weight="600">tgit slower</text>
@@ -24,125 +24,125 @@
 <path d="M737.0 152L737.0 792" stroke="#293046" fill="none"/>
 <text x="737.0" y="139" fill="#aebad2" font-size="13" font-weight="600" text-anchor="middle">4×</text>
 <path d="M25 152L795 152" stroke="#293046" fill="none"/>
-<text x="26" y="173" fill="#f6f8fc" font-size="14.5" font-weight="600">microsoft/vscode</text>
-<text x="286" y="173" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">14.01s</text>
-<text x="372" y="173" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">5.40s</text>
-<rect x="595.000" y="163" width="97.608" height="10" rx="2" fill="#27dfbe"/>
-<text x="700.608" y="173" fill="#51f0ce" font-size="14" font-weight="700" class="value">2.59×</text>
+<text x="26" y="173" fill="#f6f8fc" font-size="14.5" font-weight="600">python/cpython</text>
+<text x="286" y="173" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">8.35s</text>
+<text x="372" y="173" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">3.44s</text>
+<rect x="595.000" y="163" width="90.916" height="10" rx="2" fill="#27dfbe"/>
+<text x="693.916" y="173" fill="#51f0ce" font-size="14" font-weight="700" class="value">2.43×</text>
 <path d="M25 184L795 184" stroke="#293046" fill="none"/>
-<text x="26" y="205" fill="#f6f8fc" font-size="14.5" font-weight="600">kubernetes/kubernetes</text>
-<text x="286" y="205" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">11.77s</text>
-<text x="372" y="205" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">4.94s</text>
-<rect x="595.000" y="195" width="89.021" height="10" rx="2" fill="#27dfbe"/>
-<text x="692.021" y="205" fill="#51f0ce" font-size="14" font-weight="700" class="value">2.38×</text>
+<text x="26" y="205" fill="#f6f8fc" font-size="14.5" font-weight="600">nodejs/node</text>
+<text x="286" y="205" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">20.52s</text>
+<text x="372" y="205" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">8.58s</text>
+<rect x="595.000" y="195" width="89.306" height="10" rx="2" fill="#27dfbe"/>
+<text x="692.306" y="205" fill="#51f0ce" font-size="14" font-weight="700" class="value">2.39×</text>
 <path d="M25 216L795 216" stroke="#293046" fill="none"/>
-<text x="26" y="237" fill="#f6f8fc" font-size="14.5" font-weight="600">oven-sh/bun</text>
-<text x="286" y="237" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">28.32s</text>
-<text x="372" y="237" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">11.97s</text>
-<rect x="595.000" y="227" width="88.193" height="10" rx="2" fill="#27dfbe"/>
-<text x="691.193" y="237" fill="#51f0ce" font-size="14" font-weight="700" class="value">2.37×</text>
+<text x="26" y="237" fill="#f6f8fc" font-size="14.5" font-weight="600">kubernetes/kubernetes</text>
+<text x="286" y="237" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">12.29s</text>
+<text x="372" y="237" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">5.52s</text>
+<rect x="595.000" y="227" width="81.976" height="10" rx="2" fill="#27dfbe"/>
+<text x="684.976" y="237" fill="#51f0ce" font-size="14" font-weight="700" class="value">2.23×</text>
 <path d="M25 248L795 248" stroke="#293046" fill="none"/>
-<text x="26" y="269" fill="#f6f8fc" font-size="14.5" font-weight="600">nodejs/node</text>
-<text x="286" y="269" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">19.78s</text>
-<text x="372" y="269" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">9.08s</text>
-<rect x="595.000" y="259" width="79.765" height="10" rx="2" fill="#27dfbe"/>
-<text x="682.765" y="269" fill="#51f0ce" font-size="14" font-weight="700" class="value">2.18×</text>
+<text x="26" y="269" fill="#f6f8fc" font-size="14.5" font-weight="600">llvm/llvm-project</text>
+<text x="286" y="269" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">74.27s</text>
+<text x="372" y="269" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">33.68s</text>
+<rect x="595.000" y="259" width="80.995" height="10" rx="2" fill="#27dfbe"/>
+<text x="683.995" y="269" fill="#51f0ce" font-size="14" font-weight="700" class="value">2.20×</text>
 <path d="M25 280L795 280" stroke="#293046" fill="none"/>
-<text x="26" y="301" fill="#f6f8fc" font-size="14.5" font-weight="600">python/cpython</text>
-<text x="286" y="301" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">6.94s</text>
-<text x="372" y="301" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">3.19s</text>
-<rect x="595.000" y="291" width="79.651" height="10" rx="2" fill="#27dfbe"/>
-<text x="682.651" y="301" fill="#51f0ce" font-size="14" font-weight="700" class="value">2.18×</text>
+<text x="26" y="301" fill="#f6f8fc" font-size="14.5" font-weight="600">chromium/chromium</text>
+<text x="286" y="301" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">149.41s</text>
+<text x="372" y="301" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">73.89s</text>
+<rect x="595.000" y="291" width="72.130" height="10" rx="2" fill="#27dfbe"/>
+<text x="675.13" y="301" fill="#51f0ce" font-size="14" font-weight="700" class="value">2.02×</text>
 <path d="M25 312L795 312" stroke="#293046" fill="none"/>
-<text x="26" y="333" fill="#f6f8fc" font-size="14.5" font-weight="600">chromium/chromium</text>
-<text x="286" y="333" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">140.21s</text>
-<text x="372" y="333" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">67.22s</text>
-<rect x="595.000" y="323" width="75.301" height="10" rx="2" fill="#27dfbe"/>
-<text x="678.301" y="333" fill="#51f0ce" font-size="14" font-weight="700" class="value">2.09×</text>
+<text x="26" y="333" fill="#f6f8fc" font-size="14.5" font-weight="600">microsoft/vscode</text>
+<text x="286" y="333" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">9.27s</text>
+<text x="372" y="333" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">4.90s</text>
+<rect x="595.000" y="323" width="65.167" height="10" rx="2" fill="#27dfbe"/>
+<text x="668.167" y="333" fill="#51f0ce" font-size="14" font-weight="700" class="value">1.89×</text>
 <path d="M25 344L795 344" stroke="#293046" fill="none"/>
-<text x="26" y="365" fill="#f6f8fc" font-size="14.5" font-weight="600">git/git</text>
-<text x="286" y="365" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">4.67s</text>
-<text x="372" y="365" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">2.32s</text>
-<rect x="595.000" y="355" width="71.447" height="10" rx="2" fill="#27dfbe"/>
-<text x="674.447" y="365" fill="#51f0ce" font-size="14" font-weight="700" class="value">2.01×</text>
+<text x="26" y="365" fill="#f6f8fc" font-size="14.5" font-weight="600">torvalds/linux</text>
+<text x="286" y="365" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">37.99s</text>
+<text x="372" y="365" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">20.32s</text>
+<rect x="595.000" y="355" width="64.099" height="10" rx="2" fill="#27dfbe"/>
+<text x="667.099" y="365" fill="#51f0ce" font-size="14" font-weight="700" class="value">1.87×</text>
 <path d="M25 376L795 376" stroke="#293046" fill="none"/>
-<text x="26" y="397" fill="#f6f8fc" font-size="14.5" font-weight="600">ruby/ruby</text>
-<text x="286" y="397" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">5.07s</text>
-<text x="372" y="397" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">2.74s</text>
-<rect x="595.000" y="387" width="62.828" height="10" rx="2" fill="#27dfbe"/>
-<text x="665.828" y="397" fill="#51f0ce" font-size="14" font-weight="700" class="value">1.85×</text>
+<text x="26" y="397" fill="#f6f8fc" font-size="14.5" font-weight="600">rust-lang/rust</text>
+<text x="286" y="397" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">13.65s</text>
+<text x="372" y="397" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">7.39s</text>
+<rect x="595.000" y="387" width="62.907" height="10" rx="2" fill="#27dfbe"/>
+<text x="665.907" y="397" fill="#51f0ce" font-size="14" font-weight="700" class="value">1.85×</text>
 <path d="M25 408L795 408" stroke="#293046" fill="none"/>
-<text x="26" y="429" fill="#f6f8fc" font-size="14.5" font-weight="600">golang/go</text>
-<text x="286" y="429" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">8.06s</text>
-<text x="372" y="429" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">4.36s</text>
-<rect x="595.000" y="419" width="62.790" height="10" rx="2" fill="#27dfbe"/>
-<text x="665.79" y="429" fill="#51f0ce" font-size="14" font-weight="700" class="value">1.85×</text>
+<text x="26" y="429" fill="#f6f8fc" font-size="14.5" font-weight="600">oven-sh/bun</text>
+<text x="286" y="429" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">20.39s</text>
+<text x="372" y="429" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">11.37s</text>
+<rect x="595.000" y="419" width="59.824" height="10" rx="2" fill="#27dfbe"/>
+<text x="662.824" y="429" fill="#51f0ce" font-size="14" font-weight="700" class="value">1.79×</text>
 <path d="M25 440L795 440" stroke="#293046" fill="none"/>
-<text x="26" y="461" fill="#f6f8fc" font-size="14.5" font-weight="600">rust-lang/rust</text>
-<text x="286" y="461" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">11.48s</text>
-<text x="372" y="461" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">6.47s</text>
-<rect x="595.000" y="451" width="58.690" height="10" rx="2" fill="#27dfbe"/>
-<text x="661.69" y="461" fill="#51f0ce" font-size="14" font-weight="700" class="value">1.77×</text>
+<text x="26" y="461" fill="#f6f8fc" font-size="14.5" font-weight="600">ruby/ruby</text>
+<text x="286" y="461" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">4.75s</text>
+<text x="372" y="461" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">2.95s</text>
+<rect x="595.000" y="451" width="48.935" height="10" rx="2" fill="#27dfbe"/>
+<text x="651.935" y="461" fill="#51f0ce" font-size="14" font-weight="700" class="value">1.61×</text>
 <path d="M25 472L795 472" stroke="#293046" fill="none"/>
-<text x="26" y="493" fill="#f6f8fc" font-size="14.5" font-weight="600">torvalds/linux</text>
-<text x="286" y="493" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">39.04s</text>
-<text x="372" y="493" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">23.70s</text>
-<rect x="595.000" y="483" width="51.113" height="10" rx="2" fill="#27dfbe"/>
-<text x="654.113" y="493" fill="#51f0ce" font-size="14" font-weight="700" class="value">1.65×</text>
+<text x="26" y="493" fill="#f6f8fc" font-size="14.5" font-weight="600">golang/go</text>
+<text x="286" y="493" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">6.71s</text>
+<text x="372" y="493" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">4.19s</text>
+<rect x="595.000" y="483" width="48.218" height="10" rx="2" fill="#27dfbe"/>
+<text x="651.218" y="493" fill="#51f0ce" font-size="14" font-weight="700" class="value">1.60×</text>
 <path d="M25 504L795 504" stroke="#293046" fill="none"/>
-<text x="26" y="525" fill="#f6f8fc" font-size="14.5" font-weight="600">react/react</text>
-<text x="286" y="525" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">2.80s</text>
-<text x="372" y="525" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">2.08s</text>
-<rect x="595.000" y="515" width="30.321" height="10" rx="2" fill="#27dfbe"/>
-<text x="633.321" y="525" fill="#51f0ce" font-size="14" font-weight="700" class="value">1.34×</text>
+<text x="26" y="525" fill="#f6f8fc" font-size="14.5" font-weight="600">git/git</text>
+<text x="286" y="525" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">4.11s</text>
+<text x="372" y="525" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">2.71s</text>
+<rect x="595.000" y="515" width="42.654" height="10" rx="2" fill="#27dfbe"/>
+<text x="645.654" y="525" fill="#51f0ce" font-size="14" font-weight="700" class="value">1.52×</text>
 <path d="M25 536L795 536" stroke="#293046" fill="none"/>
-<text x="26" y="557" fill="#f6f8fc" font-size="14.5" font-weight="600">microsoft/TypeScript</text>
-<text x="286" y="557" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">6.89s</text>
-<text x="372" y="557" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">6.72s</text>
-<rect x="595.000" y="547" width="2.625" height="10" rx="2" fill="#27dfbe"/>
-<text x="605.625" y="557" fill="#51f0ce" font-size="14" font-weight="700" class="value">1.03×</text>
+<text x="26" y="557" fill="#f6f8fc" font-size="14.5" font-weight="600">react/react</text>
+<text x="286" y="557" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">2.98s</text>
+<text x="372" y="557" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">2.13s</text>
+<rect x="595.000" y="547" width="34.197" height="10" rx="2" fill="#27dfbe"/>
+<text x="637.197" y="557" fill="#51f0ce" font-size="14" font-weight="700" class="value">1.40×</text>
 <path d="M25 568L795 568" stroke="#293046" fill="none"/>
-<text x="26" y="589" fill="#f6f8fc" font-size="14.5" font-weight="600">denoland/deno</text>
-<text x="286" y="589" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">3.05s</text>
-<text x="372" y="589" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">3.10s</text>
-<rect x="593.311" y="579" width="1.689" height="10" rx="2" fill="#9363ff"/>
-<text x="585.311" y="589" fill="#b89aff" font-size="14" font-weight="700" text-anchor="end" class="value">0.98×</text>
+<text x="26" y="589" fill="#f6f8fc" font-size="14.5" font-weight="600">redis/redis</text>
+<text x="286" y="589" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">2.07s</text>
+<text x="372" y="589" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">1.91s</text>
+<rect x="595.000" y="579" width="8.324" height="10" rx="2" fill="#27dfbe"/>
+<text x="611.324" y="589" fill="#51f0ce" font-size="14" font-weight="700" class="value">1.08×</text>
 <path d="M25 600L795 600" stroke="#293046" fill="none"/>
-<text x="26" y="621" fill="#f6f8fc" font-size="14.5" font-weight="600">redis/redis</text>
-<text x="286" y="621" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">1.82s</text>
-<text x="372" y="621" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">1.92s</text>
-<rect x="589.738" y="611" width="5.262" height="10" rx="2" fill="#9363ff"/>
-<text x="581.738" y="621" fill="#b89aff" font-size="14" font-weight="700" text-anchor="end" class="value">0.95×</text>
+<text x="26" y="621" fill="#f6f8fc" font-size="14.5" font-weight="600">microsoft/TypeScript</text>
+<text x="286" y="621" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">6.52s</text>
+<text x="372" y="621" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">6.06s</text>
+<rect x="595.000" y="611" width="7.573" height="10" rx="2" fill="#27dfbe"/>
+<text x="610.573" y="621" fill="#51f0ce" font-size="14" font-weight="700" class="value">1.08×</text>
 <path d="M25 632L795 632" stroke="#293046" fill="none"/>
-<text x="26" y="653" fill="#f6f8fc" font-size="14.5" font-weight="600">Homebrew/brew</text>
-<text x="286" y="653" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">1.98s</text>
-<text x="372" y="653" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">2.08s</text>
-<rect x="589.650" y="643" width="5.350" height="10" rx="2" fill="#9363ff"/>
-<text x="581.65" y="653" fill="#b89aff" font-size="14" font-weight="700" text-anchor="end" class="value">0.95×</text>
+<text x="26" y="653" fill="#f6f8fc" font-size="14.5" font-weight="600">denoland/deno</text>
+<text x="286" y="653" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">3.60s</text>
+<text x="372" y="653" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">3.38s</text>
+<rect x="595.000" y="643" width="6.412" height="10" rx="2" fill="#27dfbe"/>
+<text x="609.412" y="653" fill="#51f0ce" font-size="14" font-weight="700" class="value">1.06×</text>
 <path d="M25 664L795 664" stroke="#293046" fill="none"/>
 <text x="26" y="685" fill="#f6f8fc" font-size="14.5" font-weight="600">curl/curl</text>
-<text x="286" y="685" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">1.89s</text>
-<text x="372" y="685" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">2.16s</text>
-<rect x="581.303" y="675" width="13.697" height="10" rx="2" fill="#9363ff"/>
-<text x="573.303" y="685" fill="#b89aff" font-size="14" font-weight="700" text-anchor="end" class="value">0.87×</text>
+<text x="286" y="685" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">2.01s</text>
+<text x="372" y="685" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">1.90s</text>
+<rect x="595.000" y="675" width="6.171" height="10" rx="2" fill="#27dfbe"/>
+<text x="609.171" y="685" fill="#51f0ce" font-size="14" font-weight="700" class="value">1.06×</text>
 <path d="M25 696L795 696" stroke="#293046" fill="none"/>
-<text x="26" y="717" fill="#f6f8fc" font-size="14.5" font-weight="600">nginx/nginx</text>
-<text x="286" y="717" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">1.07s</text>
-<text x="372" y="717" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">1.49s</text>
-<rect x="561.115" y="707" width="33.885" height="10" rx="2" fill="#9363ff"/>
-<text x="553.115" y="717" fill="#b89aff" font-size="14" font-weight="700" text-anchor="end" class="value">0.72×</text>
+<text x="26" y="717" fill="#f6f8fc" font-size="14.5" font-weight="600">Homebrew/brew</text>
+<text x="286" y="717" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">1.91s</text>
+<text x="372" y="717" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">2.22s</text>
+<rect x="579.388" y="707" width="15.612" height="10" rx="2" fill="#9363ff"/>
+<text x="571.388" y="717" fill="#b89aff" font-size="14" font-weight="700" text-anchor="end" class="value">0.86×</text>
 <path d="M25 728L795 728" stroke="#293046" fill="none"/>
-<text x="26" y="749" fill="#f6f8fc" font-size="14.5" font-weight="600">vuejs/core</text>
-<text x="286" y="749" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">1.28s</text>
-<text x="372" y="749" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">1.82s</text>
-<rect x="558.548" y="739" width="36.452" height="10" rx="2" fill="#9363ff"/>
-<text x="550.548" y="749" fill="#b89aff" font-size="14" font-weight="700" text-anchor="end" class="value">0.70×</text>
+<text x="26" y="749" fill="#f6f8fc" font-size="14.5" font-weight="600">nginx/nginx</text>
+<text x="286" y="749" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">1.25s</text>
+<text x="372" y="749" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">1.64s</text>
+<rect x="567.031" y="739" width="27.969" height="10" rx="2" fill="#9363ff"/>
+<text x="559.031" y="749" fill="#b89aff" font-size="14" font-weight="700" text-anchor="end" class="value">0.76×</text>
 <path d="M25 760L795 760" stroke="#293046" fill="none"/>
-<text x="26" y="781" fill="#f6f8fc" font-size="14.5" font-weight="600">llvm/llvm-project</text>
-<text x="286" y="781" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">69.03s</text>
-<text x="372" y="781" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">128.60s</text>
-<rect x="531.278" y="771" width="63.722" height="10" rx="2" fill="#9363ff"/>
-<text x="523.278" y="781" fill="#b89aff" font-size="14" font-weight="700" text-anchor="end" class="value">0.54×</text>
+<text x="26" y="781" fill="#f6f8fc" font-size="14.5" font-weight="600">vuejs/core</text>
+<text x="286" y="781" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">1.12s</text>
+<text x="372" y="781" fill="#d2dceb" font-size="14" font-weight="500" text-anchor="end">1.58s</text>
+<rect x="559.886" y="771" width="35.114" height="10" rx="2" fill="#9363ff"/>
+<text x="551.886" y="781" fill="#b89aff" font-size="14" font-weight="700" text-anchor="end" class="value">0.71×</text>
 <path d="M25 792L795 792" stroke="#293046" fill="none"/>
 <text x="26" y="822" fill="#aebad2" font-size="13" font-weight="500">Ubuntu 24.04 x64   ·   Log scale centered on 1×   ·   Below 1× means tgit took longer.</text>
 </svg>

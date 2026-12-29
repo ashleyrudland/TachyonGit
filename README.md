@@ -2,9 +2,9 @@
 
 *A tachyon is a hypothetical particle that travels faster than light.*
 
-**Start editing while Git history downloads.** In an earlier Apple M2 Pro trial, Git cloned its own repo in **85.79s**. With background history, `tgit` made the files editable in **3.50s** (**24.49×** sooner) and finished in **45.97s** (**1.87×** faster).
+**Start editing while Git history downloads.** On an Apple M2 Pro, Git cloned [its own repository](https://github.com/git/git) in **112.70s**. With background history, `tgit` made the files editable in **5.06s** (**22.26× sooner**) and finished in **50.20s**.
 
-`tgit` is a C++23 Git client built with [FTLC](https://github.com/rysana-os/ftlc). [v0.2.0](https://github.com/ashleyrudland/TachyonGit/releases/tag/v0.2.0) uses FTLC throughout on Apple silicon and pairs it with a system C++ compiler on Linux. It downloads objects in parallel for supported public GitHub HTTPS clones. Your installed Git handles GitLab, Bitbucket, SSH, private repos and most other commands.
+[`tgit` v0.2.0](https://github.com/ashleyrudland/TachyonGit/releases/tag/v0.2.0) is a C++23 client built with [FTLC](https://github.com/rysana-os/ftlc) on Apple silicon and FTLC plus GCC on Linux. It downloads objects in parallel for supported public GitHub HTTPS clones. Your installed Git handles GitLab, Bitbucket, SSH, private repos and most other commands.
 
 ## Install
 
@@ -18,14 +18,66 @@ On [macOS and Linux](GUIDE.md#install-a-release), `--git` adds a `git` link alon
 
 Plain `tgit clone` waits for full history. In parallel mode you can edit and commit right away. `tgit log` waits for the download. Other tools see a shallow repo until it finishes.
 
-## How much faster?
+## GitHub Actions
 
-![Eight cold clones on Apple M2 Pro. Editing started earlier in all eight. Full history finished faster in six.](benchmarks/clone-comparison.svg)
+```yaml
+- uses: ashleyrudland/TachyonGit@v0.2.0
+```
 
-Across eight matched trials before v0.2.0, files were editable **16.74× sooner** at the median. Full history took longer on Vue and Deno. With `TACHYON_WORKTREE_FIRST=lazy`, Redis was editable in **1.96s** versus **170.42s** for a full Git clone (**87.13×**). Lazy mode fetches history on first use.
+The Action keeps the inputs and outputs of `actions/checkout@v7`. On fresh GitHub-hosted Linux x64 runners, `tgit` can fetch a pinned public commit at depth one. Other configurations use the official checkout action.
+
+**1.57× median speedup** across 40 paired checkouts on 20 repositories. TachyonGit was faster in 32 pairs and slower in 8. Total checkout time fell from **766.4s to 399.5s** (**47.9% less**).
+
+![Median checkout times and speedups for all 20 repositories, including slower cases](benchmarks/actions-comparison.svg)
+
+Each pair used the same commit on a fresh runner. The second pair reversed the order. [Timings, verification and costs](benchmarks/ACTIONS.md) · [Workflow run](https://github.com/ashleyrudland/TachyonGit/actions/runs/52492424282)
+
+## Cloning on a Mac
+
+One fresh clone per mode of `git/git` on an Apple M2 Pro. All three had identical refs, indexes and [427,041 reachable objects](benchmarks/desktop-v0.2.0.json).
+
+| Mode | Files editable | Full history | Full clone speedup |
+| --- | ---: | ---: | ---: |
+| Git | 112.70s | 112.70s | 1.00× |
+| tgit | 35.56s | 35.56s | 3.17× |
+| tgit with background history | 5.06s | 50.20s | 2.25× |
 
 <details>
-<summary><strong>All 20 repositories · times and speedups</strong></summary>
+<summary><strong>v0.2.0 · Time to editable files on all 20 repositories</strong></summary>
+
+With `TACHYON_WORKTREE_FIRST=lazy`, the current files and index arrive first. History downloads on first use. Each row is one fresh Mac clone with up to eight connections. The timer stops when the command returns. Offline checks include the index, branch tracking and `git fsck --full`.
+
+| Repository | Tracked paths | Files editable |
+| --- | ---: | ---: |
+| [chromium/chromium](https://github.com/chromium/chromium/tree/3cb8bae37b7d70ca008df380d38f2133e92bfcb4) | 526,704 | 334.65s |
+| [llvm/llvm-project](https://github.com/llvm/llvm-project/tree/e9da9fd2f0e1e08a28daea7b5b916077580111a9) | 196,261 | 94.50s |
+| [torvalds/linux](https://github.com/torvalds/linux/tree/ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7) | 98,444 | 70.15s |
+| [oven-sh/bun](https://github.com/oven-sh/bun/tree/57894d8535dba76dec6ce1576c0c235f95ba8ed1) | 105,424 | 42.53s |
+| [nodejs/node](https://github.com/nodejs/node/tree/8bafaca36e3776b82b2739a3509a8cfdc1f693d5) | 58,416 | 33.95s |
+| [microsoft/TypeScript](https://github.com/microsoft/TypeScript/tree/89f33179f4362995cc4a9d523e49493f52127b31) | 70,189 | 30.05s |
+| [rust-lang/rust](https://github.com/rust-lang/rust/tree/52425e399f63c24507127cb1b36ad4564c2708ef) | 65,770 | 26.71s |
+| [microsoft/vscode](https://github.com/microsoft/vscode/tree/ad79150669ec7bdb26575cddb46783b9c3595d87) | 21,772 | 24.28s |
+| [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes/tree/61b3841fb8dc311affbbc448a5a98760ee44a363) | 32,133 | 17.66s |
+| [golang/go](https://github.com/golang/go/tree/d8a24c1c9c551029d7e96bede05c9824b3d5a9aa) | 16,825 | 11.19s |
+| [denoland/deno](https://github.com/denoland/deno/tree/5dc81de6790f4e801eb44cc78f2a313ed11b31f7) | 15,003 | 8.55s |
+| [ruby/ruby](https://github.com/ruby/ruby/tree/c0b5ef7a1319c190dc37f7d0f375c2fa34cf61eb) | 12,142 | 8.35s |
+| [python/cpython](https://github.com/python/cpython/tree/804bc649354ba0f329cfe0eaf5ce9fe8ac24fcd7) | 5,783 | 7.64s |
+| [git/git](https://github.com/git/git/tree/b8df996a24bc06948c56486b388fbc1434fcb18b) | 4,882 | 5.16s |
+| [react/react](https://github.com/react/react/tree/599f5cd016e136d27f191af4312be13d20284397) | 7,353 | 5.03s |
+| [redis/redis](https://github.com/redis/redis/tree/3e14ddad960a2a723c627213a90282323c12d03a) | 1,963 | 2.85s |
+| [curl/curl](https://github.com/curl/curl/tree/9f00bb2688d110a16cc801ea4619be9b826dbfe6) | 4,907 | 2.55s |
+| [Homebrew/brew](https://github.com/Homebrew/brew/tree/d7e4852e01d24d995f34d2d5751dd53abd7e8c92) | 3,961 | 2.08s |
+| [vuejs/core](https://github.com/vuejs/core/tree/79fb253e7fc416c8d38f2473cec57aa9527a74df) | 710 | 1.67s |
+| [nginx/nginx](https://github.com/nginx/nginx/tree/a6e4d98bcac55fce38eafd4d1541dd56be755a42) | 544 | 1.47s |
+
+[Mac measurements and commits](benchmarks/desktop-v0.2.0.json) · [Reproduce](GUIDE.md#large-repository-comparison)
+
+</details>
+
+<details>
+<summary><strong>Earlier Mac trials · background and full clone comparisons before v0.2.0</strong></summary>
+
+![Eight earlier cold clones on Apple M2 Pro. Editing started earlier in all eight. Full history finished faster in six.](benchmarks/clone-comparison.svg)
 
 Each speedup divides Git’s full-clone time by the time in that cell. **Edit** and **Finish** are milestones in one background run. **Full** downloads all history before returning. **Lazy** downloads the current files and defers history.
 
@@ -58,21 +110,4 @@ A dash means no measurement. † Stopped before completion. ‡ Ruby finished, b
 
 </details>
 
-## GitHub Actions
-
-```yaml
-- uses: ashleyrudland/TachyonGit@v0.2.0
-```
-
-Keeps the inputs and outputs of `actions/checkout@v7`. On fresh GitHub-hosted Linux x64 runners, `tgit` can fetch a pinned public commit at depth one. Other configurations use the official checkout action.
-
-The previous release (v0.1.0) achieved a **1.64× median speedup** across 40 paired checkouts on 20 repos. `tgit` won 29 pairs and cut total checkout time by **23.2%**. Chromium went from **140.2s to 67.2s**. LLVM was slower.
-
-<details>
-<summary><strong>Compare all 20 repos on GitHub Actions</strong></summary>
-
-![Median checkout times and speedups for 20 projects, including slower results](benchmarks/actions-comparison.svg)
-
-</details>
-
-[Hosted runner timings and costs](benchmarks/ACTIONS.md) · [How it works](GUIDE.md) · [Compatibility tests](benchmarks/COMPATIBILITY.md)
+[How it works](GUIDE.md) · [Compatibility tests](benchmarks/COMPATIBILITY.md) · [Local runtime benchmarks](benchmarks/RUNTIME.md)

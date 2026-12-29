@@ -2,7 +2,7 @@
 
 TachyonGit is an experimental C++23 client for public GitHub repositories. Its default `git clone` waits for all history and a usable checkout. The optional `fast/git` launcher returns as soon as the current files are ready, then finishes history in the background. Both use an empty destination, with no repository mirror, shared object store or previous checkout.
 
-**[20-project comparison](benchmarks/LARGE.md)** · [Git compatibility results](benchmarks/COMPATIBILITY.md) · [Interactive charts](benchmarks/large.html) · [Weekly project activity](benchmarks/POPULARITY.md) · [Full-clone and background timings](benchmarks/FULL.md) · [Earlier shallow, sparse and indexing experiments](benchmarks/RESULTS.md)
+**[v0.2.0 on 20 repositories](benchmarks/ACTIONS.md)** · [Mac clone measurements](benchmarks/desktop-v0.2.0.json) · [Git compatibility results](benchmarks/COMPATIBILITY.md) · [Earlier desktop trials](benchmarks/LARGE.md) · [Weekly project activity](benchmarks/POPULARITY.md)
 
 ## Install a release
 
@@ -44,10 +44,13 @@ To reproduce the [hosted comparison](benchmarks/ACTIONS.md), run the [benchmark 
 
 ```sh
 gh workflow run benchmark.yml --ref v0.2.0 -f suite=all -f samples=2
-# After the workflow completes, set RUN_ID to its run number from the URL.
-gh run download "$RUN_ID" -D "pairs-$RUN_ID"
+# Set RUN_ID to the numeric ID after /actions/runs/ in the completed run's URL.
+gh run download "$RUN_ID" --pattern 'pair-*' -D "pairs-$RUN_ID"
 PYTHONPATH=benchmarks python3 -B -c 'from large import REPOS; print("\n".join(REPOS))' > expected.txt
-python3 -B benchmarks/actions_report.py "pairs-$RUN_ID" --samples 2 --expected-repos expected.txt
+python3 -B benchmarks/actions_report.py "pairs-$RUN_ID" --samples 2 --expected-repos expected.txt \
+  --release v0.2.0 --run-url "https://github.com/ashleyrudland/TachyonGit/actions/runs/$RUN_ID" \
+  --json benchmarks/actions-results.json --output benchmarks/ACTIONS.md
+python3 -B benchmarks/clone_comparison.py
 ```
 
 ## Build on Apple silicon
@@ -233,7 +236,9 @@ The harness checks a full `fsck`, every reachable object ID, refs, HEAD, the ind
 
 ### Large repository comparison
 
-Open [the 20-project report](benchmarks/LARGE.md) or [interactive chart](benchmarks/large.html). The reports rebuild offline with `python3 -B benchmarks/large_report.py`. Refresh the separate weekly star counts and package downloads with [the activity collector](benchmarks/POPULARITY.md).
+The [v0.2.0 Mac results](benchmarks/desktop-v0.2.0.json) record one fresh lazy snapshot per project. Run the first Python command below without the two `--repo` options to time all 20 projects. Point `--binary` at the installed `tgit` to measure the public release. On macOS, mount a case-sensitive APFS volume at `$root/volume` first.
+
+The [earlier 20-project report](benchmarks/LARGE.md) and [interactive chart](benchmarks/large.html) rebuild offline with `python3 -B benchmarks/large_report.py`. Refresh the separate weekly star counts and package downloads with [the activity collector](benchmarks/POPULARITY.md).
 
 Use a case-sensitive filesystem for Linux. A full matrix can transfer tens of gigabytes and take hours. The following subset uses a new directory on a case-sensitive volume. Use a canonical GitHub owner and repository name and add each further project as another `--repo` on both commands. The `--lanes` setting is a harness option. The underlying commands use plain `git clone URL repo` without depth, checkout or filter flags.
 

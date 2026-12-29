@@ -119,12 +119,14 @@ def actions_chart(data):
     rows = sorted(projects.items(), key=lambda item: -item[1]["ratio_of_medians"])
     pitch, center = 32, 595
     bottom = TOP + pitch * len(rows)
-    svg, text, line = frame(bottom, "GitHub Actions checkout times",
+    release = data.get("release")
+    heading = "GitHub Actions checkout times" + (f" · {release}" if release else "")
+    svg, text, line = frame(bottom, heading,
                             "Median times for two paired depth-one checkouts per repository. "
                             "Bars divide median checkout v7 time by median tgit time. "
                             "Values under one mean tgit took longer.")
     end = ' text-anchor="end"'
-    text(25, 38, "GitHub Actions checkout times", 28, weight=700, extra=' letter-spacing="-0.8"')
+    text(25, 38, heading, 28, weight=700, extra=' letter-spacing="-0.8"')
     text(26, 63, "Depth 1   ·   Two paired trials per repository   ·   Median times in seconds", 15, "#c4cade")
     for x, label, color in ((26, "tgit slower", SERIES[2][2]), (162, "tgit faster", SERIES[1][2])):
         svg.append(f'<rect x="{x}" y="87" width="17" height="10" rx="2" fill="{color}"/>')

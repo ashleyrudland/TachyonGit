@@ -1,0 +1,145 @@
+{
+  "release": "v0.2.0",
+  "date": "2026-12-29",
+  "platform": "Apple M2 Pro, case-sensitive APFS",
+  "git": "git version 2.54.0 (Apple Git-157)",
+  "archive_sha256": "bfe78d48efd0d48f6f2cfe4389054957b27adb82496bbee4ab5267befe037812",
+  "mode": "lazy",
+  "lanes": 8,
+  "verification": "Fresh directories. Clean working tree, depth-one boundary, complete objects at HEAD, tracking refs, index and git fsck --full checked offline.",
+  "failed_attempts": [],
+  "projects": {
+    "nginx/nginx": {
+      "head": "a6e4d98bcac55fce38eafd4d1541dd56be755a42",
+      "tree": "14d4359f59eb1f86b1fdda4e87c1491b93852f6e",
+      "files": 544,
+      "ready_seconds": 1.469937
+    },
+    "vuejs/core": {
+      "head": "79fb253e7fc416c8d38f2473cec57aa9527a74df",
+      "tree": "75ac64e3078988d829f46f21992e020e3beaf74d",
+      "files": 710,
+      "ready_seconds": 1.669234
+    },
+    "Homebrew/brew": {
+      "head": "d7e4852e01d24d995f34d2d5751dd53abd7e8c92",
+      "tree": "6e4192d877d74d63f9dfd646ab0c4701e22315af",
+      "files": 3961,
+      "ready_seconds": 2.084005
+    },
+    "redis/redis": {
+      "head": "3e14ddad960a2a723c627213a90282323c12d03a",
+      "tree": "df4f60745b70c262bbc5f13acc2097ca82cca3ca",
+      "files": 1963,
+      "ready_seconds": 2.84866
+    },
+    "denoland/deno": {
+      "head": "5dc81de6790f4e801eb44cc78f2a313ed11b31f7",
+      "tree": "1176528852b21dca5d831c1b80bf11c1e6a4cb5b",
+      "files": 15003,
+      "ready_seconds": 8.547354
+    },
+    "ruby/ruby": {
+      "head": "c0b5ef7a1319c190dc37f7d0f375c2fa34cf61eb",
+      "tree": "8bb35bfd609b2b2d9f2977963770c7f78c9b5233",
+      "files": 12142,
+      "ready_seconds": 8.348266
+    },
+    "react/react": {
+      "head": "599f5cd016e136d27f191af4312be13d20284397",
+      "tree": "e5aea473f87d3719e8ef9d2f7e65a4113dfca591",
+      "files": 7353,
+      "ready_seconds": 5.028999
+    },
+    "oven-sh/bun": {
+      "head": "57894d8535dba76dec6ce1576c0c235f95ba8ed1",
+      "tree": "7c979ec66ebdcd591d0ce9e4e0e5066f7d611454",
+      "files": 105424,
+      "ready_seconds": 42.534987
+    },
+    "microsoft/TypeScript": {
+      "head": "89f33179f4362995cc4a9d523e49493f52127b31",
+      "tree": "9759cb4d3b9a8f2622d22ef93b9c86e771d55b71",
+      "files": 70189,
+      "ready_seconds": 30.051021
+    },
+    "python/cpython": {
+      "head": "804bc649354ba0f329cfe0eaf5ce9fe8ac24fcd7",
+      "tree": "705e261045e9b82d602c5f186f45fbace5ed8e6e",
+      "files": 5783,
+      "ready_seconds": 7.642203
+    },
+    "rust-lang/rust": {
+      "head": "52425e399f63c24507127cb1b36ad4564c2708ef",
+      "tree": "7c7bad02ae32e1408c8ecc0f6d8880861886177d",
+      "files": 65770,
+      "ready_seconds": 26.708975
+    },
+    "nodejs/node": {
+      "head": "8bafaca36e3776b82b2739a3509a8cfdc1f693d5",
+      "tree": "379342a1e55b8e04c6be3cf32d3ded2af707b7e2",
+      "files": 58416,
+      "ready_seconds": 33.947331
+    },
+    "microsoft/vscode": {
+      "head": "ad79150669ec7bdb26575cddb46783b9c3595d87",
+      "tree": "15bed29a1e50d945d5b5e2e1560aef512a808912",
+      "files": 21772,
+      "ready_seconds": 24.27938
+    },
+    "kubernetes/kubernetes": {
+      "head": "61b3841fb8dc311affbbc448a5a98760ee44a363",
+      "tree": "1f568076284afef946196cbc0282b12274ef0d01",
+      "files": 32133,
+      "ready_seconds": 17.659412
+    },
+    "torvalds/linux": {
+      "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+      "tree": "37931e206edc0b476954c1d2440bd58cac506c1e",
+      "files": 98444,
+      "ready_seconds": 70.146126
+    },
+    "llvm/llvm-project": {
+      "head": "e9da9fd2f0e1e08a28daea7b5b916077580111a9",
+      "tree": "75c9e7719a46d9cba5e141d444de0e0cfae008ca",
+      "files": 196261,
+      "ready_seconds": 94.503974
+    },
+    "chromium/chromium": {
+      "head": "3cb8bae37b7d70ca008df380d38f2133e92bfcb4",
+      "tree": "0298b73490d9681db66ec35bc22fd7bef60edb4e",
+      "files": 526704,
+      "ready_seconds": 334.649058
+    },
+    "git/git": {
+      "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+      "tree": "2541f57a4d2bdcbdab39ff0e367fd06a7a0ff8a5",
+      "files": 4882,
+      "ready_seconds": 5.164209
+    },
+    "curl/curl": {
+      "head": "9f00bb2688d110a16cc801ea4619be9b826dbfe6",
+      "tree": "c6d61074083be57d9cf32c2597472c845e48218d",
+      "files": 4907,
+      "ready_seconds": 2.552974
+    },
+    "golang/go": {
+      "head": "d8a24c1c9c551029d7e96bede05c9824b3d5a9aa",
+      "tree": "ef6c26df4b5e0dfce6b1bf02d1690d605238c322",
+      "files": 16825,
+      "ready_seconds": 11.191819
+    }
+  },
+  "full_history": {
+    "repo": "git/git",
+    "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+    "files": 4882,
+    "reachable_objects": 427041,
+    "reachable_sha256": "26d40a5cea271851958d45ee8df77f2dfaf4cf372e86d01f0e0dc92527eb3b28",
+    "git_seconds": 112.70313,
+    "tgit_seconds": 35.560532,
+    "parallel_edit_seconds": 5.062848,
+    "parallel_complete_seconds": 50.200244,
+    "verification": "All three full repositories matched offline, including refs, index, reachable objects and git fsck --full. Background completion timed through the first history command."
+  }
+}

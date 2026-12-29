@@ -62,8 +62,15 @@ class ActionsReport(unittest.TestCase):
         self.assertAlmostEqual(obs["aggregate_speedup"], 130/73)
         self.assertEqual(data["private_scenario"]["minutes_saved"], -1)
         md = report.markdown(data)
+        self.assertIn("43.8% less time", md)
         self.assertIn("$0.006 higher", md)
         self.assertIn("sample 2 (fallback)", md)
+
+    def test_slowdown_and_tie_use_the_stock_total(self):
+        self.put("a", pair(stock=10, tgit=15))
+        self.assertIn("50.0% more time", report.markdown(report.summarize(self.root)))
+        self.put("b", pair(sample=2, stock=15, tgit=10))
+        self.assertIn("same total time", report.markdown(report.summarize(self.root)))
 
     def test_equivalence_and_malformed_inputs(self):
         for field, value in (("head", "b"*40), ("tree", "b"*40), ("index", "b"*64),
@@ -111,7 +118,7 @@ class ActionsReport(unittest.TestCase):
         output, summary = self.root / "summary.md", self.root / "summary.json"
         url = "https://github.com/org/project/actions/runs/123"
         cmd = [sys.executable, "-B", SCRIPT, "--input", self.root, "--expected-repos", expected,
-               "--samples", "2", "--run-url", url, "--output", output, "--json", summary]
+               "--samples", "2", "--run-url", url, "--release", "v0.2.0", "--output", output, "--json", summary]
         subprocess.run(cmd, check=True)
         self.assertIsNone(json.loads(summary.read_text())["observed"])
         self.assertIn("0 of 4", output.read_text())
@@ -119,6 +126,8 @@ class ActionsReport(unittest.TestCase):
         subprocess.run(cmd, check=True)
         text = output.read_text()
         self.assertIn("1 of 4", text)
+        self.assertIn("[v0.2.0 benchmark]", text)
+        self.assertEqual(json.loads(summary.read_text())["release"], "v0.2.0")
         self.assertIn(url, text)
         self.assertIn("same number of rounded minutes", text)
         self.assertNotIn(str(self.root), text)
