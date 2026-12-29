@@ -426,7 +426,7 @@ struct Budget {
 
 Entry entry_header(Bytes& in, uint32_t offset, Budget& budget) {
     require(budget.entries.fetch_add(1, std::memory_order_relaxed) < max_entries);
-    Entry entry;
+    Entry entry{};
     entry.offset = offset;
     size_t initial = in.size();
     auto b = pop(in);

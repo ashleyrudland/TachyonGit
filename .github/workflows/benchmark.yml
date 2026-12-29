@@ -10,7 +10,7 @@ on:
       variant:
         description: Released Action or experimental bundled Linux client
         type: choice
-        options: [release, adaptive, subtrees, stream, fused, packets, profile]
+        options: [release, adaptive, subtrees, stream, fused, packets, connections, profile]
         default: release
       project:
         description: Optional owner/name to rerun one project from the suite
@@ -42,7 +42,7 @@ jobs:
           SAMPLES: ${{ inputs.samples }}
           PROJECT: ${{ inputs.project }}
         run: |
-          if [[ "${{ inputs.variant == 'profile' }}" == true ]]; then
+          if [[ "${{ inputs.variant == 'profile' || inputs.variant == 'connections' }}" == true ]]; then
             [[ "$SUITE" == all && "$SAMPLES" == 1 && "$PROJECT" =~ ^(torvalds/linux|llvm/llvm-project)$ ]]
           fi
           python3 benchmarks/actions_trial.py plan "$SUITE" "$SAMPLES" --project "$PROJECT" >> "$GITHUB_OUTPUT"
@@ -60,7 +60,7 @@ jobs:
       TG_PIPELINE: ${{ inputs.variant == 'stream' && '1' || '0' }}
       TG_FRONTIER: ${{ inputs.variant == 'subtrees' && '1' || '0' }}
       TG_FUSED: ${{ inputs.variant == 'fused' && '1' || '0' }}
-      TG_PACKETS: ${{ inputs.variant == 'packets' && '1' || '0' }}
+      TG_PACKETS: ${{ (inputs.variant == 'packets' || inputs.variant == 'connections') && '1' || '0' }}
       TRIAL_REPO: ${{ matrix.repo }}
       TRIAL_SHA: ${{ matrix.sha }}
       TRIAL_SAMPLE: ${{ matrix.sample }}
@@ -127,6 +127,7 @@ jobs:
         env:
           TRIAL_OUTCOME: ${{ inputs.variant == 'release' && steps.tgit.outcome || steps.experiment.outcome }}
           TRIAL_COMMIT: ${{ steps.tgit.outputs.commit || steps.experiment.outputs.commit }}
+          TRIAL_CONNECTIONS: ${{ inputs.variant == 'connections' && '1' || '0' }}
           TRIAL_STORAGE: ${{ inputs.variant == 'profile' && '1' || '0' }}
           TRIAL_MODE: ${{ steps.tgit.outputs.mode || steps.experiment.outputs.mode }}
         run: python3 benchmarks/actions_trial.py finish tgit

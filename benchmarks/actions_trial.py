@@ -154,6 +154,10 @@ def trial(command, client):
         raw["verified"] = client != first
         save()
         print(f"{client} checkout took {state['seconds']:.3f} seconds")
+        if client == "tgit" and os.getenv("TRIAL_CONNECTIONS") == "1":
+            from connection_trial import profile
+            raw["connection_trials"] = profile(dest, repo, sha)
+            save()
         if client == "tgit" and os.getenv("TRIAL_STORAGE") == "1":
             from checkout_storage import profile
             profile(dest, repo)
