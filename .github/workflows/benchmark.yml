@@ -7,6 +7,11 @@ on:
         type: choice
         options: [smoke, all]
         default: smoke
+      variant:
+        description: Released Action or experimental bundled Linux client
+        type: choice
+        options: [release, adaptive, subtrees, stream]
+        default: release
       project:
         description: Optional owner/name to rerun one project from the suite
         type: string
@@ -48,7 +53,8 @@ jobs:
       max-parallel: 8
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
-      TG_PIPELINE: '1'
+      TG_PIPELINE: ${{ inputs.variant == 'stream' && '1' || '0' }}
+      TG_FRONTIER: ${{ inputs.variant == 'subtrees' && '1' || '0' }}
       TRIAL_REPO: ${{ matrix.repo }}
       TRIAL_SHA: ${{ matrix.sha }}
       TRIAL_SAMPLE: ${{ matrix.sample }}
@@ -60,6 +66,7 @@ jobs:
           persist-credentials: false
 
       - name: Build the bundled static candidate and measure setup separately
+        if: inputs.variant != 'release'
         env:
           ENGINE: ftlc
         run: |
@@ -103,13 +110,18 @@ jobs:
       - id: before_tgit
         run: python3 benchmarks/actions_trial.py start tgit
       - id: tgit
+        if: inputs.variant == 'release'
+        uses: ./
+        with: *checkout
+      - id: experiment
+        if: inputs.variant != 'release'
         uses: ./benchmarks/ftlc-checkout
         with: *checkout
       - if: "!cancelled() && steps.before_tgit.outcome == 'success'"
         env:
-          TRIAL_OUTCOME: ${{ steps.tgit.outcome }}
-          TRIAL_COMMIT: ${{ steps.tgit.outputs.commit }}
-          TRIAL_MODE: ${{ steps.tgit.outputs.mode }}
+          TRIAL_OUTCOME: ${{ inputs.variant == 'release' && steps.tgit.outcome || steps.experiment.outcome }}
+          TRIAL_COMMIT: ${{ steps.tgit.outputs.commit || steps.experiment.outputs.commit }}
+          TRIAL_MODE: ${{ steps.tgit.outputs.mode || steps.experiment.outputs.mode }}
         run: python3 benchmarks/actions_trial.py finish tgit
 
       - if: matrix.first == 'tgit'

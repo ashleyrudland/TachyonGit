@@ -1,4 +1,4 @@
-FTLC ?= $(if $(wildcard $(BUILD)/toolchain/ftlc),$(BUILD)/toolchain/ftlc,ftlc)
+FTLC ?= $(if $(wildcard $(TOOLCHAIN)/ftlc),$(TOOLCHAIN)/ftlc,ftlc)
 CXX ?= c++
 BUILD ?= build
 PREFIX ?= /usr/local
@@ -40,7 +40,7 @@ endif
 
 IO_SOURCES := src/io.cpp src/history.cpp src/hydrate.cpp src/objects.cpp src/transport.cpp src/fast_index.cpp src/checkout.cpp
 VERIFY := $(BUILD)/$(ENGINE)-sha1.o $(BUILD)/$(ENGINE)-ubc_check.o $(Z_OBJECTS)
-HEADERS := $(wildcard src/*.hpp) $(IO_HEADERS) $(BUILD)/.engine
+HEADERS := $(wildcard src/*.hpp) $(IO_HEADERS) $(BUILD)/.engine $(wildcard $(firstword $(IO_CXX)))
 .PHONY: all test test-http install bootstrap FORCE
 all: $(BUILD)/tachyon $(BUILD)/tachyon-io $(BUILD)/tgit $(BUILD)/git $(BUILD)/fast/git
 
@@ -49,21 +49,22 @@ bootstrap:
 ifneq ($(ZLIB),)
 	sh tools/bootstrap-zlib.sh "$(TOOLCHAIN)"
 
-$(BUILD)/zlib-%.o: $(ZLIB)/%.c $(wildcard $(ZLIB)/*.h) | $(BUILD)
+$(BUILD)/zlib-%.o: $(ZLIB)/%.c $(wildcard $(ZLIB)/*.h) $(BUILD)/.engine | $(BUILD)
 	$(IO_CC) $(OPT) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 endif
 
 $(BUILD):
 	mkdir -p $@
 
-# A compiler switch must relink the helper even when both sets of objects exist.
+# Rebuild both programs when the compiler changes in an existing build directory.
 $(BUILD)/.engine: FORCE | $(BUILD)
-	@echo "$(ENGINE)" | cmp -s - $@ || echo "$(ENGINE)" > $@
+	@printf '%s\n' "$(ENGINE)" "$(FTLC)" "$(IO_CC)" "$(IO_CXX)" | cmp -s - $@ || \
+	    printf '%s\n' "$(ENGINE)" "$(FTLC)" "$(IO_CC)" "$(IO_CXX)" > $@
 
-$(BUILD)/$(ENGINE)-%.o: third_party/sha1dc/%.c third_party/sha1dc/sha1.h third_party/sha1dc/ubc_check.h | $(BUILD)
+$(BUILD)/$(ENGINE)-%.o: third_party/sha1dc/%.c third_party/sha1dc/sha1.h third_party/sha1dc/ubc_check.h $(BUILD)/.engine | $(BUILD)
 	$(IO_CC) $(OPT) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
-$(BUILD)/tachyon: src/main.cpp | $(BUILD)
+$(BUILD)/tachyon: src/main.cpp $(BUILD)/.engine $(wildcard $(firstword $(FTLC))) | $(BUILD)
 	$(FTLC) $(STD) $(OPT) $< -o $@
 
 $(BUILD)/tachyon-io: $(IO_SOURCES) $(HTTP) $(HEADERS) $(VERIFY) | $(BUILD)
@@ -105,6 +106,7 @@ test: all $(BUILD)/fixture/tachyon-io $(BUILD)/checkout-driver $(BUILD)/graph-dr
 	python3 -B tests/action.py
 	python3 -B tests/actions_trial.py
 	python3 -B tests/actions_report.py
+	python3 -B tests/ftlc_stream.py $(BUILD)/tachyon-io
 
 install: all
 	install -d "$(DESTDIR)$(PREFIX)/bin"

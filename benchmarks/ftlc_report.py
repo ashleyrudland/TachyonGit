@@ -6,6 +6,7 @@ from pathlib import Path
 from statistics import median
 
 from actions_report import require, summarize
+from actions_trial import SMOKE
 from large import REPOS
 
 METRICS = ("init", "fetch-and-index", "refs", "connectivity", "checkout", "publish",
@@ -14,17 +15,17 @@ METRICS = ("init", "fetch-and-index", "refs", "connectivity", "checkout", "publi
            "plan-ready", "verify-and-publish")
 
 
-def report(folder, run_id, samples):
+def report(folder, run_id, samples, projects=REPOS):
     url = f"https://github.com/ashleyrudland/TachyonGit/actions/runs/{run_id}"
-    result = summarize(folder, REPOS, samples, url)
-    require(not result["exclusions"] and result["valid_pairs"] == len(REPOS) * samples,
+    result = summarize(folder, projects, samples, url)
+    require(not result["exclusions"] and result["valid_pairs"] == len(projects) * samples,
             f"Incomplete run or rejected pair: {result['exclusions']}")
     trials = {(r["repo"], r["sample"]): r for r in result["measurements"]}
-    for name in REPOS:
+    for name in projects:
         rows = [trials[name, i + 1] for i in range(samples)]
         require(len({r["sha"] for r in rows}) == 1, "target changed between samples")
-        if samples == 2:
-            require(rows[0]["order"] == rows[1]["order"][::-1], "unbalanced order")
+        for earlier, later in zip(rows, rows[1:]):
+            require(earlier["order"] == later["order"][::-1], "unbalanced order")
     for path in folder.rglob("pair*.json"):
         raw = json.loads(path.read_text())
         row = trials[raw["repo"], raw["sample"]]
@@ -58,9 +59,13 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("pairs", type=Path)
     cli.add_argument("--run-id", type=int, required=True)
-    cli.add_argument("--samples", type=int, choices=(1, 2), default=2)
+    cli.add_argument("--samples", type=int, choices=(1, 2, 3), default=2)
+    scope = cli.add_mutually_exclusive_group()
+    scope.add_argument("--smoke", action="store_true")
+    scope.add_argument("--project", choices=REPOS)
     cli.add_argument("--output", type=Path, required=True)
     args = cli.parse_args()
-    data = report(args.pairs, args.run_id, args.samples)
+    projects = [args.project] if args.project else SMOKE if args.smoke else REPOS
+    data = report(args.pairs, args.run_id, args.samples, projects)
     args.output.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
     print(json.dumps(data["observed"], indent=2))

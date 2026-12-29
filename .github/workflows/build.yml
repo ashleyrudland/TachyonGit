@@ -8,6 +8,8 @@ on:
       - actions/**
       - install.sh
       - benchmarks/actions_*.py
+      - benchmarks/ftlc*
+      - benchmarks/ftlc-checkout/**
       - .github/workflows/benchmark.yml
       - tests/**
       - tools/**
@@ -53,3 +55,23 @@ jobs:
           path: build/TachyonGit-Linux-*.tar.gz*
           if-no-files-found: error
           retention-days: 5
+
+  system:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the default Linux engine and compiler switching
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcurl4-openssl-dev libssl-dev zlib1g-dev
+          make -j2 FTLC=g++ all
+          make ENGINE=ftlc bootstrap
+          make -j2 ENGINE=ftlc
+          for bin in build/tachyon build/tachyon-io; do
+            if readelf -d "$bin" | grep -q NEEDED; then exit 1; fi
+          done
+          make -j2 test test-http
+          readelf -d build/tachyon-io | grep libcurl

@@ -7,9 +7,10 @@ case "$(uname -s)-$(uname -m)" in
     *) echo 'A native Linux arm64 or x86_64 build environment is required.' >&2; exit 1 ;;
 esac
 build=${BUILD:-build}
+toolchain=${TOOLCHAIN:-$build/toolchain}
 compiler=${FTLC:-}
 if test -z "$compiler"; then
-    compiler=$build/toolchain/ftlc
+    compiler=$toolchain/ftlc
     if ! test -x "$compiler"; then compiler=ftlc; fi
     if ! "$compiler" --version >/dev/null 2>&1; then
         if test "$arch" = arm64 || test "${ENGINE:-}" = ftlc; then
@@ -21,7 +22,7 @@ if test -z "$compiler"; then
     fi
 fi
 out="$build/linux-$arch"
-make -j2 BUILD="$out" TOOLCHAIN="$build/toolchain" FTLC="$compiler"
+make -j2 BUILD="$out" TOOLCHAIN="$toolchain" FTLC="$compiler"
 "$out/tgit" --version
 "$out/tachyon-io" read /usr/bin/git --version
 sh tools/package-release.sh "$out" "Linux-$arch" "$build"
