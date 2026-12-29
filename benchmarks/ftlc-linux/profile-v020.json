@@ -1,0 +1,819 @@
+{
+  "unit": "seconds",
+  "totals": {
+    "stock": {
+      "fetch": 597.954501,
+      "checkout": 150.657078,
+      "other": 17.766316498,
+      "total": 766.377895498
+    },
+    "tgit": {
+      "fetch": 204.449085,
+      "checkout": 162.377852,
+      "other": 32.706686892,
+      "total": 399.533623892
+    }
+  },
+  "pairs": [
+    {
+      "repo": "Homebrew/brew",
+      "sample": 1,
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "stock": {
+        "fetch": 1.227947,
+        "checkout": 0.179588,
+        "other": 0.398234381,
+        "total": 1.805769381
+      },
+      "tgit": {
+        "fetch": 0.987284,
+        "checkout": 0.180516,
+        "other": 0.639240614,
+        "total": 1.807040614
+      }
+    },
+    {
+      "repo": "Homebrew/brew",
+      "sample": 2,
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "tgit": {
+        "fetch": 1.578549,
+        "checkout": 0.165193,
+        "other": 0.888816126,
+        "total": 2.632558126
+      },
+      "stock": {
+        "fetch": 1.493242,
+        "checkout": 0.160223,
+        "other": 0.352740518,
+        "total": 2.006205518
+      }
+    },
+    {
+      "repo": "chromium/chromium",
+      "sample": 1,
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "stock": {
+        "fetch": 111.122004,
+        "checkout": 34.653157,
+        "other": 0.605866631,
+        "total": 146.381027631
+      },
+      "tgit": {
+        "fetch": 29.551138,
+        "checkout": 35.310224,
+        "other": 0.924075491,
+        "total": 65.785437491
+      }
+    },
+    {
+      "repo": "chromium/chromium",
+      "sample": 2,
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "tgit": {
+        "fetch": 36.500334,
+        "checkout": 44.351713,
+        "other": 1.134244439,
+        "total": 81.986291439
+      },
+      "stock": {
+        "fetch": 113.984484,
+        "checkout": 37.648296,
+        "other": 0.807318492,
+        "total": 152.440098492
+      }
+    },
+    {
+      "repo": "curl/curl",
+      "sample": 1,
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "stock": {
+        "fetch": 1.345171,
+        "checkout": 0.144341,
+        "other": 0.282838176,
+        "total": 1.772350176
+      },
+      "tgit": {
+        "fetch": 0.935969,
+        "checkout": 0.150823,
+        "other": 0.641147869,
+        "total": 1.727939869
+      }
+    },
+    {
+      "repo": "curl/curl",
+      "sample": 2,
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "tgit": {
+        "fetch": 1.000002,
+        "checkout": 0.225951,
+        "other": 0.839433539,
+        "total": 2.065386539
+      },
+      "stock": {
+        "fetch": 1.602151,
+        "checkout": 0.22058,
+        "other": 0.433781064,
+        "total": 2.256512064
+      }
+    },
+    {
+      "repo": "denoland/deno",
+      "sample": 1,
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "stock": {
+        "fetch": 1.857377,
+        "checkout": 0.864718,
+        "other": 0.492596638,
+        "total": 3.214691638
+      },
+      "tgit": {
+        "fetch": 1.703399,
+        "checkout": 0.989432,
+        "other": 0.757647129,
+        "total": 3.450478129
+      }
+    },
+    {
+      "repo": "denoland/deno",
+      "sample": 2,
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "tgit": {
+        "fetch": 1.41353,
+        "checkout": 0.782538,
+        "other": 1.117777685,
+        "total": 3.313845685
+      },
+      "stock": {
+        "fetch": 2.753528,
+        "checkout": 0.826963,
+        "other": 0.406078485,
+        "total": 3.986569485
+      }
+    },
+    {
+      "repo": "git/git",
+      "sample": 1,
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "tgit": {
+        "fetch": 1.174493,
+        "checkout": 0.400538,
+        "other": 0.884995789,
+        "total": 2.460026789
+      },
+      "stock": {
+        "fetch": 3.15607,
+        "checkout": 0.386461,
+        "other": 0.454888074,
+        "total": 3.997419074
+      }
+    },
+    {
+      "repo": "git/git",
+      "sample": 2,
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "stock": {
+        "fetch": 3.679746,
+        "checkout": 0.246835,
+        "other": 0.29756191,
+        "total": 4.22414291
+      },
+      "tgit": {
+        "fetch": 1.869579,
+        "checkout": 0.252363,
+        "other": 0.839374715,
+        "total": 2.961316715
+      }
+    },
+    {
+      "repo": "golang/go",
+      "sample": 1,
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "tgit": {
+        "fetch": 2.188306,
+        "checkout": 1.456555,
+        "other": 1.049511499,
+        "total": 4.694372499
+      },
+      "stock": {
+        "fetch": 5.035694,
+        "checkout": 1.386504,
+        "other": 0.599722199,
+        "total": 7.021920199
+      }
+    },
+    {
+      "repo": "golang/go",
+      "sample": 2,
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "stock": {
+        "fetch": 5.033428,
+        "checkout": 0.941248,
+        "other": 0.420403514,
+        "total": 6.395079514
+      },
+      "tgit": {
+        "fetch": 2.060503,
+        "checkout": 0.978777,
+        "other": 0.645806824,
+        "total": 3.685086824
+      }
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "sample": 1,
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "tgit": {
+        "fetch": 3.310344,
+        "checkout": 1.872446,
+        "other": 0.810222929,
+        "total": 5.993012929
+      },
+      "stock": {
+        "fetch": 11.188183,
+        "checkout": 1.788739,
+        "other": 0.434364019,
+        "total": 13.411286019
+      }
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "sample": 2,
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "stock": {
+        "fetch": 9.701741,
+        "checkout": 1.16887,
+        "other": 0.298931667,
+        "total": 11.169542667
+      },
+      "tgit": {
+        "fetch": 2.837524,
+        "checkout": 1.271807,
+        "other": 0.939165762,
+        "total": 5.048496762
+      }
+    },
+    {
+      "repo": "llvm/llvm-project",
+      "sample": 1,
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "tgit": {
+        "fetch": 19.887645,
+        "checkout": 10.056879,
+        "other": 0.818672661,
+        "total": 30.763196661
+      },
+      "stock": {
+        "fetch": 68.616339,
+        "checkout": 9.092205,
+        "other": 0.382328414,
+        "total": 78.090872414
+      }
+    },
+    {
+      "repo": "llvm/llvm-project",
+      "sample": 2,
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "stock": {
+        "fetch": 54.816796,
+        "checkout": 15.071822,
+        "other": 0.567783535,
+        "total": 70.456401535
+      },
+      "tgit": {
+        "fetch": 19.202421,
+        "checkout": 16.303479,
+        "other": 1.099738631,
+        "total": 36.605638631
+      }
+    },
+    {
+      "repo": "microsoft/TypeScript",
+      "sample": 1,
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "stock": {
+        "fetch": 3.592849,
+        "checkout": 2.130416,
+        "other": 0.404876534,
+        "total": 6.128141534
+      },
+      "tgit": {
+        "fetch": 2.553624,
+        "checkout": 2.352872,
+        "other": 0.677673041,
+        "total": 5.584169041
+      }
+    },
+    {
+      "repo": "microsoft/TypeScript",
+      "sample": 2,
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "tgit": {
+        "fetch": 2.744402,
+        "checkout": 2.838349,
+        "other": 0.948821732,
+        "total": 6.531572732
+      },
+      "stock": {
+        "fetch": 3.840383,
+        "checkout": 2.642032,
+        "other": 0.43491399,
+        "total": 6.91732899
+      }
+    },
+    {
+      "repo": "microsoft/vscode",
+      "sample": 1,
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "stock": {
+        "fetch": 7.936919,
+        "checkout": 2.329765,
+        "other": 0.298271788,
+        "total": 10.564955788
+      },
+      "tgit": {
+        "fetch": 2.484746,
+        "checkout": 1.531022,
+        "other": 0.880491219,
+        "total": 4.896259219
+      }
+    },
+    {
+      "repo": "microsoft/vscode",
+      "sample": 2,
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "tgit": {
+        "fetch": 2.197538,
+        "checkout": 2.026767,
+        "other": 0.687710621,
+        "total": 4.912015621
+      },
+      "stock": {
+        "fetch": 5.811277,
+        "checkout": 1.796344,
+        "other": 0.358021608,
+        "total": 7.965642608
+      }
+    },
+    {
+      "repo": "nginx/nginx",
+      "sample": 1,
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "stock": {
+        "fetch": 0.78235,
+        "checkout": 0.037241,
+        "other": 0.349429061,
+        "total": 1.169020061
+      },
+      "tgit": {
+        "fetch": 0.875078,
+        "checkout": 0.03705,
+        "other": 0.594396358,
+        "total": 1.506524358
+      }
+    },
+    {
+      "repo": "nginx/nginx",
+      "sample": 2,
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "tgit": {
+        "fetch": 0.897036,
+        "checkout": 0.042197,
+        "other": 0.842900992,
+        "total": 1.782133992
+      },
+      "stock": {
+        "fetch": 0.897846,
+        "checkout": 0.042462,
+        "other": 0.393506998,
+        "total": 1.333814998
+      }
+    },
+    {
+      "repo": "nodejs/node",
+      "sample": 1,
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "tgit": {
+        "fetch": 3.870378,
+        "checkout": 3.718573,
+        "other": 0.915192823,
+        "total": 8.504143823
+      },
+      "stock": {
+        "fetch": 17.350445,
+        "checkout": 3.390024,
+        "other": 0.412637797,
+        "total": 21.153106797
+      }
+    },
+    {
+      "repo": "nodejs/node",
+      "sample": 2,
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "stock": {
+        "fetch": 15.986972,
+        "checkout": 3.463982,
+        "other": 0.444043858,
+        "total": 19.894997858
+      },
+      "tgit": {
+        "fetch": 4.229314,
+        "checkout": 3.730977,
+        "other": 0.700710541,
+        "total": 8.661001541
+      }
+    },
+    {
+      "repo": "oven-sh/bun",
+      "sample": 1,
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "tgit": {
+        "fetch": 4.66213,
+        "checkout": 3.17461,
+        "other": 0.677355867,
+        "total": 8.514095867
+      },
+      "stock": {
+        "fetch": 14.848707,
+        "checkout": 3.056808,
+        "other": 0.322085696,
+        "total": 18.227600696
+      }
+    },
+    {
+      "repo": "oven-sh/bun",
+      "sample": 2,
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "stock": {
+        "fetch": 15.066606,
+        "checkout": 6.839522,
+        "other": 0.650869195,
+        "total": 22.556997195
+      },
+      "tgit": {
+        "fetch": 6.155045,
+        "checkout": 7.082672,
+        "other": 0.991306675,
+        "total": 14.229023675
+      }
+    },
+    {
+      "repo": "python/cpython",
+      "sample": 1,
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "tgit": {
+        "fetch": 2.29083,
+        "checkout": 0.470046,
+        "other": 0.637972029,
+        "total": 3.398848029
+      },
+      "stock": {
+        "fetch": 8.610034,
+        "checkout": 0.471109,
+        "other": 0.277086264,
+        "total": 9.358229264
+      }
+    },
+    {
+      "repo": "python/cpython",
+      "sample": 2,
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "stock": {
+        "fetch": 6.077399,
+        "checkout": 0.535523,
+        "other": 0.735403866,
+        "total": 7.348325866
+      },
+      "tgit": {
+        "fetch": 2.107649,
+        "checkout": 0.540372,
+        "other": 0.8303915,
+        "total": 3.4784125
+      }
+    },
+    {
+      "repo": "react/react",
+      "sample": 1,
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "stock": {
+        "fetch": 2.165827,
+        "checkout": 0.281695,
+        "other": 0.42675317,
+        "total": 2.87427517
+      },
+      "tgit": {
+        "fetch": 1.281752,
+        "checkout": 0.30558,
+        "other": 0.692527245,
+        "total": 2.279859245
+      }
+    },
+    {
+      "repo": "react/react",
+      "sample": 2,
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "tgit": {
+        "fetch": 0.968104,
+        "checkout": 0.314215,
+        "other": 0.707162073,
+        "total": 1.989481073
+      },
+      "stock": {
+        "fetch": 2.282889,
+        "checkout": 0.302451,
+        "other": 0.50181065,
+        "total": 3.08715065
+      }
+    },
+    {
+      "repo": "redis/redis",
+      "sample": 1,
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "tgit": {
+        "fetch": 0.896507,
+        "checkout": 0.135231,
+        "other": 0.688820877,
+        "total": 1.720558877
+      },
+      "stock": {
+        "fetch": 1.481907,
+        "checkout": 0.132618,
+        "other": 0.627670614,
+        "total": 2.242195614
+      }
+    },
+    {
+      "repo": "redis/redis",
+      "sample": 2,
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "stock": {
+        "fetch": 1.33425,
+        "checkout": 0.141773,
+        "other": 0.422271977,
+        "total": 1.898294977
+      },
+      "tgit": {
+        "fetch": 1.220273,
+        "checkout": 0.144008,
+        "other": 0.732493384,
+        "total": 2.096774384
+      }
+    },
+    {
+      "repo": "ruby/ruby",
+      "sample": 1,
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "tgit": {
+        "fetch": 1.860517,
+        "checkout": 0.454042,
+        "other": 0.693717622,
+        "total": 3.008276622
+      },
+      "stock": {
+        "fetch": 3.804758,
+        "checkout": 0.442766,
+        "other": 0.325303661,
+        "total": 4.572827661
+      }
+    },
+    {
+      "repo": "ruby/ruby",
+      "sample": 2,
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "stock": {
+        "fetch": 3.710444,
+        "checkout": 0.72443,
+        "other": 0.490169113,
+        "total": 4.925043113
+      },
+      "tgit": {
+        "fetch": 1.40269,
+        "checkout": 0.717812,
+        "other": 0.761682595,
+        "total": 2.882184595
+      }
+    },
+    {
+      "repo": "rust-lang/rust",
+      "sample": 1,
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "stock": {
+        "fetch": 9.805718,
+        "checkout": 2.423391,
+        "other": 0.425373535,
+        "total": 12.654482535
+      },
+      "tgit": {
+        "fetch": 3.71621,
+        "checkout": 2.605521,
+        "other": 0.689247725,
+        "total": 7.010978725
+      }
+    },
+    {
+      "repo": "rust-lang/rust",
+      "sample": 2,
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "tgit": {
+        "fetch": 4.598221,
+        "checkout": 2.343848,
+        "other": 0.817523943,
+        "total": 7.759592943
+      },
+      "stock": {
+        "fetch": 11.978912,
+        "checkout": 2.239231,
+        "other": 0.424205708,
+        "total": 14.642348708
+      }
+    },
+    {
+      "repo": "torvalds/linux",
+      "sample": 1,
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "stock": {
+        "fetch": 43.855525,
+        "checkout": 6.48108,
+        "other": 0.602461409,
+        "total": 50.939066409
+      },
+      "tgit": {
+        "fetch": 10.650445,
+        "checkout": 6.859055,
+        "other": 0.922466716,
+        "total": 18.431966716
+      }
+    },
+    {
+      "repo": "torvalds/linux",
+      "sample": 2,
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "tgit": {
+        "fetch": 15.202447,
+        "checkout": 6.100513,
+        "other": 0.905518412,
+        "total": 22.208478412
+      },
+      "stock": {
+        "fetch": 18.854362,
+        "checkout": 5.868824,
+        "other": 0.323017856,
+        "total": 25.046203856
+      }
+    },
+    {
+      "repo": "vuejs/core",
+      "sample": 1,
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "tgit": {
+        "fetch": 0.718656,
+        "checkout": 0.057695,
+        "other": 0.885049904,
+        "total": 1.661400904
+      },
+      "stock": {
+        "fetch": 0.559334,
+        "checkout": 0.05734,
+        "other": 0.491104652,
+        "total": 1.107778652
+      }
+    },
+    {
+      "repo": "vuejs/core",
+      "sample": 2,
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "stock": {
+        "fetch": 0.704887,
+        "checkout": 0.045701,
+        "other": 0.389589781,
+        "total": 1.140177781
+      },
+      "tgit": {
+        "fetch": 0.664473,
+        "checkout": 0.045591,
+        "other": 0.795681296,
+        "total": 1.505745296
+      }
+    }
+  ]
+}

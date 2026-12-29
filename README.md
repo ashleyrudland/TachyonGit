@@ -32,6 +32,10 @@ The Action keeps the inputs and outputs of `actions/checkout@v7`. On fresh GitHu
 
 Each pair used the same commit on a fresh runner. The second pair reversed the order. [Timings, verification and costs](benchmarks/ACTIONS.md) · [Workflow run](https://github.com/ashleyrudland/TachyonGit/actions/runs/52492424282)
 
+**On this experimental branch** both Linux binaries build with FTLC. [See all 100 hosted comparisons](benchmarks/FTLC-LINUX.md), including the streaming prototype that checked out Chromium in **51.57s** against **138.29s** for stock.
+
+[Reusing decompressed files](benchmarks/FUSED.md) cut local Linux checkout time by **25%** against the previous TachyonGit build. The Mac run was **6% slower** overall. This path is opt-in.
+
 ## Cloning on a Mac
 
 One fresh clone per mode of `git/git` on an Apple M2 Pro. All three had identical refs, indexes and [427,041 reachable objects](benchmarks/desktop-v0.2.0.json).

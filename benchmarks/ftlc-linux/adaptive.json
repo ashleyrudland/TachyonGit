@@ -1,0 +1,1781 @@
+{
+  "runner": "ubuntu-24.04",
+  "run_url": "https://github.com/ashleyrudland/TachyonGit/actions/runs/52500145556",
+  "expected_repos": 20,
+  "samples_per_project": 2,
+  "expected_pairs": 40,
+  "valid_pairs": 40,
+  "covered_repos": 20,
+  "exclusions": {},
+  "projects": {
+    "Homebrew/brew": {
+      "pairs": 2,
+      "stock_seconds": 3.53861971,
+      "tgit_seconds": 2.095765454,
+      "seconds_saved": 1.442854256,
+      "stock_median": 1.769309855,
+      "tgit_median": 1.047882727,
+      "median_speedup": 1.7144207480471993,
+      "ratio_of_medians": 1.6884617041693064,
+      "geometric_mean_speedup": 1.702173956386253,
+      "aggregate_speedup": 1.6884617041693064,
+      "faster": 2,
+      "slower": 0,
+      "tied": 0,
+      "native": 2,
+      "fallback": 0,
+      "stock_first": 1,
+      "fsck_checks": 4
+    },
+    "chromium/chromium": {
+      "pairs": 2,
+      "stock_seconds": 296.36787163400004,
+      "tgit_seconds": 151.848204213,
+      "seconds_saved": 144.51966742100004,
+      "stock_median": 148.18393581700002,
+      "tgit_median": 75.9241021065,
+      "median_speedup": 1.9538972662123602,
+      "ratio_of_medians": 1.9517377447432958,
+      "geometric_mean_speedup": 1.948639000294715,
+      "aggregate_speedup": 1.9517377447432958,
+      "faster": 2,
+      "slower": 0,
+      "tied": 0,
+      "native": 2,
+      "fallback": 0,
+      "stock_first": 1,
+      "fsck_checks": 4
+    },
+    "curl/curl": {
+      "pairs": 2,
+      "stock_seconds": 3.77100034,
+      "tgit_seconds": 2.069170394,
+      "seconds_saved": 1.7018299460000001,
+      "stock_median": 1.88550017,
+      "tgit_median": 1.034585197,
+      "median_speedup": 1.8371367046434157,
+      "ratio_of_medians": 1.8224696965193483,
+      "geometric_mean_speedup": 1.8285693262856326,
+      "aggregate_speedup": 1.8224696965193483,
+      "faster": 2,
+      "slower": 0,
+      "tied": 0,
+      "native": 2,
+      "fallback": 0,
+      "stock_first": 1,
+      "fsck_checks": 4
+    },
+    "denoland/deno": {
+      "pairs": 2,
+      "stock_seconds": 5.17863341,
+      "tgit_seconds": 5.09444796,
+      "seconds_saved": 0.08418544999999966,
+      "stock_median": 2.589316705,
+      "tgit_median": 2.54722398,
+      "median_speedup": 1.0159687335873586,
+      "ratio_of_medians": 1.0165249406139776,
+      "geometric_mean_speedup": 1.0159598021730611,
+      "aggregate_speedup": 1.0165249406139776,
+      "faster": 2,
+      "slower": 0,
+      "tied": 0,
+      "native": 2,
+      "fallback": 0,
+      "stock_first": 1,
+      "fsck_checks": 4
+    },
+    "git/git": {
+      "pairs": 2,
+      "stock_seconds": 7.74902846,
+      "tgit_seconds": 4.262809528,
+      "seconds_saved": 3.486218932,
+      "stock_median": 3.87451423,
+      "tgit_median": 2.131404764,
+      "median_speedup": 1.8227724097689109,
+      "ratio_of_medians": 1.8178218869740688,
+      "geometric_mean_speedup": 1.8213506816730438,
+      "aggregate_speedup": 1.8178218869740688,
+      "faster": 2,
+      "slower": 0,
+      "tied": 0,
+      "native": 2,
+      "fallback": 0,
+      "stock_first": 1,
+      "fsck_checks": 4
+    },
+    "golang/go": {
+      "pairs": 2,
+      "stock_seconds": 12.096999687,
+      "tgit_seconds": 4.8004072749999995,
+      "seconds_saved": 7.296592412000001,
+      "stock_median": 6.0484998435,
+      "tgit_median": 2.4002036374999998,
+      "median_speedup": 2.546164526870517,
+      "ratio_of_medians": 2.5199944492209783,
+      "geometric_mean_speedup": 2.537822244657403,
+      "aggregate_speedup": 2.5199944492209783,
+      "faster": 2,
+      "slower": 0,
+      "tied": 0,
+      "native": 2,
+      "fallback": 0,
+      "stock_first": 1,
+      "fsck_checks": 4
+    },
+    "kubernetes/kubernetes": {
+      "pairs": 2,
+      "stock_seconds": 26.135151798000003,
+      "tgit_seconds": 8.352207619000001,
+      "seconds_saved": 17.782944179,
+      "stock_median": 13.067575899000001,
+      "tgit_median": 4.176103809500001,
+      "median_speedup": 3.1254086916968804,
+      "ratio_of_medians": 3.12913100226897,
+      "geometric_mean_speedup": 3.123447772749795,
+      "aggregate_speedup": 3.12913100226897,
+      "faster": 2,
+      "slower": 0,
+      "tied": 0,
+      "native": 2,
+      "fallback": 0,
+      "stock_first": 1,
+      "fsck_checks": 4
+    },
+    "llvm/llvm-project": {
+      "pairs": 2,
+      "stock_seconds": 142.99842646,
+      "tgit_seconds": 54.686514961,
+      "seconds_saved": 88.31191149899999,
+      "stock_median": 71.49921323,
+      "tgit_median": 27.3432574805,
+      "median_speedup": 2.6260645280429307,
+      "ratio_of_medians": 2.6148754690617997,
+      "geometric_mean_speedup": 2.6176804284330752,
+      "aggregate_speedup": 2.6148754690617997,
+      "faster": 2,
+      "slower": 0,
+      "tied": 0,
+      "native": 2,
+      "fallback": 0,
+      "stock_first": 1,
+      "fsck_checks": 4
+    },
+    "microsoft/TypeScript": {
+      "pairs": 2,
+      "stock_seconds": 11.126573943,
+      "tgit_seconds": 9.355688595,
+      "seconds_saved": 1.7708853480000002,
+      "stock_median": 5.5632869715,
+      "tgit_median": 4.6778442975,
+      "median_speedup": 1.1942869961332496,
+      "ratio_of_medians": 1.1892843407535414,
+      "geometric_mean_speedup": 1.1935077030305514,
+      "aggregate_speedup": 1.1892843407535414,
+      "faster": 2,
+      "slower": 0,
+      "tied": 0,
+      "native": 2,
+      "fallback": 0,
+      "stock_first": 1,
+      "fsck_checks": 4
+    },
+    "microsoft/vscode": {
+      "pairs": 2,
+      "stock_seconds": 18.803595972,
+      "tgit_seconds": 11.064348994,
+      "seconds_saved": 7.739246978000001,
+      "stock_median": 9.401797986,
+      "tgit_median": 5.532174497,
+      "median_speedup": 1.7029878090711665,
+      "ratio_of_medians": 1.6994760362491148,
+      "geometric_mean_speedup": 1.7011374505639707,
+      "aggregate_speedup": 1.6994760362491148,
+      "faster": 2,
+      "slower": 0,
+      "tied": 0,
+      "native": 2,
+      "fallback": 0,
+      "stock_first": 1,
+      "fsck_checks": 4
+    },
+    "nginx/nginx": {
+      "pairs": 2,
+      "stock_seconds": 2.480737441,
+      "tgit_seconds": 1.844319783,
+      "seconds_saved": 0.636417658,
+      "stock_median": 1.2403687205,
+      "tgit_median": 0.9221598915,
+      "median_speedup": 1.3472648836757395,
+      "ratio_of_medians": 1.3450690405569434,
+      "geometric_mean_speedup": 1.3454288687476839,
+      "aggregate_speedup": 1.3450690405569434,
+      "faster": 2,
+      "slower": 0,
+      "tied": 0,
+      "native": 2,
+      "fallback": 0,
+      "stock_first": 1,
+      "fsck_checks": 4
+    },
+    "nodejs/node": {
+      "pairs": 2,
+      "stock_seconds": 42.069808991,
+      "tgit_seconds": 13.073423365,
+      "seconds_saved": 28.996385626000002,
+      "stock_median": 21.0349044955,
+      "tgit_median": 6.5367116825,
+      "median_speedup": 3.2646921798623945,
+      "ratio_of_medians": 3.217964248264823,
+      "geometric_mean_speedup": 3.2505344460706054,
+      "aggregate_speedup": 3.217964248264823,
+      "faster": 2,
+      "slower": 0,
+      "tied": 0,
+      "native": 2,
+      "fallback": 0,
+      "stock_first": 1,
+      "fsck_checks": 4
+    },
+    "oven-sh/bun": {
+      "pairs": 2,
+      "stock_seconds": 39.902941835,
+      "tgit_seconds": 18.141506278,
+      "seconds_saved": 21.761435557,
+      "stock_median": 19.9514709175,
+      "tgit_median": 9.070753139,
+      "median_speedup": 2.3187484756258296,
+      "ratio_of_medians": 2.1995385181102542,
+      "geometric_mean_speedup": 2.2774154134558175,
+      "aggregate_speedup": 2.1995385181102542,
+      "faster": 2,
+      "slower": 0,
+      "tied": 0,
+      "native": 2,
+      "fallback": 0,
+      "stock_first": 1,
+      "fsck_checks": 4
+    },
+    "python/cpython": {
+      "pairs": 2,
+      "stock_seconds": 13.653396109,
+      "tgit_seconds": 4.74961026,
+      "seconds_saved": 8.903785848999998,
+      "stock_median": 6.8266980545,
+      "tgit_median": 2.37480513,
+      "median_speedup": 3.0641089755843756,
+      "ratio_of_medians": 2.8746350461606083,
+      "geometric_mean_speedup": 2.9812693376265855,
+      "aggregate_speedup": 2.8746350461606083,
+      "faster": 2,
+      "slower": 0,
+      "tied": 0,
+      "native": 2,
+      "fallback": 0,
+      "stock_first": 1,
+      "fsck_checks": 4
+    },
+    "react/react": {
+      "pairs": 2,
+      "stock_seconds": 5.617456851,
+      "tgit_seconds": 2.92116534,
+      "seconds_saved": 2.696291511,
+      "stock_median": 2.8087284255,
+      "tgit_median": 1.46058267,
+      "median_speedup": 1.9295272245406951,
+      "ratio_of_medians": 1.9230191369448468,
+      "geometric_mean_speedup": 1.9272435382177566,
+      "aggregate_speedup": 1.9230191369448468,
+      "faster": 2,
+      "slower": 0,
+      "tied": 0,
+      "native": 2,
+      "fallback": 0,
+      "stock_first": 1,
+      "fsck_checks": 4
+    },
+    "redis/redis": {
+      "pairs": 2,
+      "stock_seconds": 3.794219504,
+      "tgit_seconds": 1.932157343,
+      "seconds_saved": 1.8620621609999999,
+      "stock_median": 1.897109752,
+      "tgit_median": 0.9660786715,
+      "median_speedup": 1.9651296003616674,
+      "ratio_of_medians": 1.9637218044100044,
+      "geometric_mean_speedup": 1.9649817378650694,
+      "aggregate_speedup": 1.9637218044100044,
+      "faster": 2,
+      "slower": 0,
+      "tied": 0,
+      "native": 2,
+      "fallback": 0,
+      "stock_first": 1,
+      "fsck_checks": 4
+    },
+    "ruby/ruby": {
+      "pairs": 2,
+      "stock_seconds": 4.212852831999999,
+      "tgit_seconds": 5.247506276999999,
+      "seconds_saved": -1.034653445,
+      "stock_median": 2.1064264159999997,
+      "tgit_median": 2.6237531384999997,
+      "median_speedup": 0.8193698143400753,
+      "ratio_of_medians": 0.8028294983590736,
+      "geometric_mean_speedup": 0.8105855314537812,
+      "aggregate_speedup": 0.8028294983590736,
+      "faster": 0,
+      "slower": 2,
+      "tied": 0,
+      "native": 2,
+      "fallback": 0,
+      "stock_first": 1,
+      "fsck_checks": 4
+    },
+    "rust-lang/rust": {
+      "pairs": 2,
+      "stock_seconds": 23.161926557,
+      "tgit_seconds": 10.375814532,
+      "seconds_saved": 12.786112025000001,
+      "stock_median": 11.5809632785,
+      "tgit_median": 5.187907266,
+      "median_speedup": 2.243701237018385,
+      "ratio_of_medians": 2.2322995930166654,
+      "geometric_mean_speedup": 2.2351979719527244,
+      "aggregate_speedup": 2.2322995930166654,
+      "faster": 2,
+      "slower": 0,
+      "tied": 0,
+      "native": 2,
+      "fallback": 0,
+      "stock_first": 1,
+      "fsck_checks": 4
+    },
+    "torvalds/linux": {
+      "pairs": 2,
+      "stock_seconds": 70.94041561,
+      "tgit_seconds": 28.858699127,
+      "seconds_saved": 42.081716483,
+      "stock_median": 35.470207805,
+      "tgit_median": 14.4293495635,
+      "median_speedup": 2.489380521009316,
+      "ratio_of_medians": 2.4581986630030954,
+      "geometric_mean_speedup": 2.476797942339993,
+      "aggregate_speedup": 2.4581986630030954,
+      "faster": 2,
+      "slower": 0,
+      "tied": 0,
+      "native": 2,
+      "fallback": 0,
+      "stock_first": 1,
+      "fsck_checks": 4
+    },
+    "vuejs/core": {
+      "pairs": 2,
+      "stock_seconds": 1.902437956,
+      "tgit_seconds": 1.097999668,
+      "seconds_saved": 0.8044382880000001,
+      "stock_median": 0.951218978,
+      "tgit_median": 0.548999834,
+      "median_speedup": 1.7341858739659557,
+      "ratio_of_medians": 1.732639828084174,
+      "geometric_mean_speedup": 1.7338748557105377,
+      "aggregate_speedup": 1.732639828084174,
+      "faster": 2,
+      "slower": 0,
+      "tied": 0,
+      "native": 2,
+      "fallback": 0,
+      "stock_first": 1,
+      "fsck_checks": 4
+    }
+  },
+  "measurements": [
+    {
+      "repo": "Homebrew/brew",
+      "sample": 1,
+      "sha": "cb03e5f217eecdd1bb94594660269c23a8795633",
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "files": 3962,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 1.755670995,
+      "tgit_seconds": 0.914900538,
+      "speedup": 1.9189747104509844,
+      "phases": {
+        "init": 0.023379,
+        "fetch-and-index": 0.576031,
+        "refs": 0.003913,
+        "connectivity": 0.004159,
+        "checkout": 0.201911,
+        "publish": 0.00034,
+        "requests": 9,
+        "bytes": 6073774,
+        "native_checkout": true,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.012683999999999918,
+        "longest_http": 0.416296
+      },
+      "build": {
+        "compile": 0.40478415199999773,
+        "bootstrap": 0.7497630090000023
+      }
+    },
+    {
+      "repo": "Homebrew/brew",
+      "sample": 2,
+      "sha": "cb03e5f217eecdd1bb94594660269c23a8795633",
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "files": 3962,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 1.782948715,
+      "tgit_seconds": 1.180864916,
+      "speedup": 1.509866785643414,
+      "phases": {
+        "init": 0.003482,
+        "fetch-and-index": 0.857315,
+        "refs": 0.004304,
+        "connectivity": 0.003587,
+        "checkout": 0.22372,
+        "publish": 0.000336,
+        "requests": 9,
+        "bytes": 6073819,
+        "native_checkout": true,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.005837000000000092,
+        "longest_http": 0.586166
+      },
+      "build": {
+        "compile": 0.290335013,
+        "bootstrap": 0.9401503740000017
+      }
+    },
+    {
+      "repo": "chromium/chromium",
+      "sample": 1,
+      "sha": "3e71041f0ccc70be9a7038dc3e0372f238e8abe6",
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "files": 526704,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 156.823693709,
+      "tgit_seconds": 74.779531881,
+      "speedup": 2.0971473044062447,
+      "phases": {
+        "init": 0.004043,
+        "fetch-and-index": 30.134526,
+        "refs": 0.006797,
+        "connectivity": 0.445089,
+        "checkout": 43.930224,
+        "publish": 0.000459,
+        "requests": 65,
+        "bytes": 1533144145,
+        "native_checkout": false,
+        "index_replays": 3,
+        "retries": 0,
+        "after_last_response": 0.17137300000000266,
+        "longest_http": 5.773714
+      },
+      "build": {
+        "compile": 0.5789793219999986,
+        "bootstrap": 0.4808733089999997
+      }
+    },
+    {
+      "repo": "chromium/chromium",
+      "sample": 2,
+      "sha": "3e71041f0ccc70be9a7038dc3e0372f238e8abe6",
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "files": 526704,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 139.544177925,
+      "tgit_seconds": 77.068672332,
+      "speedup": 1.8106472280184758,
+      "phases": {
+        "init": 0.003807,
+        "fetch-and-index": 25.68869,
+        "refs": 0.006689,
+        "connectivity": 0.402098,
+        "checkout": 50.854726,
+        "publish": 0.000379,
+        "requests": 65,
+        "bytes": 1533048997,
+        "native_checkout": false,
+        "index_replays": 3,
+        "retries": 0,
+        "after_last_response": 0.20305700000000115,
+        "longest_http": 5.050553
+      },
+      "build": {
+        "compile": 0.3597593709999991,
+        "bootstrap": 0.46284667900000187
+      }
+    },
+    {
+      "repo": "curl/curl",
+      "sample": 1,
+      "sha": "9f00bb2688d110a16cc801ea4619be9b826dbfe6",
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "files": 4907,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 1.911538731,
+      "tgit_seconds": 0.948959326,
+      "speedup": 2.0143526478183325,
+      "phases": {
+        "init": 0.004862,
+        "fetch-and-index": 0.692829,
+        "refs": 0.004798,
+        "connectivity": 0.002862,
+        "checkout": 0.150363,
+        "publish": 0.000368,
+        "requests": 9,
+        "bytes": 5671951,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.00821100000000008,
+        "longest_http": 0.472333
+      },
+      "build": {
+        "compile": 0.3132739010000023,
+        "bootstrap": 0.7707957969999768
+      }
+    },
+    {
+      "repo": "curl/curl",
+      "sample": 2,
+      "sha": "9f00bb2688d110a16cc801ea4619be9b826dbfe6",
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "files": 4907,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 1.859461609,
+      "tgit_seconds": 1.120211068,
+      "speedup": 1.6599207614684988,
+      "phases": {
+        "init": 0.005026,
+        "fetch-and-index": 0.74322,
+        "refs": 0.003967,
+        "connectivity": 0.003263,
+        "checkout": 0.252164,
+        "publish": 0.000406,
+        "requests": 9,
+        "bytes": 5666812,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.009749000000000008,
+        "longest_http": 0.468384
+      },
+      "build": {
+        "compile": 0.41125544199999986,
+        "bootstrap": 0.950272373999999
+      }
+    },
+    {
+      "repo": "denoland/deno",
+      "sample": 1,
+      "sha": "5dc81de6790f4e801eb44cc78f2a313ed11b31f7",
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "files": 15003,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 2.240579865,
+      "tgit_seconds": 2.21464923,
+      "speedup": 1.0117086871585528,
+      "phases": {
+        "init": 0.002915,
+        "fetch-and-index": 1.02458,
+        "refs": 0.004088,
+        "connectivity": 0.009676,
+        "checkout": 1.08063,
+        "publish": 0.000442,
+        "requests": 9,
+        "bytes": 37197308,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.05715500000000007,
+        "longest_http": 0.727271
+      },
+      "build": {
+        "compile": 0.3439275210000119,
+        "bootstrap": 0.5200362720000271
+      }
+    },
+    {
+      "repo": "denoland/deno",
+      "sample": 2,
+      "sha": "5dc81de6790f4e801eb44cc78f2a313ed11b31f7",
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "files": 15003,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 2.938053545,
+      "tgit_seconds": 2.87979873,
+      "speedup": 1.0202287800161645,
+      "phases": {
+        "init": 0.003329,
+        "fetch-and-index": 1.41321,
+        "refs": 0.003875,
+        "connectivity": 0.011001,
+        "checkout": 1.342809,
+        "publish": 0.000469,
+        "requests": 9,
+        "bytes": 37213461,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.06122300000000003,
+        "longest_http": 0.902327
+      },
+      "build": {
+        "compile": 0.4081038339999985,
+        "bootstrap": 0.9064861250000007
+      }
+    },
+    {
+      "repo": "git/git",
+      "sample": 1,
+      "sha": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "files": 4882,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 3.760725211,
+      "tgit_seconds": 1.984812111,
+      "speedup": 1.8947512412674914,
+      "phases": {
+        "init": 0.004839,
+        "fetch-and-index": 1.329444,
+        "refs": 0.005117,
+        "connectivity": 0.004045,
+        "checkout": 0.481384,
+        "publish": 0.000464,
+        "requests": 9,
+        "bytes": 13868229,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.08370300000000008,
+        "longest_http": 1.125561
+      },
+      "build": {
+        "compile": 0.5010969749999994,
+        "bootstrap": 0.5954017969999974
+      }
+    },
+    {
+      "repo": "git/git",
+      "sample": 2,
+      "sha": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "files": 4882,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 3.988303249,
+      "tgit_seconds": 2.277997417,
+      "speedup": 1.7507935782703303,
+      "phases": {
+        "init": 0.004524,
+        "fetch-and-index": 1.696463,
+        "refs": 0.005102,
+        "connectivity": 0.00376,
+        "checkout": 0.445246,
+        "publish": 0.000475,
+        "requests": 9,
+        "bytes": 13869197,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.08465500000000015,
+        "longest_http": 1.284503
+      },
+      "build": {
+        "compile": 0.4902271020000626,
+        "bootstrap": 0.7712769859999753
+      }
+    },
+    {
+      "repo": "golang/go",
+      "sample": 1,
+      "sha": "d8a24c1c9c551029d7e96bede05c9824b3d5a9aa",
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "files": 16825,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 5.766206672,
+      "tgit_seconds": 2.095197586,
+      "speedup": 2.752106393463552,
+      "phases": {
+        "init": 0.002637,
+        "fetch-and-index": 1.387777,
+        "refs": 0.004066,
+        "connectivity": 0.008984,
+        "checkout": 0.600986,
+        "publish": 0.000409,
+        "requests": 9,
+        "bytes": 40917716,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.05454800000000004,
+        "longest_http": 1.10299
+      },
+      "build": {
+        "compile": 0.34134341300000415,
+        "bootstrap": 0.5117964840000013
+      }
+    },
+    {
+      "repo": "golang/go",
+      "sample": 2,
+      "sha": "d8a24c1c9c551029d7e96bede05c9824b3d5a9aa",
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "files": 16825,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 6.330793015,
+      "tgit_seconds": 2.705209689,
+      "speedup": 2.3402226602774823,
+      "phases": {
+        "init": 0.002626,
+        "fetch-and-index": 1.644019,
+        "refs": 0.004085,
+        "connectivity": 0.008501,
+        "checkout": 0.959387,
+        "publish": 0.000703,
+        "requests": 9,
+        "bytes": 40920003,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.06722499999999987,
+        "longest_http": 1.245918
+      },
+      "build": {
+        "compile": 0.326004741000002,
+        "bootstrap": 0.6849657520000001
+      }
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "sample": 1,
+      "sha": "61b3841fb8dc311affbbc448a5a98760ee44a363",
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "files": 32133,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 13.968746914,
+      "tgit_seconds": 4.316531837,
+      "speedup": 3.236104224753804,
+      "phases": {
+        "init": 0.002545,
+        "fetch-and-index": 2.693657,
+        "refs": 0.004829,
+        "connectivity": 0.01605,
+        "checkout": 1.510988,
+        "publish": 0.000424,
+        "requests": 9,
+        "bytes": 52166965,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.15667700000000018,
+        "longest_http": 2.059158
+      },
+      "build": {
+        "compile": 0.3281476359999971,
+        "bootstrap": 0.5589692480000039
+      }
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "sample": 2,
+      "sha": "61b3841fb8dc311affbbc448a5a98760ee44a363",
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "files": 32133,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 12.166404884,
+      "tgit_seconds": 4.035675782,
+      "speedup": 3.014713158639957,
+      "phases": {
+        "init": 0.012803,
+        "fetch-and-index": 2.246572,
+        "refs": 0.004639,
+        "connectivity": 0.014277,
+        "checkout": 1.556903,
+        "publish": 0.000436,
+        "requests": 9,
+        "bytes": 52175622,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.0770599999999999,
+        "longest_http": 1.719945
+      },
+      "build": {
+        "compile": 0.3012810569999971,
+        "bootstrap": 0.7075212089999994
+      }
+    },
+    {
+      "repo": "llvm/llvm-project",
+      "sample": 1,
+      "sha": "e9da9fd2f0e1e08a28daea7b5b916077580111a9",
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "files": 196261,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 69.597761673,
+      "tgit_seconds": 28.802390281,
+      "speedup": 2.416388396726621,
+      "phases": {
+        "init": 0.004202,
+        "fetch-and-index": 13.451058,
+        "refs": 0.005784,
+        "connectivity": 0.12101,
+        "checkout": 15.064024,
+        "publish": 0.000441,
+        "requests": 25,
+        "bytes": 373722605,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.6023549999999993,
+        "longest_http": 4.414605
+      },
+      "build": {
+        "compile": 0.3568684229999981,
+        "bootstrap": 0.9000272910000007
+      }
+    },
+    {
+      "repo": "llvm/llvm-project",
+      "sample": 2,
+      "sha": "e9da9fd2f0e1e08a28daea7b5b916077580111a9",
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "files": 196261,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 73.400664787,
+      "tgit_seconds": 25.88412468,
+      "speedup": 2.835740659359241,
+      "phases": {
+        "init": 0.004364,
+        "fetch-and-index": 13.985453,
+        "refs": 0.006024,
+        "connectivity": 0.123388,
+        "checkout": 11.64537,
+        "publish": 0.000472,
+        "requests": 25,
+        "bytes": 373698957,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 1.1306149999999988,
+        "longest_http": 4.441675
+      },
+      "build": {
+        "compile": 0.46289663699997163,
+        "bootstrap": 0.30776600199999393
+      }
+    },
+    {
+      "repo": "microsoft/TypeScript",
+      "sample": 1,
+      "sha": "89f33179f4362995cc4a9d523e49493f52127b31",
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "files": 70189,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 5.117177401,
+      "tgit_seconds": 4.135347173,
+      "speedup": 1.2374238937931124,
+      "phases": {
+        "init": 0.003108,
+        "fetch-and-index": 2.131722,
+        "refs": 0.004356,
+        "connectivity": 0.033542,
+        "checkout": 1.872058,
+        "publish": 0.000387,
+        "requests": 17,
+        "bytes": 40589706,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.03765900000000011,
+        "longest_http": 0.798424
+      },
+      "build": {
+        "compile": 0.3603809990000002,
+        "bootstrap": 0.6149662629999995
+      }
+    },
+    {
+      "repo": "microsoft/TypeScript",
+      "sample": 2,
+      "sha": "89f33179f4362995cc4a9d523e49493f52127b31",
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "files": 70189,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 6.009396542,
+      "tgit_seconds": 5.220341422,
+      "speedup": 1.151150098473387,
+      "phases": {
+        "init": 0.005112,
+        "fetch-and-index": 2.712429,
+        "refs": 0.004608,
+        "connectivity": 0.027192,
+        "checkout": 2.346287,
+        "publish": 0.000399,
+        "requests": 17,
+        "bytes": 40588816,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.05266200000000021,
+        "longest_http": 0.968543
+      },
+      "build": {
+        "compile": 0.2907562850000005,
+        "bootstrap": 0.9561688439999898
+      }
+    },
+    {
+      "repo": "microsoft/vscode",
+      "sample": 1,
+      "sha": "ad79150669ec7bdb26575cddb46783b9c3595d87",
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "files": 21772,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 9.423988345,
+      "tgit_seconds": 5.287385678,
+      "speedup": 1.7823531171958513,
+      "phases": {
+        "init": 0.002855,
+        "fetch-and-index": 2.206485,
+        "refs": 0.004147,
+        "connectivity": 0.013816,
+        "checkout": 2.970236,
+        "publish": 0.000521,
+        "requests": 9,
+        "bytes": 102323561,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.19898499999999997,
+        "longest_http": 1.615674
+      },
+      "build": {
+        "compile": 0.34102532500000393,
+        "bootstrap": 0.5872832039999878
+      }
+    },
+    {
+      "repo": "microsoft/vscode",
+      "sample": 2,
+      "sha": "ad79150669ec7bdb26575cddb46783b9c3595d87",
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "files": 21772,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 9.379607627,
+      "tgit_seconds": 5.776963316,
+      "speedup": 1.6236225009464818,
+      "phases": {
+        "init": 0.170809,
+        "fetch-and-index": 1.7347,
+        "refs": 0.004514,
+        "connectivity": 0.014395,
+        "checkout": 3.600482,
+        "publish": 0.000384,
+        "requests": 9,
+        "bytes": 102295298,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.4163969999999999,
+        "longest_http": 1.029926
+      },
+      "build": {
+        "compile": 0.3418433440000044,
+        "bootstrap": 0.9258463359999993
+      }
+    },
+    {
+      "repo": "nginx/nginx",
+      "sample": 1,
+      "sha": "a6e4d98bcac55fce38eafd4d1541dd56be755a42",
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "files": 544,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 1.214329247,
+      "tgit_seconds": 0.950958795,
+      "speedup": 1.276952538201195,
+      "phases": {
+        "init": 0.003794,
+        "fetch-and-index": 0.812631,
+        "refs": 0.004474,
+        "connectivity": 0.001499,
+        "checkout": 0.042989,
+        "publish": 0.000304,
+        "requests": 3,
+        "bytes": 1487703,
+        "native_checkout": true,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.010765999999999942,
+        "longest_http": 0.583451
+      },
+      "build": {
+        "compile": 0.2908055160000913,
+        "bootstrap": 1.0452142929998445
+      }
+    },
+    {
+      "repo": "nginx/nginx",
+      "sample": 2,
+      "sha": "a6e4d98bcac55fce38eafd4d1541dd56be755a42",
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "files": 544,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 1.266408194,
+      "tgit_seconds": 0.893360988,
+      "speedup": 1.417577229150284,
+      "phases": {
+        "init": 0.004272,
+        "fetch-and-index": 0.652413,
+        "refs": 0.005266,
+        "connectivity": 0.002094,
+        "checkout": 0.081423,
+        "publish": 0.000404,
+        "requests": 3,
+        "bytes": 1487723,
+        "native_checkout": true,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.01626099999999997,
+        "longest_http": 0.466951
+      },
+      "build": {
+        "compile": 0.4442578079999997,
+        "bootstrap": 0.7626936079999993
+      }
+    },
+    {
+      "repo": "nodejs/node",
+      "sample": 1,
+      "sha": "10b07523e8210e8f9c1d1616dbb953de45321284",
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "files": 58417,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 22.332972962,
+      "tgit_seconds": 7.54242512,
+      "speedup": 2.960980401751738,
+      "phases": {
+        "init": 0.004188,
+        "fetch-and-index": 4.22193,
+        "refs": 0.00462,
+        "connectivity": 0.037786,
+        "checkout": 3.147841,
+        "publish": 0.000436,
+        "requests": 9,
+        "bytes": 138576936,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.6935480000000003,
+        "longest_http": 3.13912
+      },
+      "build": {
+        "compile": 0.4990208490000896,
+        "bootstrap": 0.5752028879999216
+      }
+    },
+    {
+      "repo": "nodejs/node",
+      "sample": 2,
+      "sha": "10b07523e8210e8f9c1d1616dbb953de45321284",
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "files": 58417,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 19.736836029,
+      "tgit_seconds": 5.530998245,
+      "speedup": 3.568403957973051,
+      "phases": {
+        "init": 0.003553,
+        "fetch-and-index": 3.543725,
+        "refs": 0.003613,
+        "connectivity": 0.028189,
+        "checkout": 1.834317,
+        "publish": 0.00039,
+        "requests": 9,
+        "bytes": 138576325,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.2857759999999998,
+        "longest_http": 2.888869
+      },
+      "build": {
+        "compile": 0.34570169700000974,
+        "bootstrap": 0.7034477480000021
+      }
+    },
+    {
+      "repo": "oven-sh/bun",
+      "sample": 1,
+      "sha": "57894d8535dba76dec6ce1576c0c235f95ba8ed1",
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "files": 105424,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 21.750480867,
+      "tgit_seconds": 11.551653585,
+      "speedup": 1.8828889480587727,
+      "phases": {
+        "init": 0.004227,
+        "fetch-and-index": 4.426956,
+        "refs": 0.005435,
+        "connectivity": 0.088434,
+        "checkout": 6.815583,
+        "publish": 0.000429,
+        "requests": 17,
+        "bytes": 152145151,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.08775399999999944,
+        "longest_http": 2.177567
+      },
+      "build": {
+        "compile": 0.46185567199999866,
+        "bootstrap": 0.6690440469999999
+      }
+    },
+    {
+      "repo": "oven-sh/bun",
+      "sample": 2,
+      "sha": "57894d8535dba76dec6ce1576c0c235f95ba8ed1",
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "files": 105424,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 18.152460968,
+      "tgit_seconds": 6.589852693,
+      "speedup": 2.754608003192887,
+      "phases": {
+        "init": 0.002879,
+        "fetch-and-index": 3.327123,
+        "refs": 0.005244,
+        "connectivity": 0.069547,
+        "checkout": 3.094221,
+        "publish": 0.000347,
+        "requests": 17,
+        "bytes": 152151564,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.06324499999999977,
+        "longest_http": 1.474034
+      },
+      "build": {
+        "compile": 0.3499897420000053,
+        "bootstrap": 0.4570329119999883
+      }
+    },
+    {
+      "repo": "python/cpython",
+      "sample": 1,
+      "sha": "804bc649354ba0f329cfe0eaf5ce9fe8ac24fcd7",
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "files": 5783,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 6.558999131,
+      "tgit_seconds": 1.73896695,
+      "speedup": 3.7717790617009714,
+      "phases": {
+        "init": 0.002625,
+        "fetch-and-index": 1.291377,
+        "refs": 0.004207,
+        "connectivity": 0.004548,
+        "checkout": 0.346935,
+        "publish": 0.000272,
+        "requests": 9,
+        "bytes": 35929801,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.042445000000000066,
+        "longest_http": 1.124361
+      },
+      "build": {
+        "compile": 0.33347415499997624,
+        "bootstrap": 0.3031637579999824
+      }
+    },
+    {
+      "repo": "python/cpython",
+      "sample": 2,
+      "sha": "804bc649354ba0f329cfe0eaf5ce9fe8ac24fcd7",
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "files": 5783,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 7.094396978,
+      "tgit_seconds": 3.01064331,
+      "speedup": 2.3564388894677797,
+      "phases": {
+        "init": 0.004726,
+        "fetch-and-index": 2.110848,
+        "refs": 0.005153,
+        "connectivity": 0.005066,
+        "checkout": 0.761946,
+        "publish": 0.000452,
+        "requests": 9,
+        "bytes": 35932250,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.04153199999999968,
+        "longest_http": 1.888734
+      },
+      "build": {
+        "compile": 0.43647981299997696,
+        "bootstrap": 0.5528843689999974
+      }
+    },
+    {
+      "repo": "react/react",
+      "sample": 1,
+      "sha": "599f5cd016e136d27f191af4312be13d20284397",
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "files": 7353,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 2.75036872,
+      "tgit_seconds": 1.359296676,
+      "speedup": 2.023376330245657,
+      "phases": {
+        "init": 0.003598,
+        "fetch-and-index": 0.845103,
+        "refs": 0.003474,
+        "connectivity": 0.003992,
+        "checkout": 0.404387,
+        "publish": 0.000382,
+        "requests": 9,
+        "bytes": 12079131,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.02297400000000005,
+        "longest_http": 0.527053
+      },
+      "build": {
+        "compile": 0.32793645199999943,
+        "bootstrap": 1.100508585
+      }
+    },
+    {
+      "repo": "react/react",
+      "sample": 2,
+      "sha": "599f5cd016e136d27f191af4312be13d20284397",
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "files": 7353,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 2.867088131,
+      "tgit_seconds": 1.561868664,
+      "speedup": 1.8356781188357334,
+      "phases": {
+        "init": 0.003785,
+        "fetch-and-index": 0.825818,
+        "refs": 0.004171,
+        "connectivity": 0.005629,
+        "checkout": 0.60505,
+        "publish": 0.000387,
+        "requests": 9,
+        "bytes": 12078681,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.018311000000000077,
+        "longest_http": 0.587655
+      },
+      "build": {
+        "compile": 0.45122423700000525,
+        "bootstrap": 0.592033384000004
+      }
+    },
+    {
+      "repo": "redis/redis",
+      "sample": 1,
+      "sha": "3e14ddad960a2a723c627213a90282323c12d03a",
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "files": 1963,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 1.809528915,
+      "tgit_seconds": 0.909660272,
+      "speedup": 1.9892359496161443,
+      "phases": {
+        "init": 0.018113,
+        "fetch-and-index": 0.551811,
+        "refs": 0.004155,
+        "connectivity": 0.002637,
+        "checkout": 0.213967,
+        "publish": 0.000401,
+        "requests": 5,
+        "bytes": 6141798,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.03379300000000007,
+        "longest_http": 0.413591
+      },
+      "build": {
+        "compile": 0.49919593799999973,
+        "bootstrap": 0.5584643200000023
+      }
+    },
+    {
+      "repo": "redis/redis",
+      "sample": 2,
+      "sha": "3e14ddad960a2a723c627213a90282323c12d03a",
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "files": 1963,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 1.984690589,
+      "tgit_seconds": 1.022497071,
+      "speedup": 1.9410232511071905,
+      "phases": {
+        "init": 0.004688,
+        "fetch-and-index": 0.641225,
+        "refs": 0.005539,
+        "connectivity": 0.002866,
+        "checkout": 0.238563,
+        "publish": 0.000456,
+        "requests": 5,
+        "bytes": 6141998,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.06508200000000008,
+        "longest_http": 0.404225
+      },
+      "build": {
+        "compile": 0.46180895499999863,
+        "bootstrap": 0.6019250420000013
+      }
+    },
+    {
+      "repo": "ruby/ruby",
+      "sample": 1,
+      "sha": "5c31fd0ccebc772e5ac6c8f8e35bf3a3016d4cd8",
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "files": 12142,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 2.08964441,
+      "tgit_seconds": 2.986434939,
+      "speedup": 0.6997120153904013,
+      "phases": {
+        "init": 0.004439,
+        "fetch-and-index": 1.828265,
+        "refs": 0.005234,
+        "connectivity": 0.009924,
+        "checkout": 1.015044,
+        "publish": 0.000447,
+        "requests": 9,
+        "bytes": 19175536,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.04904200000000003,
+        "longest_http": 1.456637
+      },
+      "build": {
+        "compile": 0.46073777100002644,
+        "bootstrap": 0.8185029699999404
+      }
+    },
+    {
+      "repo": "ruby/ruby",
+      "sample": 2,
+      "sha": "5c31fd0ccebc772e5ac6c8f8e35bf3a3016d4cd8",
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "files": 12142,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 2.123208422,
+      "tgit_seconds": 2.261071338,
+      "speedup": 0.9390276132897493,
+      "phases": {
+        "init": 0.004501,
+        "fetch-and-index": 1.54589,
+        "refs": 0.005289,
+        "connectivity": 0.00843,
+        "checkout": 0.574386,
+        "publish": 0.000441,
+        "requests": 9,
+        "bytes": 19248633,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.04932599999999998,
+        "longest_http": 1.220123
+      },
+      "build": {
+        "compile": 0.5056977659999973,
+        "bootstrap": 0.381628027000005
+      }
+    },
+    {
+      "repo": "rust-lang/rust",
+      "sample": 1,
+      "sha": "52425e399f63c24507127cb1b36ad4564c2708ef",
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "files": 65770,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 11.913348178,
+      "tgit_seconds": 4.884810587,
+      "speedup": 2.4388557070575314,
+      "phases": {
+        "init": 0.003369,
+        "fetch-and-index": 2.619183,
+        "refs": 0.003986,
+        "connectivity": 0.040791,
+        "checkout": 2.108098,
+        "publish": 0.0004,
+        "requests": 17,
+        "bytes": 53142867,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.13702099999999984,
+        "longest_http": 1.136921
+      },
+      "build": {
+        "compile": 0.4160630349999792,
+        "bootstrap": 0.5669064859999935
+      }
+    },
+    {
+      "repo": "rust-lang/rust",
+      "sample": 2,
+      "sha": "52425e399f63c24507127cb1b36ad4564c2708ef",
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "files": 65770,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 11.248578379,
+      "tgit_seconds": 5.491003945,
+      "speedup": 2.048546766979239,
+      "phases": {
+        "init": 0.003689,
+        "fetch-and-index": 2.384542,
+        "refs": 0.003827,
+        "connectivity": 0.036758,
+        "checkout": 2.908131,
+        "publish": 0.000418,
+        "requests": 17,
+        "bytes": 53141776,
+        "native_checkout": false,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.07976800000000006,
+        "longest_http": 0.887378
+      },
+      "build": {
+        "compile": 0.38445276799999917,
+        "bootstrap": 0.4478347850000013
+      }
+    },
+    {
+      "repo": "torvalds/linux",
+      "sample": 1,
+      "sha": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "files": 98444,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 34.596498394,
+      "tgit_seconds": 12.629431415,
+      "speedup": 2.7393551821271758,
+      "phases": {
+        "init": 0.003367,
+        "fetch-and-index": 7.368356,
+        "refs": 0.00454,
+        "connectivity": 0.03816,
+        "checkout": 5.078232,
+        "publish": 0.000417,
+        "requests": 17,
+        "bytes": 305263381,
+        "native_checkout": true,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.12005700000000008,
+        "longest_http": 4.211703
+      },
+      "build": {
+        "compile": 0.28139603800002533,
+        "bootstrap": 0.45431597300000703
+      }
+    },
+    {
+      "repo": "torvalds/linux",
+      "sample": 2,
+      "sha": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "files": 98444,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 36.343917216,
+      "tgit_seconds": 16.229267712,
+      "speedup": 2.239405859891456,
+      "phases": {
+        "init": 0.004378,
+        "fetch-and-index": 8.350671,
+        "refs": 0.005409,
+        "connectivity": 0.056875,
+        "checkout": 7.688048,
+        "publish": 0.000493,
+        "requests": 17,
+        "bytes": 305269833,
+        "native_checkout": true,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.6254900000000001,
+        "longest_http": 3.98697
+      },
+      "build": {
+        "compile": 0.4191089810001358,
+        "bootstrap": 0.3861105179998958
+      }
+    },
+    {
+      "repo": "vuejs/core",
+      "sample": 1,
+      "sha": "79fb253e7fc416c8d38f2473cec57aa9527a74df",
+      "order": [
+        "tgit",
+        "stock"
+      ],
+      "files": 710,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 0.9780066,
+      "tgit_seconds": 0.574843749,
+      "speedup": 1.7013433680045114,
+      "phases": {
+        "init": 0.005123,
+        "fetch-and-index": 0.398858,
+        "refs": 0.004185,
+        "connectivity": 0.001757,
+        "checkout": 0.062128,
+        "publish": 0.000364,
+        "requests": 3,
+        "bytes": 1885759,
+        "native_checkout": true,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.009842000000000017,
+        "longest_http": 0.290173
+      },
+      "build": {
+        "compile": 0.3738564889999978,
+        "bootstrap": 0.7258864339999995
+      }
+    },
+    {
+      "repo": "vuejs/core",
+      "sample": 2,
+      "sha": "79fb253e7fc416c8d38f2473cec57aa9527a74df",
+      "order": [
+        "stock",
+        "tgit"
+      ],
+      "files": 710,
+      "mode": "native",
+      "fsck_checks": 2,
+      "stock_seconds": 0.924431356,
+      "tgit_seconds": 0.523155919,
+      "speedup": 1.7670283799273998,
+      "phases": {
+        "init": 0.004063,
+        "fetch-and-index": 0.36853,
+        "refs": 0.004835,
+        "connectivity": 0.001557,
+        "checkout": 0.04874,
+        "publish": 0.000313,
+        "requests": 3,
+        "bytes": 1885784,
+        "native_checkout": true,
+        "index_replays": 0,
+        "retries": 0,
+        "after_last_response": 0.00976400000000005,
+        "longest_http": 0.277471
+      },
+      "build": {
+        "compile": 0.2983505170000029,
+        "bootstrap": 0.5814305969999936
+      }
+    }
+  ],
+  "observed": {
+    "pairs": 40,
+    "stock_seconds": 735.5020951,
+    "tgit_seconds": 341.871766966,
+    "seconds_saved": 393.630328134,
+    "stock_median": 5.887801607,
+    "tgit_median": 2.9331168345,
+    "median_speedup": 1.9299989807790876,
+    "ratio_of_medians": 2.0073532488533403,
+    "geometric_mean_speedup": 1.9091213821415431,
+    "aggregate_speedup": 2.1513975887138628,
+    "faster": 38,
+    "slower": 2,
+    "tied": 0,
+    "native": 40,
+    "fallback": 0,
+    "stock_first": 20,
+    "fsck_checks": 80,
+    "fetch-and-index": 156.465435,
+    "checkout": 178.159927,
+    "bootstrap": 26.187444098999535,
+    "compile": 15.593704692000363,
+    "other": 7.246404965999972,
+    "including_build": 383.6529157569999,
+    "median_with_build": 1.275972923102608,
+    "tenfold": 0
+  }
+}

@@ -187,17 +187,29 @@ The idea of fetching data on open comes from [VFS for Git](https://github.com/mi
 | `TACHYON_NO_APFS=1` | Write each regular file separately on macOS |
 | `TACHYON_GIT_INDEX=1` | Stream packs to installed Git for indexing |
 | `TACHYON_GIT_CHECKOUT=1` | Use Git to populate the worktree |
+| `TACHYON_FUSED=1` | Experimental on this branch. Write eligible depth-one files from the pack indexer's buffers. Requires multiple lanes. [Local measurements](benchmarks/FUSED.md) |
 | `TACHYON_PREFETCH=path/to/file` | Request one known file while cloning with `--depth=1 --filter=tree:0 --no-checkout`. This is optional |
 
 ## Other targets
 
-On Linux, FTLC 0.5.2 cannot import the host libraries directly. Install a C++23 compiler, Make, Git, Python 3, curl, zlib, OpenSSL and libcurl development packages. Run the same build steps. For an architecture without an FTLC build or an emulator missing required CPU instructions, `make BUILD=build-portable FTLC=c++` builds both C++ programs with the host compiler.
+On Linux arm64 and x86-64, this branch can build both programs with FTLC 0.5.2. The [Linux experiment](benchmarks/FTLC-LINUX.md) includes 20 hosted checkout comparisons per strategy. You need Make, Git, `/usr/bin/curl`, tar and sha256sum. The tests also use Python 3.
 
-The offline suite ran on Apple silicon and GitHub-hosted Ubuntu arm64 and x86-64 with FTLC. Linux builds use the system C++ compiler for the I/O helper. The Intel Mac binaries were cross-compiled with Clang and checked for valid signatures, but have not been run on Intel hardware. See [the Linux test image](tests/linux/Dockerfile) and [hosted build workflow](.github/workflows/build.yml).
+```sh
+make ENGINE=ftlc bootstrap
+make -j2 ENGINE=ftlc
+make -j2 ENGINE=ftlc test test-http
+ENGINE=ftlc tools/package-linux.sh
+```
+
+The bootstrap downloads the pinned compiler and zlib sources into the build directory and verifies both SHA-256 checksums. FTLC compiles the CLI, I/O engine, SHA1DC and the required zlib code into static Linux executables. The engine runs system curl for HTTPS and uses installed Git for delegated operations. The packaged v0.2.0 release and the default Linux source build still use a system C++ compiler for the helper.
+
+For that default build, install a C++23 compiler, Make, Git, Python 3, curl, zlib, OpenSSL and libcurl development packages. On an architecture without an FTLC build or an emulator missing required CPU instructions, `make BUILD=build-portable FTLC=c++` builds both C++ programs with the host compiler.
+
+The offline suite ran on Apple silicon and GitHub-hosted Ubuntu arm64 and x86-64 with FTLC. The Intel Mac binaries were cross-compiled with Clang and checked for valid signatures, but have not been run on Intel hardware. See [the Linux test image](tests/linux/Dockerfile) and [hosted build workflow](.github/workflows/build.yml).
 
 ## Verify and benchmark
 
-`make test-http` exercises the real libcurl adapter with eight concurrent clients. It requires permission to listen on a temporary loopback port. The server and clients stay on the same machine.
+`make test-http` exercises the selected HTTP adapter with eight concurrent clients. It requires permission to listen on a temporary loopback port. The server and clients stay on the same machine.
 
 `make test` uses a local Git upload-pack process in place of HTTP. It covers the real packet decoder, full and shallow history, tags and branches, path lookup, malformed inputs, interrupted clones, independent object/index checks, and command forwarding. Another 75 CLI comparisons run against the production executable, checking stdout, stderr and exit status. It requires no network access after the toolchain is installed.
 
